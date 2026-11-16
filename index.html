@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bailey &amp; Brooks, the Real Estate Co.</title>
-<meta name="description" content="Commercial and Residential real estate throughout Southern California. Handled by an actual person. Ricky James, Broker/Owner, CA DRE #01984985. 760.212.2185.">
+<meta name="description" content="1% commission to sell. 1% to buy. 2% on commercial leases. Commercial and Residential real estate throughout Southern California. Ricky James, Broker/Owner, CA DRE #01984985. 760.212.2185.">
 <meta property="og:title" content="Bailey &amp; Brooks, the Real Estate Co.">
-<meta property="og:description" content="Commercial and Residential throughout Southern California. Handled by an actual person, before AI takes our job.">
+<meta property="og:description" content="1% commission to sell. 1% to buy. 2% on commercial leases. Commercial and Residential throughout Southern California.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://baileyandbrooks.com/">
 <meta property="og:image" content="https://baileyandbrooks.com/images/share.png">
@@ -39,6 +39,27 @@ nav .tel{display:inline-block;background:var(--lime);color:var(--bg);padding:10p
 .top{background-color:var(--bg);background-image:radial-gradient(1100px 460px at 82% -12%,rgba(149,255,0,.16),transparent 60%),radial-gradient(rgba(149,255,0,.06) 1px,transparent 1px);background-size:auto,16px 16px;color:#fff;overflow:hidden}
 h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:min(168px,11.6vw);line-height:.96;letter-spacing:.005em;padding-top:clamp(36px,4.5vw,64px)}
 h1 em{font-style:normal;color:var(--lime);display:block}
+h1 .pct{font-size:.5em;position:relative;top:-.7em;margin-left:.04em}
+.fees{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.2vw,32px);margin-top:clamp(28px,3.2vw,48px)}
+.fee{background:var(--bg2);border-top:5px solid var(--lime);padding:clamp(22px,2.6vw,38px)}
+.fee.lease{border-top-color:var(--cyan)}
+.fee .lbl{font-weight:800;font-size:clamp(13px,1.05vw,15px);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.fee .num{font-family:Anton,Impact,sans-serif;font-size:clamp(76px,8.4vw,124px);line-height:1;color:var(--lime);margin-top:12px;white-space:nowrap}
+.fee.lease .num{color:var(--cyan)}
+.fee .num .pct{font-size:.5em;position:relative;top:-.7em;margin-left:.04em}
+.fee .num .comm{font-size:.34em;margin-left:.2em;letter-spacing:.01em}
+.fee .of{font-weight:700;font-size:clamp(18px,1.6vw,23px);margin-top:8px}
+.fee ul{list-style:none;margin-top:clamp(16px,1.6vw,22px);border-top:1px solid var(--soft);padding-top:clamp(14px,1.4vw,20px)}
+.fee li{font-size:clamp(15px,1.2vw,17px);line-height:1.45;margin-bottom:8px}
+.fee li:last-child{margin-bottom:0}
+.fee li b{font-weight:800}
+.thatsit{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:28px clamp(24px,4vw,64px);margin-top:clamp(30px,3.4vw,52px)}
+.thatsit .ti{display:flex;align-items:center;gap:clamp(18px,2.6vw,38px)}
+.thatsit .big{font-family:Anton,Impact,sans-serif;font-size:clamp(40px,4.6vw,66px);line-height:1;text-transform:uppercase;white-space:nowrap}
+.thatsit .list{font-weight:700;font-size:clamp(17px,1.6vw,23px);line-height:1.5;border-left:3px solid var(--lime);padding-left:clamp(16px,2.2vw,32px)}
+.thatsit .slogan{font-family:Anton,Impact,sans-serif;font-size:clamp(34px,3.6vw,52px);line-height:1.08;text-transform:uppercase;white-space:nowrap}
+.thatsit .slogan .g{color:var(--lime)}.thatsit .slogan .c{color:var(--cyan)}
+@media (max-width:760px){.fees{grid-template-columns:1fr}}
 .sub{font-size:clamp(19px,1.75vw,25px);line-height:1.4;max-width:760px;margin-top:clamp(20px,2.2vw,32px);color:var(--muted)}
 .btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
 .btn{display:inline-block;font-weight:800;font-size:18px;padding:17px 34px;background:#2a2e20;color:#fff}
@@ -171,9 +192,12 @@ footer .who{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
 
 <header class="top" id="top">
 <div class="inner">
-<h1>Human-powered <em>real estate.</em></h1>
-<p class="sub">Commercial and Residential throughout Southern California. Handled by an actual person, before AI takes our job.</p>
-<div class="btns"><a class="btn y slant" href="tel:+17602122185">Call/Text 760.212.2185</a><a class="btn slant" href="#deals">See recent deals</a></div>
+<h1>Be a part of <em>the 1<span class="pct">%</span></em></h1>
+<div class="fees">
+<div class="fee"><div class="lbl">Sales</div><div class="num">1<span class="pct">%</span><span class="comm">commission</span></div><div class="of">of the sale price</div><ul><li><b>1%</b> to sell. <b>1%</b> to buy.</li><li>Any property. Any price.</li><li>Paid at closing.</li></ul></div>
+<div class="fee lease"><div class="lbl">Commercial Leases</div><div class="num">2<span class="pct">%</span><span class="comm">commission</span></div><div class="of">of total base rent</div><ul><li>Base rent only. Free rent comes out.</li><li>Paid on the Lease Commencement Date.</li><li>Renewals, options and expansions: <b>1%</b>.</li></ul></div>
+</div>
+<div class="thatsit"><div class="ti"><div class="big">That's it.</div><div class="list">No minimums.<br>No add-on fees.<br>No fine print.</div></div><div class="slogan"><span class="g">1%</span> fee.<br><span class="c">100%</span> effort.</div></div>
 </div>
 <svg class="bldg" viewBox="0 30 1440 264" role="img" aria-label="Drawing of an industrial building with the Bailey and Brooks logo on it">
 <rect x="96" y="60" width="1248" height="232" fill="#1c1f15" stroke="#95FF00" stroke-width="4"/>
@@ -224,11 +248,11 @@ footer .who{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
 <h2>No pressure. Start wherever you are.</h2>
 <p class="lede">Buying, leasing, selling or just curious. Pick the one that sounds like you today. You can always come back to the first one.</p>
 <div class="paths">
-<div class="path"><span class="k">Step 1 &nbsp;|&nbsp; I know what I want</span><h3>Tell me what you're looking for</h3><p>Give me the basics and I'll go find it. On the market, off the market, commercial or residential.</p><div class="go"><button type="button" class="b2 y slant" data-open="tell">Tell Ricky what I need</button></div></div>
-<div class="path"><span class="k">Step 2 &nbsp;|&nbsp; I'm just looking</span><h3>Look around and run the numbers</h3><p>Not ready to talk yet? No problem. Pick a county and browse what's out there, or play with the payment calculator below.</p><div class="go"><label class="cl" for="county">Pick a county</label><select id="county" class="csel"><option value="san-diego|339/CA/San-Diego-County">San Diego County</option><option value="riverside|335/CA/Riverside-County">Riverside County</option><option value="orange|332/CA/Orange-County">Orange County</option><option value="los-angeles|321/CA/Los-Angeles-County">Los Angeles County</option><option value="san-bernardino|338/CA/San-Bernardino-County">San Bernardino County</option></select><a class="b2 o" id="ln-sale" href="https://www.loopnet.com/search/commercial-real-estate/san-diego-county-ca/for-sale/" target="_blank" rel="noopener">Commercial for sale (LoopNet)</a><a class="b2 o" id="ln-lease" href="https://www.loopnet.com/search/commercial-real-estate/san-diego-county-ca/for-lease/" target="_blank" rel="noopener">Commercial for lease (LoopNet)</a><a class="b2 o" id="rf" href="https://www.redfin.com/county/339/CA/San-Diego-County" target="_blank" rel="noopener">Homes for sale (Redfin)</a><a class="b2" href="#calculator">Try the payment calculator</a></div></div>
-<div class="path"><span class="k">Step 3 &nbsp;|&nbsp; I found one</span><h3>Send me the address</h3><p>See something you like? Send me the address or the link and I'll dig into it for you. Price history, zoning, what it's really worth.</p><div class="go"><button type="button" class="b2 y slant" data-open="check">Have Ricky check into it</button></div></div>
+<div class="path"><span class="k">Option 1 &nbsp;|&nbsp; I know what I want</span><h3>Tell me what you're looking for</h3><p>Give me the basics and I'll go find it. On the market, off the market, commercial or residential.</p><div class="go"><button type="button" class="b2 y slant" data-open="tell">Tell me what you need</button></div></div>
+<div class="path"><span class="k">Option 2 &nbsp;|&nbsp; I'm just looking</span><h3>Look around and run the numbers</h3><p>Not ready to talk yet? No problem. Pick a county and browse what's out there, or play with the payment calculator below.</p><div class="go"><label class="cl" for="county">Pick a county</label><select id="county" class="csel"><option value="san-diego|339/CA/San-Diego-County">San Diego County</option><option value="riverside|335/CA/Riverside-County">Riverside County</option><option value="orange|332/CA/Orange-County">Orange County</option><option value="los-angeles|321/CA/Los-Angeles-County">Los Angeles County</option><option value="san-bernardino|338/CA/San-Bernardino-County">San Bernardino County</option></select><a class="b2 o" id="ln-sale" href="https://www.loopnet.com/search/commercial-real-estate/san-diego-county-ca/for-sale/" target="_blank" rel="noopener">Commercial for sale (LoopNet)</a><a class="b2 o" id="ln-lease" href="https://www.loopnet.com/search/commercial-real-estate/san-diego-county-ca/for-lease/" target="_blank" rel="noopener">Commercial for lease (LoopNet)</a><a class="b2 o" id="rf" href="https://www.redfin.com/county/339/CA/San-Diego-County" target="_blank" rel="noopener">Homes for sale (Redfin)</a><a class="b2" href="#calculator">Try the payment calculator</a></div></div>
+<div class="path"><span class="k">Option 3 &nbsp;|&nbsp; I found one</span><h3>Send me the address</h3><p>See something you like? Send me the address or the link and I'll dig into it for you. Price history, zoning, what it's really worth.</p><div class="go"><button type="button" class="b2 y slant" data-open="check">Let me check into it</button></div></div>
 </div>
-<p class="loop">Still not sure about any of it? Go back to Step 1 and tell me where you're at. I'll put together a plan that fits you and handle it from the first look to the closing table.</p>
+<p class="loop">Still not sure about any of it? Go with Option 1 and tell me where you're at. I'll put together a plan that fits you and handle it from the first look to the closing table.</p>
 
 <div class="panel" id="tell"><div class="side"><h3>Tell me what you're looking for</h3><p>Fill in what you know. Skip what you don't. I'll get back to you personally.</p></div>
 <form class="ff" name="looking-for" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
@@ -242,7 +266,7 @@ footer .who{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
 <div class="w"><label class="l" for="t-msg">Anything else I should know</label><textarea id="t-msg" name="message" placeholder="Timing, must-haves, an address you already like..."></textarea></div>
 <div><label class="l" for="t-name">Your name</label><input type="text" id="t-name" name="name" required autocomplete="name"></div>
 <div><label class="l" for="t-contact">Phone or email</label><input type="text" id="t-contact" name="phone-or-email" required></div>
-<div class="w"><button type="submit" class="b2 y slant send">Send to Ricky</button><p class="priv">This goes straight to me. No lists, no spam.</p></div>
+<div class="w"><button type="submit" class="b2 y slant send">Send to me</button><p class="priv">This goes straight to me. No lists, no spam.</p></div>
 </form></div>
 
 <div class="panel" id="check"><div class="side"><h3>Send me the address</h3><p>Paste the address or the listing link. Tell me what you want to know and I'll dig in.</p></div>
@@ -252,7 +276,7 @@ footer .who{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
 <div class="w"><label class="l" for="c-msg">What would you like me to check into?</label><textarea id="c-msg" name="message" placeholder="Is the price fair? What's the zoning? Can I use it for my business?"></textarea></div>
 <div><label class="l" for="c-name">Your name</label><input type="text" id="c-name" name="name" required autocomplete="name"></div>
 <div><label class="l" for="c-contact">Phone or email</label><input type="text" id="c-contact" name="phone-or-email" required></div>
-<div class="w"><button type="submit" class="b2 y slant send">Send to Ricky</button><p class="priv">This goes straight to me. No lists, no spam.</p></div>
+<div class="w"><button type="submit" class="b2 y slant send">Send to me</button><p class="priv">This goes straight to me. No lists, no spam.</p></div>
 </form></div>
 </div></section>
 
@@ -274,7 +298,7 @@ footer .who{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
 </div></div>
 <div class="res"><div class="t">Estimated monthly payment</div><div class="big" id="o-pay">$0</div><div class="per">principal and interest</div>
 <table><tr><td>Loan amount</td><td id="o-loan"></td></tr><tr><td>Down payment</td><td id="o-down"></td></tr><tr><td>Total of payments</td><td id="o-total"></td></tr></table>
-<button type="button" class="b2 y slant" id="lender">Ask Ricky to connect me with a lender</button>
+<button type="button" class="b2 y slant" id="lender">Ask me to connect you with a lender</button>
 <p class="fine">Estimate only. Not a loan offer or a quote. Taxes, insurance, mortgage insurance and loan fees are not included. Your lender sets the real terms.</p></div></div>
 </div></section>
 
