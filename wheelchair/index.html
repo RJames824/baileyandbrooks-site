@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bailey &amp; Brooks, the Wheelchair Co.</title>
+<meta name="description" content="20 years in a wheelchair. The everyday gear that has held up for me. Ricky James, Bailey &amp; Brooks.">
+<meta property="og:title" content="Bailey &amp; Brooks, the Wheelchair Co.">
+<meta property="og:description" content="20 years in a wheelchair. The everyday gear that has held up for me.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://baileyandbrooks.com/wheelchair/">
+<meta property="og:image" content="https://baileyandbrooks.com/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bailey &amp; Brooks logo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://baileyandbrooks.com/wheelchair/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(../fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#14160f;--bg2:#1c1f15;--lime:#95FF00;--cyan:#00FFF3;--paper:#f3f4ec;--paper2:#fbfcf6;--ink:#191c11;--soft:#4c5142;--muted:#c8ccb8;--green:#335E00;--pad:clamp(22px,6.6vw,96px)}
+body{font-family:Archivo,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:clamp(17px,1.32vw,19px);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.inner{max-width:1440px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.slant{clip-path:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+nav{position:sticky;top:0;z-index:50;background:rgba(20,22,15,.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(149,255,0,.24);color:#fff}
+nav .inner{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.mark{display:block;line-height:0}
+.mark img{display:block;height:clamp(40px,3.9vw,56px);width:auto}
+nav ul{display:flex;gap:clamp(18px,2.6vw,38px);list-style:none;font-size:17px;font-weight:600;align-items:center;color:var(--muted)}
+nav ul a:hover{color:#fff}
+nav .on{color:var(--lime)}
+nav li.re-link{margin-left:clamp(4px,1.2vw,18px);padding-left:clamp(18px,2.6vw,38px);border-left:1px solid rgba(255,255,255,.3)}
+.top{background-color:var(--bg);background-image:radial-gradient(1100px 460px at 82% -12%,rgba(149,255,0,.16),transparent 60%),radial-gradient(rgba(149,255,0,.06) 1px,transparent 1px);background-size:auto,16px 16px;color:#fff;padding-bottom:clamp(48px,5.6vw,80px)}
+.eyebrow{padding-top:clamp(36px,4.5vw,64px);font-weight:800;font-size:clamp(13px,1.05vw,15px);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.eyebrow i{font-style:italic;text-transform:none;letter-spacing:.04em}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:min(140px,15vw);line-height:.96;letter-spacing:.005em;margin-top:14px}
+h1 em{font-style:normal;color:var(--lime);display:block}
+.sub{font-size:clamp(19px,1.75vw,25px);line-height:1.4;max-width:780px;margin-top:clamp(20px,2.2vw,32px);color:var(--muted)}
+.disc{margin-top:28px;border-left:3px solid var(--lime);padding-left:18px;font-size:16px;color:var(--muted);max-width:760px}
+.disc b{color:#fff}
+section{padding-top:clamp(56px,6.4vw,92px);padding-bottom:clamp(60px,7vw,100px)}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,4.45vw,64px);line-height:1.04;letter-spacing:.01em}
+.lede{font-size:clamp(19px,1.6vw,23px);max-width:820px;margin-top:16px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.card{background:#fff;border:2px solid var(--ink);box-shadow:10px 10px 0 rgba(20,22,15,.12);display:flex;flex-direction:column}
+.photo{min-height:190px;background-color:var(--bg);background-image:radial-gradient(420px 220px at 85% -20%,rgba(149,255,0,.20),transparent 62%),radial-gradient(rgba(149,255,0,.07) 1px,transparent 1px);background-size:auto,14px 14px;border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:center;position:relative;padding:22px 22px 40px}
+.photo span{font-family:Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;font-size:clamp(34px,3.2vw,44px);line-height:1.02;text-align:center;letter-spacing:.01em}
+.badge{position:absolute;left:-2px;bottom:-2px;background:var(--lime);color:var(--bg);font-weight:800;font-size:15px;padding:6px 14px}
+.badge.new{background:var(--cyan)}
+.body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.k{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#3F6608}
+.card h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,2.4vw,32px);line-height:1.06;margin-top:8px}
+.card p{color:var(--soft);margin-top:12px;font-size:17px;line-height:1.5}
+.card p.down{color:var(--ink);border-top:2px solid var(--ink);padding-top:12px;margin-top:16px}
+.card p.down b{font-weight:800}
+.card p.note{font-size:15px}
+.go{margin-top:auto;padding-top:22px}
+.b2{display:block;width:100%;text-align:center;font:800 16px Archivo,"Segoe UI",Arial,sans-serif;padding:13px 12px;background:var(--lime);color:var(--bg);border:2px solid var(--ink)}
+.b2:hover{filter:brightness(1.08)}
+.card.ask{background:var(--lime)}
+.card.ask .body{justify-content:center}
+.card.ask h3{font-size:clamp(36px,3.3vw,46px)}
+.card.ask p{color:var(--ink);font-weight:600}
+.card.ask .b2{background:var(--bg);color:#fff}
+.dark{background:var(--bg);color:var(--muted)}
+.dark h2{color:#fff}
+.re .inner{display:grid;grid-template-columns:1fr auto;gap:clamp(28px,4vw,56px);align-items:center}
+.re p{font-size:clamp(18px,1.46vw,21px);margin-top:14px;max-width:700px}
+.btn{display:inline-block;font-weight:800;font-size:18px;padding:17px 34px;background:var(--lime);color:var(--bg);white-space:nowrap}
+.btn:hover{filter:brightness(1.1)}
+footer{background:var(--bg);color:var(--muted);border-top:1px solid rgba(149,255,0,.24)}
+footer .inner{padding-top:36px;padding-bottom:20px;display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center;font-size:clamp(17px,1.32vw,19px)}
+.flogo{display:block;line-height:0}.flogo img{display:block;height:clamp(44px,4.2vw,60px);width:auto}
+footer b{font-weight:700;color:#fff}
+footer .who{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
+.fine{background:var(--bg);color:#8d927e;font-size:14px}
+.fine .inner{padding-top:0;padding-bottom:30px}
+.suggest{background:var(--paper2);border-top:3px solid var(--ink);scroll-margin-top:84px}
+.suggest .inner{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:clamp(28px,5.5vw,80px)}
+.suggest .side p{margin-top:16px;color:var(--soft)}
+.suggest .mail a{font-weight:800;color:var(--ink);border-bottom:3px solid var(--lime)}
+.ff{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.ff .w{grid-column:1/-1}
+.ff label.l{display:block;font-size:15px;font-weight:800;margin-bottom:6px}
+.ff input[type=text],.ff textarea{width:100%;background:#fff;border:2px solid var(--ink);padding:13px 14px;font:500 17px Archivo,"Segoe UI",Arial,sans-serif;color:var(--ink);border-radius:0}
+.ff textarea{min-height:120px;resize:vertical}
+.ff input:focus,.ff textarea:focus{outline:3px solid var(--cyan);outline-offset:1px}
+.send{display:inline-block;width:auto;padding:16px 40px;cursor:pointer}
+.hp{position:absolute;left:-9999px}
+html{scroll-behavior:smooth}
+@media (max-width:1040px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){nav ul li:not(.re-link){display:none}nav li.re-link{margin-left:0;padding-left:0;border-left:0}.re .inner,.suggest .inner,.ff{grid-template-columns:1fr}.btn{padding:16px 26px}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.photo{min-height:150px}}
+nav ul a{white-space:nowrap}
+@media (max-width:420px){.mark img{height:34px}nav li.re-link a{font-size:15px}}
+@media (max-width:340px){.mark img{height:30px}nav li.re-link a{font-size:13px}}
+</style>
+</head>
+<body id="top">
+
+<nav><div class="inner">
+  <a class="mark" href="../index.html"><img src="../images/logo.svg" alt="Bailey &amp; Brooks" width="2740" height="582"></a>
+  <ul>
+    <li><a class="on" href="index.html"><i>the</i> Wheelchair Co.</a></li>
+    <li class="re-link"><a href="../index.html"><i>the</i> Real Estate Co.</a></li>
+  </ul>
+</div></nav>
+
+<header class="top"><div class="inner">
+  <div class="eyebrow">Bailey &amp; Brooks, <i>the</i> Wheelchair Co.</div>
+  <h1>What I use.<em>Every day.</em></h1>
+  <p class="sub">20 years in a wheelchair. This is the gear that has held up for me. If it is on this page, I bought it myself.</p>
+  <p class="disc"><b>Straight up:</b> some links on this page may earn me a small percentage if you buy. It does not cost you anything extra.</p>
+</div></header>
+
+<section><div class="inner">
+  <h2>The list</h2>
+  <p class="lede">Short on purpose. I will add to it as I find things worth adding.</p>
+  <div class="grid">
+    <article class="card">
+      <div class="photo"><span>Seating Cushion</span><div class="badge">20 years</div></div>
+      <div class="body">
+        <span class="k">The chair</span>
+        <h3>Roho Low Profile Cushion</h3>
+        <p>All around great cushion. I have used it for 20 years with no pressure sores. Low profile, so it doesn't move around below you too much, yet still gives good protection.</p><p class="down"><b>Downside:</b> it is air, and they do get pinholes.</p>
+        <div class="go"><a class="b2" href="https://www.amazon.com/s?k=ROHO+Low+Profile+single+compartment+wheelchair+cushion" target="_blank" rel="noopener sponsored nofollow">See it on Amazon</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="photo"><span>Everyday Tires</span><div class="badge">The standard</div></div>
+      <div class="body">
+        <span class="k">The chair</span>
+        <h3>Schwalbe Marathon Plus Tires</h3>
+        <p>Best tire for wheelchairs, hands down. Good lifespan. They don't leave as many tire marks and don't squeak as much on tile, wood, etc.</p>
+        <div class="go"><a class="b2" href="https://www.amazon.com/s?k=Schwalbe+Marathon+Plus+wheelchair+tires+pair" target="_blank" rel="noopener sponsored nofollow">See it on Amazon</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="photo"><span>Shower Chair</span><div class="badge">Cheap to replace</div></div>
+      <div class="body">
+        <span class="k">The bathroom</span>
+        <h3>Drive Medical Padded Shower Chair</h3>
+        <p>Sturdy, padded and cheap. They are in showers, so they get dirty quick. Cheap enough to replace once it is beyond cleaning.</p>
+        <div class="go"><a class="b2" href="https://www.amazon.com/s?k=Drive+Medical+padded+transfer+bench+commode+chair+gray" target="_blank" rel="noopener sponsored nofollow">See it on Amazon</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="photo"><span>Travel Shower Chair</span><div class="badge new">Just ordered</div></div>
+      <div class="body">
+        <span class="k">Travel</span>
+        <h3>Folding Travel Shower Chair</h3>
+        <p>Just ordered this and am looking forward to being comfortable showering while vacationing. I will report back once it has a few trips on it.</p>
+        <div class="go"><a class="b2" href="https://www.amazon.com/s?k=toslax+3+in+1+folding+bedside+commode+shower+chair" target="_blank" rel="noopener sponsored nofollow">See it on Amazon</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="photo"><span>Butt Rockets</span><div class="badge">20 years</div></div>
+      <div class="body">
+        <span class="k">Daily routine</span>
+        <h3>Magic Bullets</h3>
+        <p>I've used them for 20 years and it's just the way I do it.</p><p class="note">Over the counter. Go by the box and your own doctor.</p>
+        <div class="go"><a class="b2" href="https://www.amazon.com/s?k=Magic+Bullet+suppository+CCMB100+Concepts+in+Confidence" target="_blank" rel="noopener sponsored nofollow">See it on Amazon</a></div>
+      </div>
+    </article>
+
+    <article class="card ask">
+      <div class="body">
+        <span class="k" style="color:var(--ink)">Your turn</span>
+        <h3>What works for you?</h3>
+        <p>If you are in a chair and something has held up for you, tell me. I will try it, and if it earns a spot it goes on the list.</p>
+        <div class="go"><a class="b2" href="#suggest">Tell me about it</a></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="suggest" id="suggest"><div class="inner">
+  <div class="side">
+    <h2>Tell me what works.</h2>
+    <p>If you are in a chair and something has held up for you, send it over. I will try it, and if it earns a spot it goes on the list.</p>
+    <p class="mail">Rather email? <a href="mailto:ricky@baileyandbrooks.com">ricky@baileyandbrooks.com</a></p>
+  </div>
+  <form class="ff" name="wheelchair-suggestion" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="wheelchair-suggestion"><p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div><label class="l" for="s-name">Your name</label><input type="text" id="s-name" name="name" autocomplete="name"></div>
+    <div><label class="l" for="s-email">Your email, if you want a reply</label><input type="text" id="s-email" name="email" inputmode="email" autocomplete="email"></div>
+    <div class="w"><label class="l" for="s-product">What is the product?</label><input type="text" id="s-product" name="product" required placeholder="Name of the product"></div>
+    <div class="w"><label class="l" for="s-link">Link to it, if you have one</label><input type="text" id="s-link" name="product-link" inputmode="url" placeholder="Paste a link from Amazon or anywhere else"></div>
+    <div class="w"><label class="l" for="s-why">Why does it work for you?</label><textarea id="s-why" name="why-it-works"></textarea></div>
+    <div class="w"><button class="b2 send" type="submit">Send it</button></div>
+  </form>
+</div></section>
+
+<section class="dark re"><div class="inner">
+  <div>
+    <h2>Buying, selling or leasing real estate in California?</h2>
+    <p>Same guy. Bailey &amp; Brooks, <i>the</i> Real Estate Co. Commercial and Residential.</p>
+    <p>Outside California? I work with a network of reputable commercial and residential brokers throughout the US.</p>
+  </div>
+  <a class="btn slant" href="../index.html">Go to <i>the</i> Real Estate Co.</a>
+</div></section>
+
+<footer><div class="inner">
+  <a class="flogo" href="../index.html"><img src="../images/logo.svg" alt="Bailey &amp; Brooks" width="2740" height="582"></a>
+  <span class="who"><span>Ricky James, Broker/Owner</span><span><b>CA DRE #01984985</b></span><a href="tel:+17602122185"><b>760.212.2185</b></a><a href="mailto:ricky@baileyandbrooks.com"><b>ricky@baileyandbrooks.com</b></a><a href="https://www.instagram.com/baileyandbrooksco/" target="_blank" rel="noopener"><b>Instagram</b></a><a href="https://www.facebook.com/baileyandbrooksco" target="_blank" rel="noopener"><b>Facebook</b></a></span>
+</div></footer>
+<div class="fine"><div class="inner">These are products I use myself. Nothing on this page is medical advice.</div></div>
+
+</body>
+</html>
