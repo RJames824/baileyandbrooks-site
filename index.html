@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bailey &amp; Brooks, the Real Estate Co.</title>
-<meta name="description" content="1% commission to sell. 1% to buy. 2% on commercial leases. Commercial and Residential real estate throughout California. Ricky James, Broker/Owner, CA DRE #01984985. 760.212.2185.">
+<meta name="description" content="1% commission to sell. 1% to buy. Commercial and Residential real estate in San Diego County and Riverside County. Ricky James, Broker/Owner, CA DRE #01984985. 760.517.8240.">
 <meta property="og:title" content="Bailey &amp; Brooks, the Real Estate Co.">
-<meta property="og:description" content="1% commission to sell. 1% to buy. 2% on commercial leases. Commercial and Residential throughout California.">
+<meta property="og:description" content="1% commission to sell. 1% to buy. Commercial and Residential in San Diego County and Riverside County.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://baileyandbrooks.com/">
 <meta property="og:image" content="https://baileyandbrooks.com/images/share.png">
@@ -40,7 +40,7 @@ nav .tel{display:inline-block;background:var(--lime);color:var(--bg);padding:10p
 h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:min(168px,11.6vw);line-height:.96;letter-spacing:.005em;padding-top:clamp(36px,4.5vw,64px)}
 h1 em{font-style:normal;color:var(--lime);display:block}
 h1 .pct{font-size:.5em;position:relative;top:-.7em;margin-left:.04em}
-.fees{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.2vw,32px);margin-top:clamp(28px,3.2vw,48px)}
+.fees{display:grid;grid-template-columns:1fr;gap:clamp(16px,2.2vw,32px);margin-top:clamp(28px,3.2vw,48px)}
 .fee{background:var(--bg2);border-top:5px solid var(--lime);padding:clamp(22px,2.6vw,38px)}
 .fee.lease{border-top-color:var(--cyan)}
 .fee .lbl{font-weight:800;font-size:clamp(13px,1.05vw,15px);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
@@ -192,165 +192,393 @@ nav li.wc a{white-space:nowrap}
 @media (max-width:420px){.mark img{height:34px}nav li.wc a{font-size:15px}}
 @media (max-width:340px){.mark img{height:30px}nav li.wc a{font-size:13px}}
 @media (max-width:900px){nav ul{display:flex}nav ul li:not(.wc){display:none}nav li.wc{margin-left:0;padding-left:0;border-left:0}}
+.ways h2 em{font-style:normal;color:var(--lime)}
+.ways .lede{color:var(--muted);max-width:880px}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.way{background:var(--bg2);border:1px solid rgba(149,255,0,.4);border-top:6px solid var(--lime);padding:30px 30px 32px;display:flex;flex-direction:column}
+.way.buy{border-color:rgba(0,255,243,.4);border-top-color:var(--cyan)}
+.way .k{color:var(--lime)}.way.buy .k{color:var(--cyan)}
+.way h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#fff;font-size:clamp(38px,3.9vw,58px);line-height:1;margin-top:10px}
+.way p{color:var(--muted);margin-top:14px;font-size:18px}
+.way ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:0 26px;margin:22px 0 28px;counter-reset:w}
+.way li{counter-increment:w;color:#fff;font-weight:600;font-size:17px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.13);display:flex;gap:12px;align-items:baseline}
+.way li:before{content:counter(w);font-family:Anton,Impact,sans-serif;color:var(--lime);font-size:20px;min-width:22px}
+.way.buy li:before{color:var(--cyan)}
+.way .go{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px}
+.way .b2{width:auto;flex:1 1 230px;text-decoration:none}
+.way .b2.c{background:var(--cyan);color:var(--bg)}
+.way .b2.g{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.ways .fine{margin-top:26px;color:var(--muted);font-size:16px}
+@media(max-width:900px){.wgrid{grid-template-columns:1fr}}
+@media(max-width:480px){.way{padding:24px 20px}.way ol{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
+.do .howbtn{display:inline-block;width:auto;margin-top:30px;padding-left:34px;padding-right:34px;text-decoration:none}
+
+/* ===== Look A: white, lime as the one pop ===== */
+:root{--bg:#111214;--bg2:#f5f5f7;--lime:#95FF00;--cyan:#111214;--paper:#fff;--paper2:#f5f5f7;--ink:#111214;--soft:#5b5f66;--muted:#5b5f66;--green:#2f6b00}
+body{background:#fff;color:#111214}
+.slant{clip-path:none!important;border-radius:999px}
+nav{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid #e6e6ea;color:#111214}
+nav ul{color:#3b3e44} nav ul a:hover,nav .r a:hover{color:#000}
+nav ul a[style]{color:#111214!important;font-weight:800}
+nav .tel,nav .r .go{background:#fff;color:#111214;border:1px solid #c4c4ca;border-radius:999px;padding:8px 18px}
+nav .r{color:#3b3e44}
+nav li.wc{border-left-color:#d9d9de} nav li.wc a{color:#3b3e44} nav li.wc a:hover{color:#000}
+.top{background:#fff;background-image:none;color:#111214}
+h1,h2,h3,.path h3,.panel h3,.way h3,.pane h2,.card h3,.next h2{font-family:Archivo,"Segoe UI",Helvetica,Arial,sans-serif!important;font-weight:700!important;text-transform:none!important;letter-spacing:-.03em!important}
+h1{font-size:min(112px,9.4vw);line-height:1}
+h1 em{color:#111214}
+h2{font-size:clamp(34px,3.6vw,52px);line-height:1.06}
+.num,.fee .num,.res .big,.thatsit .big,.thatsit .slogan,.rail button i,.way li:before{font-family:Archivo,"Segoe UI",Helvetica,Arial,sans-serif!important;font-weight:800!important;letter-spacing:-.04em;text-transform:none!important}
+.sub{color:#3b3e44} .sub b{color:#111214}
+.eyebrow{color:#6b6f76}
+.safe{color:#5b5f66} .safe span:before{border-color:#2f6b00}
+.fee{background:#f5f5f7;border-top:0;border-radius:26px;color:#111214}
+.fee .lbl{color:#6b6f76}
+.fee .num,.fee.lease .num{color:#111214}
+.fee ul{border-top:1px solid #dcdce1}
+.thatsit .list{border-left:3px solid #95FF00}
+.thatsit .slogan .g,.thatsit .slogan .c{color:#111214}
+.btn{border-radius:999px}
+.btns .btn{background:#fff;color:#111214;border:1px solid #c4c4ca}
+.btns .btn.y{background:#95FF00;color:#111214;border-color:#95FF00}
+.btn.dark{background:#111214;color:#fff}
+.btn.line{background:#fff;color:#111214;box-shadow:inset 0 0 0 1px #c4c4ca}
+.do dl div{border-top:1px solid #dcdce1} .do dl div:last-child{border-bottom:1px solid #dcdce1}
+.svc h3,.k{color:#2f6b00;font-weight:800!important;letter-spacing:.1em!important;text-transform:uppercase!important;font-size:13px!important}
+.svc li:before{background:#95FF00;border:0;border-radius:50%;transform:none;width:8px;height:8px}
+.dark{background:#f5f5f7;color:#3b3e44}
+.dark h2{color:#111214}
+.story .big{color:#111214}
+.shot{border:0;border-radius:26px;box-shadow:none;background:#e9e9ee}
+.name{background:#fff} .name h3{color:#111214;font-size:clamp(22px,1.8vw,26px)!important}
+.name .both{border-top:1px solid #dcdce1}
+.dealgrid{border-top:1px solid #dcdce1} .deal{border-left:1px solid #dcdce1}
+.tag{background:#f5f5f7;color:#111214;border-radius:999px}
+.contact{background:#95FF00;color:#111214}
+.contact h2{font-size:min(96px,11vw)}
+footer{background:#f5f5f7;color:#5b5f66;border-top:1px solid #e6e6ea}
+footer b{color:#111214}
+.help{background:#fff}
+.lede{color:#5b5f66}
+.path,.pane,.card{border:1px solid #e3e3e8;border-radius:24px;box-shadow:none}
+.b2{background:#111214;color:#fff;border-radius:999px}
+.b2.y{background:#95FF00;color:#111214}
+.b2.o{background:#fff;color:#111214;border:1px solid #c4c4ca}
+.csel{border:1px solid #c4c4ca;background:#fff;border-radius:14px}
+.loop{border-top:1px solid #dcdce1}
+.panel{border-top:1px solid #dcdce1}
+.ff input[type=text],.ff textarea,input[type=text],input[type=email],input[type=tel],textarea,select{border:1px solid #c4c4ca!important;border-radius:14px!important}
+.chips span{border:1px solid #c4c4ca;border-radius:999px}
+.chips input:checked+span{background:#95FF00;border-color:#95FF00}
+.calc .lede,.ways .lede{color:#5b5f66} .ways .lede b{color:#111214!important}
+.tab{background:#fff;color:#111214;border:1px solid #c4c4ca;border-radius:999px}
+.tab.on{background:#95FF00;color:#111214;border-color:#95FF00}
+.lab{color:#2f6b00}
+.f label{color:#111214}
+.f input,.f select{border:1px solid #c4c4ca!important}
+.f small{color:#5b5f66}
+.res{background:#fff;border:1px solid #e3e3e8;border-radius:24px;box-shadow:none}
+.res .t{color:#6b6f76} .res .big{color:#111214} .res .per{color:#111214}
+.res td{border-top:1px solid #ececf0} .res td:last-child{color:#111214}
+.fine{color:#5b5f66}
+.p19 p.me{border-left:4px solid #95FF00}
+.p19 a.more{border-bottom:3px solid #95FF00}
+.ways h2 em{color:#111214}
+.way,.way.buy{background:#fff;border:1px solid #e3e3e8;border-top:1px solid #e3e3e8;border-radius:24px}
+.way .k,.way.buy .k{color:#2f6b00}
+.way h3{color:#111214} .way p{color:#5b5f66}
+.way li{color:#111214;border-bottom:1px solid #ececf0}
+.way li:before,.way.buy li:before{color:#6b6f76}
+.way .b2.c{background:#111214;color:#fff}
+.way .b2.g{background:#fff;color:#111214;box-shadow:inset 0 0 0 1px #c4c4ca}
+.rail{background:#f5f5f7;color:#111214;border-radius:22px}
+.rail h2{color:#6b6f76;font-size:12.5px!important;letter-spacing:.14em!important;text-transform:uppercase!important;font-weight:800!important}
+.rail button{color:#5b5f66} .rail button:hover{color:#000}
+.rail button i{color:#9a9da3}
+.rail li.on button{color:#111214;border-left-color:#95FF00;background:#fff}
+.rail li.on button i{color:#111214} .rail li.done button i{color:#2f6b00}
+.rail .tiny{color:#5b5f66;border-top:1px solid #dcdce1}
+.pane .n{color:#2f6b00}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #111214;outline-offset:3px}
+
+.real{background:#f5f5f7;color:#111214;border-left:4px solid #95FF00;border-radius:18px}
+.real h4{color:#2f6b00} .real p{color:#3b3e44} .real p b,.real p.me b{color:#111214}
+.sample{border:1px solid #e6dfa0;border-radius:14px}
+.money td,.q,.facts2 td,.terms td,.tl li,.cardL .by{border-bottom-color:#ececf0}
+.range{border:1px solid #dcdce1;border-radius:18px;overflow:hidden} .range div{border-right:1px solid #dcdce1}
+.range b,.cardL .price,.offer .p,.offer .net b{font-family:Archivo,"Segoe UI",Helvetica,Arial,sans-serif!important;font-weight:800!important;letter-spacing:-.03em}
+.cardL,.offer,.terms{border:1px solid #e3e3e8;border-radius:20px;overflow:hidden}
+.offer.best{box-shadow:inset 0 0 0 2px #95FF00} .offer .net{border-top:1px solid #dcdce1}
+.photo{background:#f1f1f4} .photo b{background:#95FF00;color:#111214;border-radius:0 999px 999px 0}
+.terms .hd{background:#f5f5f7;color:#111214} .terms .hd span{color:#2f6b00}
+.signed{border:1px dashed #2f6b00;border-radius:16px}
+.prog i{background:#ececf0} .prog u{background:#95FF00}
+
+h3.sec{border-top:1px solid #dcdce1;color:#2f6b00;font-size:13px!important;letter-spacing:.14em!important;text-transform:uppercase!important;font-weight:800!important}
+.read,.never,.key,.pk,.box,.tally div,.ten div,.demo,.send{border:1px solid #e3e3e8;border-radius:18px;box-shadow:none}
+.read,.never{background:#f5f5f7}
+.key{background:#fffbe0;border-color:#ece3a3}
+.counter{background:#f5f5f7;color:#111214;border-left:4px solid #95FF00;border-radius:16px} .counter b{color:#111214}
+.pk{overflow:hidden} .pk .hd,.demo .bar{background:#f5f5f7;color:#111214} .demo .bar .safe{color:#2f6b00} .demo{overflow:hidden}
+.tally div.me{background:#f5f5f7;color:#111214} .tally .me small{color:#2f6b00}
+.tally b,.pickmode span b,.send h3,.home b,.step h3,.pane h3,.clock b,.ten i,.step:before,summary:after{font-family:Archivo,"Segoe UI",Helvetica,Arial,sans-serif!important;font-weight:700!important;text-transform:none!important;letter-spacing:-.02em!important}
+.pickmode span{border:1px solid #c4c4ca;border-radius:18px}
+.pickmode input:checked+span{background:#95FF00;border-color:#95FF00}
+.real li span{color:#2f6b00}
+.home{background:#f5f5f7;color:#111214;border-left:0;border-radius:18px} .home small{color:#2f6b00}
+.rec{background:#111214;color:#fff;border-radius:999px;padding:2px 9px}
+h1 .c{color:#111214}
+.btn.alt{background:#fff;color:#111214;box-shadow:inset 0 0 0 1px #c4c4ca}
+.disc{border-left:3px solid #95FF00;color:#5b5f66}
+section.dk{background:#f5f5f7;color:#111214} .dk h2 em{color:#111214}
+.step:before{color:#111214} .step .get b{color:#2f6b00}
+.human div{border-left:3px solid #95FF00;color:#5b5f66}
+.dots i.on{background:#111214}
+.box.dkb{background:#f5f5f7;color:#111214} .box.dkb h4{color:#2f6b00}
+.tl time,.tl li.live time,.tl li.live span{color:#2f6b00}
+.clock{border-top:1px solid #dcdce1} details:first-of-type{border-top:1px solid #dcdce1} details{border-bottom-color:#dcdce1!important}
+.ten i{color:#111214}
+.range div.mid{background:#95FF00}
+
+h2 em{color:#111214}
+section.dk .step{border:1px solid #e3e3e8!important;background:#fff;border-radius:20px}
+section.dk .step,section.dk .step h3,section.dk h3,section.dk h4,section.dk .human b{color:#111214}
+section.dk p,section.dk .step p,section.dk .step .get,section.dk .human div,section.dk .lede{color:#5b5f66}
+section.dk .step .get b{color:#2f6b00}
+
+.wgrid .way:not(:first-child) .b2.y,.paths .path:not(:first-child) .b2.y{background:#111214;color:#fff}
+.contact{background:#fff;color:#111214;border-top:1px solid #e6e6ea;padding-top:clamp(44px,5vw,72px);padding-bottom:clamp(44px,5vw,72px)}
+.contact h2{font-size:clamp(30px,3.2vw,46px)}
+.contact .row{font-size:clamp(19px,1.8vw,25px);font-weight:700;margin-top:16px;gap:10px clamp(24px,4vw,56px)}
+.contact .row a{border-bottom:2px solid #95FF00} .contact .row a:hover{border-bottom-color:#111214}
+.dk [style*="color:#fff"],.dark [style*="color:#fff"]{color:#111214!important}
+
+/* Look A extras */
+nav .on{color:#111214;font-weight:800} nav li.re-link{border-left-color:#d9d9de}
+.disc b{color:#111214}
+.photo span{color:#8a8d93!important;font-family:Archivo,"Segoe UI",Arial,sans-serif!important;font-weight:800!important;text-transform:none!important;letter-spacing:-.02em!important}
+.badge{background:#95FF00;color:#111214;border-radius:0 999px 999px 0}.badge.new{background:#111214;color:#fff}
+.who b{color:#111214}
+.top .tagl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:22px 0 0;color:#111214}.top .tagl b{flex-basis:100%;font-size:34px;font-weight:800;letter-spacing:-.025em;line-height:1.1}.top .tagl span{font-size:21px;font-weight:600;letter-spacing:-.01em}.top .tagl i{font-style:normal;background:#95FF00;box-shadow:inset 0 0 0 2px #111214;border-radius:999px;padding:6px 16px;font-size:16px;font-weight:800;white-space:nowrap}@media(max-width:720px){.top .tagl{gap:8px 10px;margin-top:16px}.top .tagl b{font-size:22px}.top .tagl span{font-size:15px}.top .tagl i{font-size:13px;padding:5px 12px}}.top .svc-area{font-weight:800;font-size:34px;line-height:1.15;letter-spacing:.05em;text-transform:uppercase;color:#111214;margin:20px 0 0}.top h1 .htm{font-size:.2em;font-weight:700;vertical-align:top;position:relative;top:.55em;margin-left:.08em;letter-spacing:0}.top .svc-area em{font-style:normal}.top .tagl{gap:2px .3em!important}.top .svc-area .amp{height:1.12em;width:auto;display:inline-block;vertical-align:-.2em;margin:0 .28em}@media(max-width:720px){.top .svc-area span{display:inline!important}.top .svc-area em{display:inline!important}.top .svc-area span:last-child{display:block!important}.top .svc-area .amp{margin:0 0 0 .28em}}.top .tagl span{white-space:nowrap}@media(max-width:720px){.top .svc-area{font-size:22px;letter-spacing:.01em}.top .svc-area span{display:block;white-space:nowrap}.top .svc-area em{display:none}}
+/* all buttons lime */
+.b2,.b2.y,.b2.o,.b2.g,.b2.c,.btn,.btn.alt,.btn.dark,.btn.line,.btns .btn,.way .b2.g,.way .b2.c,.wgrid .way:not(:first-child) .b2.y,.paths .path:not(:first-child) .b2.y,.card.ask .b2{background:#95FF00!important;color:#111214!important;border:0!important;box-shadow:none!important;border-radius:999px}
+.card.ask{background:#f5f5f7!important}
+.tm{font-size:.34em;font-weight:700;vertical-align:super;letter-spacing:0;margin-left:.06em;line-height:0}
+h3 .tm,.way h3 .tm{font-size:.45em}
+nav a.cta{background:#95FF00;color:#111214!important;border-radius:999px;padding:8px 18px;font-weight:800}
+@media (max-width:900px){nav ul li.cta-li{display:block!important}}
+.startnote{margin-top:12px;font-size:16px;color:#5b5f66;max-width:340px}.startnote b{color:#111214}
+.rs{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:30px}.rs .b2{width:auto;padding:13px 22px;text-decoration:none}.rs .csel{width:auto;min-width:240px;margin:0;padding:12px 14px}.rs>div{display:flex;flex-direction:column;gap:6px}
+
+/* 2EZ block on the home page */
+.ez{background:#f5f5f7}
+.ez .inner{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.ez h2{font-size:clamp(46px,5.6vw,84px)!important;line-height:.98}
+.ez .ezsub{font-size:clamp(18px,1.5vw,21px);color:#3b3e44;margin-top:18px;max-width:440px}.ez .ezsub b{color:#111214}
+.ez .b2{display:inline-block;width:auto;margin-top:26px;padding:16px 30px;text-decoration:none;font-size:18px}
+.ez h3.why{font-size:clamp(26px,2.4vw,34px)!important;line-height:1.1}
+.ez .whyl{color:#5b5f66;margin-top:10px;max-width:760px}
+.ezc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.ezcard{background:#fff;border:1px solid #e3e3e8;border-radius:22px;padding:22px 20px}
+.ezcard h4{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-top:8px;line-height:1.15}
+.ezcard p{color:#5b5f66;font-size:15.5px;line-height:1.5;margin-top:10px}
+@media (max-width:1100px){.ezc{grid-template-columns:1fr}}
+@media (max-width:900px){.ez .inner{grid-template-columns:1fr}}
+/* trial cards: names on one line, steps line up, button right under the list */
+.way h3{font-size:clamp(24px,2.5vw,36px)!important;white-space:nowrap;line-height:1.1}
+.way{padding:24px 26px 26px}
+.way p{margin-top:10px;font-size:16.5px}
+.way ol{margin:16px 0 18px}
+.way li{padding:6px 0;font-size:16px}
+.way .go{margin-top:0}
+@supports (grid-template-rows:subgrid){.wgrid .way{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}.wgrid .way .go{align-self:end}}
+@media(max-width:480px){.way h3{white-space:normal}}
+/* footer */
+footer.ft{background:#f5f5f7;color:#5b5f66;border-top:1px solid #e6e6ea}
+footer.ft .inner{display:block;padding-top:clamp(36px,4vw,56px);padding-bottom:28px;font-size:16px}
+.ft .frow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.ft .flogo img{height:clamp(44px,4.2vw,58px);width:auto;display:block}.ft .base{gap:6px 10px!important}.ft .base .bar{color:#9aa0a6;font-weight:500}.ft .base .lic{margin-left:auto;color:#5b5f66;font-weight:500}
+.ft .soc{display:flex;flex-wrap:wrap;gap:10px}
+.ft .soc a{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #d9d9de;border-radius:999px;padding:9px 16px;font-weight:700;color:#111214;font-size:15px;text-decoration:none}
+.ft .soc a:hover{border-color:#111214}
+.ft .soc svg{width:15px;height:15px;display:block}
+.ft .soc a.ico{background:none;border:0;padding:0;border-radius:0}.ft .soc a.ico+a.ico{margin-left:8px}.ft .soc a.ico img{width:34px;height:34px;display:block}
+.ft .who{flex:1;min-width:260px;font-size:15.5px;line-height:1.6;color:#5b5f66;padding-left:clamp(0px,2.4vw,34px)}.ft .who b{color:#111214}.ft .who a{color:#111214;font-weight:700;text-decoration:none}
+@media(max-width:760px){.ft .who{flex-basis:100%;padding-left:0}}
+.ft .cols{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:22px clamp(28px,5vw,80px);margin-top:34px;padding-top:28px;border-top:1px solid #dcdce1}
+.ft .cols h5{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#2f6b00;margin-bottom:10px}
+.ft .cols a{display:block;color:#111214;font-weight:600;padding:4px 0;text-decoration:none}
+.ft .cols a:hover{text-decoration:underline}
+.ft .base{margin-top:26px;padding-top:18px;border-top:1px solid #dcdce1;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.ft .base b{color:#111214}.ft .base a{color:#111214;font-weight:700;text-decoration:none}
+@media (max-width:640px){.ft .cols{grid-template-columns:1fr 1fr}}
+.fee .num .eq,.of2{color:#111214!important}.eq{display:inline-block;font-size:.2em;line-height:1.05;letter-spacing:0;text-align:right;margin-right:.45em;vertical-align:.55em;color:#5b5f66}
+nav .cta{white-space:nowrap}@media(max-width:620px){nav .inner:has(li.cta-li ~ li.cta-li){flex-wrap:wrap;row-gap:8px;padding-bottom:10px}nav ul:has(li.cta-li ~ li.cta-li){width:100%;gap:8px!important}nav ul:has(li.cta-li ~ li.cta-li) li.cta-li{flex:1}nav ul:has(li.cta-li ~ li.cta-li) li.cta-li .cta{display:block;text-align:center;font-size:14px;padding:9px 6px}}
+.story .inner{grid-template-columns:minmax(0,1fr) auto!important;gap:clamp(28px,3.4vw,48px)!important}
+.story p{font-size:clamp(14.5px,1.02vw,15.5px)!important;line-height:1.5;margin-top:10px!important;max-width:none!important}
+.story .sth{grid-column:1/-1;margin:0}.story .inner{row-gap:16px!important}.story .inner>div>p:first-child{margin-top:0!important}.story .shot{margin-top:0!important}
+.story .shot{width:clamp(170px,17vw,240px)!important;height:auto!important;max-width:none}
+@media(max-width:760px){.story .inner{grid-template-columns:1fr!important}.story .shot{width:150px!important}}
+.story p.nmh{margin-top:16px!important}.story p.nmh b,.story p.nmw b{color:#111214}.story p.nmw{margin-top:4px!important}.story .inner{align-items:start}
+.story .nm2{background:none;margin-top:clamp(40px,5vw,72px)}
+.story .nm2 .inner{padding-top:clamp(36px,4.4vw,60px)}
+.story .nm2 .nmrule{display:block!important;padding-top:0!important;padding-bottom:0!important}.story .nm2 .nmrule i{display:block;border-top:1px solid #dcdce1}
+.story .nm2 h2{font-size:clamp(26px,2.7vw,40px)}
+.story .nm2 p{margin-top:10px;font-size:inherit;max-width:none}
+.story .nm2 .both{font-size:clamp(18px,1.46vw,21px);max-width:760px;margin-top:0;padding-top:22px}
+.who2{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 14px}#research [hidden]{display:none!important}@media(max-width:520px){.who2{gap:8px}.who2 .wb{padding:10px 13px!important;font-size:14.5px!important}}
+.who2 .wl{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#2f6b00;margin-right:6px}
+.who2 .wb{font:inherit;font-weight:800;font-size:16px;color:#111214;background:#fff;border:2px solid #d9d9de;border-radius:999px;padding:11px 20px;cursor:pointer}
+.who2 .wb.on{background:#95FF00;border-color:#95FF00}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.4vw,64px);align-items:start}
+.r2 .rc+.rc{border-left:1px solid #e3e3e8;padding-left:clamp(28px,4.4vw,64px)}
+.r2 h2{font-size:clamp(28px,3vw,44px)!important;margin-bottom:14px}
+.r2 .lede{font-size:clamp(16px,1.2vw,18px)!important;line-height:1.6;margin:0 0 14px!important;max-width:none!important}
+.r2 .lede b{color:#111214}
+.rbox{background:#f5f5f7;border-radius:20px;padding:clamp(18px,1.8vw,26px);margin-top:10px;display:grid;gap:16px}
+.rbox .rpick .csel{width:100%;max-width:none}.rbox .rpick .cl{display:block;margin-bottom:9px}.rbox .rpick .csel:focus,.rbox .rpick .csel:focus-visible{outline:2px solid #111214!important;outline-offset:0!important}.rbox .rpick.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.rbox .rpick.two{grid-template-columns:1fr}}
+.rgrp{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center}
+.rlab{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#111214}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r2 .rbtns .b2{display:flex!important;align-items:center;justify-content:center;width:100%!important;text-align:center;padding:13px 10px!important;font-size:15.5px!important;white-space:nowrap}
+@media(max-width:1180px){.rgrp{grid-template-columns:1fr;gap:8px}}
+@media(max-width:420px){.rbtns{grid-template-columns:1fr}}
+.r2 .rs{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:6px}
+.r2 .rs .b2,.r2 .b2{margin:0!important;display:inline-block!important;width:auto!important}
+.r2 [data-for]>.b2{margin-top:8px!important}
+.r2 .fine2{font-size:14px;color:#5b5f66;margin-top:16px}
+@media(max-width:860px){.r2{grid-template-columns:1fr}.r2 .rc+.rc{border-left:0;padding-left:0;border-top:1px solid #e3e3e8;padding-top:28px}}
+.ws4u{margin-top:clamp(40px,5vw,72px);padding-top:clamp(36px,4.4vw,64px);border-top:1px solid #e3e3e8}
+.ws4u .lede{margin-bottom:14px}
+.ws4u .lede b{color:#111214}
+.ws4u .b2{margin-top:14px;display:inline-block!important;width:fit-content!important}
+.fee .num .pm{display:inline-flex;flex-direction:column;align-items:flex-start;margin-left:.07em}
+.fee .num .pm .comm{margin-left:0}
+.fee .num .of2{font-size:clamp(17px,1.55vw,22px);line-height:1.2;font-weight:700;letter-spacing:0;margin:6px 0 0 2px;color:#111214}
+@media(min-width:1101px){.fee .num{padding-bottom:34px}.fee .num .pm{position:relative}.fee .num .of2{position:absolute;left:100%;top:100%;margin:2px 0 0 10px;white-space:nowrap}}
+.thatsit .slogan{border-left:3px solid #95FF00;padding-left:clamp(16px,2.2vw,32px)}
+.do .inner.wd{display:block}
+.do .wd h2{margin-bottom:clamp(22px,2.6vw,36px)}.do .wd h2.rc .amp{height:1.08em;width:auto;display:inline-block;vertical-align:-.17em;margin:0 .1em}
+.do .wrow{display:grid;grid-template-columns:minmax(0,210px) 1fr;gap:14px 28px;align-items:center;padding:clamp(18px,2vw,26px) 0;border-top:1px solid #dcdce1}
+.do .wrow:last-child{border-bottom:0}
+#what .wd .wrow{background:#95FF00;border:2px solid #111214!important;border-radius:20px;padding:clamp(16px,1.6vw,22px) clamp(18px,2vw,28px)!important;margin-top:12px}
+#what .wd .wrow h3{color:#111214!important}
+.wd .wrow li{background:#fff!important;border:2px solid #111214!important}
+.do .wrow h3{font-size:13px!important;font-weight:800!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#2f6b00!important;margin:0!important}
+.do .wrow ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+.do .wrow li{background:#f5f5f7;border:2px solid #95FF00;border-radius:14px;padding:18px 18px;font-weight:800;font-size:clamp(16px,1.35vw,19px);color:#111214;text-align:center;margin:0;display:flex;align-items:center;justify-content:center;line-height:1.25;min-height:66px}
+.do .wrow li:before{display:none!important;content:none!important}
+@media(max-width:1000px){.do .wrow ul{grid-template-columns:repeat(3,minmax(0,1fr))}.do .wrow ul.two{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.do .wrow{grid-template-columns:1fr}.do .wrow ul{grid-template-columns:1fr 1fr}.do .wrow li{padding:14px 10px}}
 </style>
+<style id="bb-ft">footer.ft{background:#f5f5f7!important;color:#5b5f66!important;border-top:1px solid #e6e6ea!important;padding:0!important;font-size:16px!important;text-align:left}footer.ft .inner{display:block!important;padding-top:clamp(36px,4vw,56px);padding-bottom:28px;font-size:16px}footer.ft .frow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}footer.ft .flogo img{height:clamp(44px,4.2vw,58px)!important;width:auto;display:block}footer.ft .soc{display:flex;flex-wrap:wrap;gap:10px}footer.ft .soc a.ico{background:none;border:0;padding:0;border-radius:0;display:inline-flex}footer.ft .soc a.ico+a.ico{margin-left:8px}footer.ft .soc a.ico img{width:34px!important;height:34px!important;display:block}footer.ft .who{display:block!important;flex:1;min-width:260px;font-size:15.5px;line-height:1.6;color:#5b5f66;padding-left:clamp(0px,2.4vw,34px)}footer.ft .who b{color:#111214!important}footer.ft .who a{color:#111214;font-weight:700;text-decoration:none}footer.ft .cols{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:22px clamp(28px,5vw,80px);margin-top:34px;padding-top:28px;border-top:1px solid #dcdce1}footer.ft .cols h5{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#2f6b00;margin:0 0 10px}footer.ft .cols a{display:block;color:#111214;font-weight:600;padding:4px 0;text-decoration:none}footer.ft .cols a:hover{text-decoration:underline}footer.ft .base{margin-top:26px;padding-top:18px;border-top:1px solid #dcdce1;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}footer.ft .base a{color:#111214;font-weight:700;text-decoration:none}footer.ft .base a:hover{text-decoration:underline}footer.ft .base .bar{color:#9aa0a6;font-weight:500}footer.ft .base .marks{margin-left:auto;display:flex;align-items:center;gap:22px}footer.ft .base .marks img{height:46px!important;width:auto!important;display:block}footer.ft .base .lic{margin-left:22px;color:#5b5f66;font-weight:500;line-height:1.3;white-space:nowrap}footer.ft .base .lic b{display:block;color:#111214!important;font-weight:700}footer.ft .base .lic i{display:block;font-style:normal}footer.ft .base .lic{font-size:13.5px}@media(max-width:760px){footer.ft .who{flex-basis:100%;padding-left:0}}@media(max-width:640px){footer.ft .cols{grid-template-columns:1fr 1fr}}@media(max-width:560px){footer.ft .base .marks{margin:12px 0 0;flex-basis:auto}footer.ft .base .lic{margin:12px 0 0 18px;flex-basis:auto}footer.ft .base .bar+a::after{content:;display:block}footer.ft .base{row-gap:0}footer.ft .base .marks{order:2}footer.ft .base .lic{order:3}footer.ft .base::after{content:;flex-basis:100%;order:1}}@media(max-width:620px){nav ul:has(li.cta-li ~ li.cta-li ~ li.cta-li){gap:5px!important}nav ul:has(li.cta-li ~ li.cta-li ~ li.cta-li) li.cta-li{flex:1 1 auto}nav ul:has(li.cta-li ~ li.cta-li ~ li.cta-li) li.cta-li .cta{font-size:12px;padding:9px 3px;white-space:nowrap;letter-spacing:-.01em}}@media(max-width:375px){nav ul:has(li.cta-li ~ li.cta-li ~ li.cta-li) li.cta-li .cta{font-size:11px}}@media(max-width:620px){nav .inner{gap:12px}nav .mark img{height:32px!important;width:auto}nav li.cta-li .cta{font-size:14px!important;padding:9px 14px!important;white-space:nowrap}}</style><style id="bb-gate">html[data-side=res] .s-com,html[data-side=res] .s-amp,html[data-side=com] .s-res,html[data-side=com] .s-amp{display:none!important}html[data-side=res] .s-tx,html[data-side=res] .s-pt{--n:3!important}html[data-side=com] .s-pt{--n:5!important}#bbgate{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}html.gate #bbgate{display:flex}html.gate,html.gate body{overflow:hidden}#bbgate .gbox{background:#fff;border:2px solid #111214;border-radius:22px;box-shadow:0 30px 80px rgba(17,18,20,.22);padding:clamp(26px,4vw,48px) clamp(22px,4vw,56px);max-width:640px;width:100%;text-align:center}#bbgate img{height:clamp(40px,6vw,58px);width:auto;display:block;margin:0 auto}#bbgate h2{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:22px 0 0;color:#111214}#bbgate .g1{font-size:clamp(17px,2.2vw,22px);font-weight:700;margin:8px 0 0;color:#111214}#bbgate .g2{font-size:clamp(16px,2vw,19px);color:#5b5f66;margin:22px 0 14px}#bbgate .gbtns{display:grid;grid-template-columns:1fr 1fr;gap:14px}#bbgate .gbtns button{font:inherit;font-weight:800;font-size:clamp(17px,2.3vw,21px);color:#111214;background:#95FF00;border:0;box-shadow:inset 0 0 0 2px #111214;border-radius:16px;padding:20px 10px;cursor:pointer}#bbgate .gbtns button small{display:block;font-size:13.5px;font-weight:600;margin-top:5px;color:#111214;opacity:.75}#bbgate .gbtns button:hover{filter:brightness(.95)}@media(max-width:480px){#bbgate .gbtns{grid-template-columns:1fr}}.sidebar{display:none;position:fixed;right:22px;bottom:22px;z-index:60;align-items:center;gap:8px;padding:8px 10px 8px 16px;background:#fff;border:2px solid #111214;border-radius:999px;box-shadow:0 8px 28px rgba(17,18,20,.18);font-size:14px;font-weight:600;color:#5b5f66}html[data-side] .sidebar{display:flex}.sidebar button{font:inherit;font-weight:800;font-size:14px;color:#111214;background:#fff;border:2px solid #d9d9de;border-radius:999px;padding:6px 14px;cursor:pointer}@media(max-width:640px){.sidebar{right:50%;transform:translateX(50%);bottom:14px;padding:6px 8px 6px 14px;font-size:13px;white-space:nowrap}.sidebar button{font-size:13px;padding:6px 12px}}html[data-side] footer.ft{padding-bottom:92px!important}html[data-side=res] .sidebar button[data-side=res],html[data-side=com] .sidebar button[data-side=com]{background:#95FF00;border-color:#111214}</style><script>(function(){var s=null;try{s=localStorage.getItem("bb-side")}catch(e){}var d=document.documentElement;if(s==="res"||s==="com")d.setAttribute("data-side",s);else d.className+=" gate"})();</script><style id="bb-outline">a.cta:not(#_),.b2:not(#_),.btn:not(#_),.wb.on:not(#_),label input:checked+span:not(#_){box-shadow:inset 0 0 0 2px #111214!important}.wb.on:not(#_){border-color:#111214!important;box-shadow:none!important}label input:checked+span:not(#_),.chips input:checked+span:not(#_),.pickmode input:checked+span:not(#_){border-color:#111214!important;box-shadow:inset 0 0 0 1px #111214!important}.tab.on:not(#_),.nchips button.on:not(#_),.nopt button.on:not(#_),.btns .btn.y:not(#_){border-color:#111214!important}
+/* Dec 9 notes */
+.rpick select.csel{font-size:clamp(14px,1.25vw,17px)!important;padding-left:12px!important;padding-right:28px!important;text-overflow:ellipsis}
+.fee .num.big2{display:grid;grid-template-columns:1fr 1fr;column-gap:.3em;row-gap:.05em;margin-top:0!important;white-space:normal!important;font-size:clamp(44px,6.2vw,96px)!important;line-height:1.02;padding-bottom:0!important;letter-spacing:-.04em}
+.fee .num.big2 span{white-space:nowrap}
+.fee .any2{font-size:clamp(20px,2.3vw,32px);font-weight:500;letter-spacing:-.02em;margin-top:clamp(16px,1.6vw,24px);border-top:1px solid #dcdce1;padding-top:clamp(14px,1.4vw,20px);color:#111214}
+.fee .any2 b{font-weight:500}@media(max-width:760px){.fee .num.big2{grid-template-columns:1fr}}
+</style><style id="bb-fee2">.fee2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px)}.fee2 .fbox{background:#f5f5f7;border:4px solid var(--lime);border-radius:26px;padding:clamp(24px,3vw,44px) clamp(22px,3vw,44px);display:flex;align-items:baseline;gap:.22em;white-space:nowrap;color:#111214;font-family:Archivo,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1}.fee2 .n{font-size:clamp(52px,7.2vw,112px)}.fee2 .n .pct{font-size:.5em;position:relative;top:-.7em;margin-left:.04em}.fee2 .t{font-size:clamp(34px,4.6vw,72px)}.any3{font-size:clamp(20px,2.3vw,32px);font-weight:500;letter-spacing:-.02em;margin:clamp(14px,1.6vw,22px) 0 0;color:#111214}@media(max-width:760px){.fee2{grid-template-columns:1fr}.fee2 .n{font-size:clamp(48px,16vw,80px)}.fee2 .t{font-size:clamp(32px,10vw,52px)}}</style>
 </head>
 <body>
-<nav><div class="inner"><a class="mark" href="#top"><img src="images/logo.svg" alt="Bailey &amp; Brooks" width="2740" height="582"></a><ul><li><a href="#what">What I Do</a></li><li><a href="#story">My Story</a></li><li><a href="#name">The Name</a></li><li><a href="#deals">Recent Deals</a></li><li><a href="#start" style="color:var(--lime)">Start Here</a></li><li class="wc"><a href="wheelchair/index.html"><i>the</i> Wheelchair Co.</a></li></ul></div></nav>
+<nav><div class="inner"><a class="mark" href="#top"><img src="images/logo-white.svg" alt="Bailey &amp; Brooks" width="2740" height="582"></a><ul><li class="cta-li"><a class="cta" href="https://my.baileyandbrooks.com/start">Open Your File</a></li></ul></div></nav><div class="sidebar"><span>Showing</span><button type="button" data-side="res">Residential</button><button type="button" data-side="com">Commercial</button></div>
 
 <header class="top" id="top">
 <div class="inner">
-<h1>Be a part of <em>the 1<span class="pct">%</span></em></h1>
+<h1>Home Of <em>The 1<span class="pct">%</span> Commission<sup class="htm">&trade;</sup></em></h1><div class="tagl"><span>Designed with Super Intelligence.</span><span>Designed 2 Disrupt.</span></div><p class="svc-area"><span>San Diego County</span><em><svg class="amp" xmlns="http://www.w3.org/2000/svg" viewBox="1082 8 432 572" role="img" aria-label="and"><g transform="translate(1184.38,568.30) scale(0.31210409628378377,-0.31210409628378377)"><path d="M380.5 -21.0 L355.8 -19.9 L333.0 -17.4 L309.9 -13.4 L288.6 -8.1 L267.2 -1.1 L247.5 7.0 L228.5 16.5 L210.4 27.4 L192.2 40.3 L175.6 54.0 L159.0 69.8 L144.0 86.4 L129.1 105.1 L115.8 124.4 L103.1 145.3 L91.6 167.1 L411.8 1769.3 L437.7 1773.3 L463.6 1775.5 L491.3 1776.0 L518.4 1774.7 L545.7 1771.7 L572.3 1766.8 L598.2 1760.1 L622.4 1752.0 L646.8 1741.8 L659.1 1735.8 L670.5 1729.7 L691.5 1716.8 L711.3 1702.3 L721.1 1694.1 L730.6 1685.5 L739.7 1676.5 L748.5 1667.1 L757.0 1657.2 L765.2 1646.9 L780.0 1625.8 L793.7 1602.9 L804.5 1581.4 L809.8 1568.8 L814.4 1556.8 L822.5 1531.5 L827.1 1513.6 L831.0 1495.0 L834.2 1475.8 L836.7 1455.9 L838.5 1435.3 L839.6 1414.1 L840.0 1392.2 L839.7 1370.4 L838.8 1349.3 L837.2 1328.7 L835.0 1308.7 L832.0 1288.2 L828.5 1269.3 L824.2 1250.0 L819.1 1231.3 L813.6 1214.2 L807.8 1198.4 L801.8 1184.0 L795.0 1169.3 L787.9 1155.8 L778.9 1140.1 L768.7 1123.8 L758.2 1108.3 L747.1 1093.0 L735.8 1078.4 L723.2 1063.3 L710.6 1048.9 L696.6 1033.9 L669.6 1007.2 L650.3 989.5 L630.8 972.7 L630.3 971.4 L724.6 733.5 L725.3 732.7 L726.4 732.6 L727.3 733.4 L735.7 753.2 L744.6 772.7 L754.1 791.6 L763.5 808.9 L772.3 823.9 L781.5 838.5 L791.1 852.6 L800.4 865.4 L811.2 879.4 L822.4 892.8 L834.1 905.8 L845.4 917.5 L857.9 929.4 L870.0 940.2 L883.2 951.2 L896.0 961.0 L1035.0 744.0 L1020.5 731.8 L1006.3 718.6 L993.0 705.2 L979.4 690.2 L966.1 674.3 L953.1 657.4 L940.9 640.4 L928.5 621.7 L916.4 602.1 L904.6 581.6 L893.6 561.1 L882.4 538.7 L871.5 515.4 L860.9 491.1 L850.1 464.8 L841.1 441.1 L1017.0 0.0 L677.0 0.0 L639.0 92.7 L638.4 93.4 L637.5 93.6 L636.5 93.1 L624.4 79.5 L611.4 66.7 L598.2 55.2 L584.0 44.1 L568.8 33.6 L551.7 23.0 L533.5 13.0 L517.8 5.4 L501.6 -1.2 L485.8 -6.6 L468.7 -11.3 L452.1 -15.0 L434.1 -17.9 L416.7 -19.8 L398.8 -20.8ZM461.0 1458.2 L462.5 1440.6 L466.3 1418.0 L473.0 1388.4 L480.0 1363.3 L492.5 1324.9 L509.8 1276.5 L534.1 1212.2 L534.8 1211.5 L535.9 1211.3 L537.6 1212.9 L542.2 1218.7 L549.7 1229.8 L556.7 1243.0 L563.0 1257.2 L569.2 1273.7 L573.0 1285.9 L576.5 1301.1 L579.4 1317.7 L581.8 1337.8 L583.3 1359.8 L584.0 1384.8 L583.7 1408.6 L582.6 1429.6 L580.8 1447.4 L577.9 1464.1 L574.5 1477.9 L569.6 1491.0 L566.8 1496.7 L563.6 1502.0 L559.7 1507.6 L555.5 1512.6 L551.2 1516.9 L547.3 1520.1 L542.5 1523.2 L538.3 1525.5 L533.1 1527.5 L528.5 1528.8 L522.9 1529.7 L518.0 1530.0 L511.3 1529.8 L505.8 1529.1 L500.7 1528.0 L495.9 1526.4 L491.5 1524.4 L487.3 1522.0 L480.6 1516.4 L477.4 1512.7 L474.5 1508.5 L468.4 1497.0 L464.1 1484.9 L461.7 1472.2 L461.1 1465.1ZM341.0 405.3 L342.1 377.6 L344.4 353.7 L348.2 330.8 L353.3 310.4 L356.3 301.5 L359.9 292.4 L363.5 284.7 L367.4 277.6 L371.6 271.0 L376.6 264.4 L381.5 258.9 L386.7 254.1 L393.4 248.9 L400.0 244.9 L407.6 241.3 L415.0 238.7 L423.5 236.6 L431.7 235.5 L441.1 235.0 L450.6 235.3 L458.8 236.4 L466.6 238.1 L474.1 240.6 L482.0 244.1 L488.7 248.0 L495.1 252.6 L501.1 257.9 L506.7 263.9 L512.7 271.5 L518.9 280.0 L524.0 287.9 L529.0 296.6 L533.4 305.5 L536.9 313.6 L540.4 323.5 L541.9 329.3 L375.3 734.8 L374.1 735.7 L373.2 735.5 L372.6 734.8 L366.3 718.9 L361.8 704.8 L357.6 688.5 L354.2 672.5 L351.2 655.2 L348.6 636.8 L346.4 617.1 L343.3 577.5 L341.5 535.1 L341.0 500.0Z" fill="#111214" fill-rule="evenodd"/><path d="M435.4 1744.8 L455.3 1746.9 L474.9 1747.9 L495.9 1747.9 L516.2 1746.8 L535.1 1744.9 L554.5 1741.8 L573.5 1737.8 L592.0 1732.8 L610.0 1726.7 L627.6 1719.7 L644.8 1711.6 L661.5 1702.6 L676.6 1693.1 L691.0 1682.6 L704.7 1671.2 L717.7 1658.9 L730.1 1645.6 L741.8 1631.4 L752.8 1616.1 L762.7 1600.7 L771.5 1585.2 L779.0 1569.8 L786.0 1552.9 L792.0 1535.8 L797.4 1517.0 L801.9 1498.2 L805.6 1477.5 L808.4 1456.9 L810.4 1435.4 L811.6 1413.1 L812.0 1389.9 L811.6 1365.8 L809.9 1337.4 L806.9 1309.2 L802.6 1282.4 L797.0 1256.8 L790.2 1232.5 L782.1 1209.4 L772.7 1187.7 L762.2 1167.1 L747.6 1142.8 L731.7 1119.3 L713.9 1096.0 L694.3 1072.8 L672.9 1049.7 L650.4 1027.5 L626.1 1005.5 L596.5 980.5 L726.0 654.1 L726.4 655.1 L741.8 617.0 L753.6 584.3 L758.3 569.3 L762.0 555.4 L767.2 530.3 L770.5 504.8 L771.9 478.5 L771.6 449.9 L769.6 422.3 L765.9 396.0 L760.5 370.4 L753.4 345.4 L748.5 331.3 L742.6 316.1 L736.5 301.9 L729.2 286.5 L721.2 270.8 L712.4 254.8 L692.5 221.7 L677.2 198.1 L659.4 172.2 L639.0 143.5 L615.9 112.2 L602.9 97.6 L587.8 83.2 L576.9 73.9 L565.1 65.0 L552.6 56.5 L540.1 48.7 L526.1 40.7 L512.8 33.9 L499.9 28.2 L486.8 23.2 L473.2 18.9 L460.2 15.4 L446.0 12.4 L432.3 10.1 L417.3 8.4 L402.8 7.4 L388.0 7.0 L371.8 7.3 L351.1 8.6 L331.2 11.1 L312.1 14.8 L292.9 19.8 L275.2 25.8 L258.3 32.9 L242.0 41.1 L225.6 50.9 L209.9 62.0 L195.5 73.7 L181.0 87.4 L167.8 101.6 L155.1 117.1 L142.8 134.3 L131.5 152.0 L120.9 171.1ZM433.0 1458.3 L433.5 1448.6 L434.6 1438.1 L438.8 1412.5 L446.2 1380.2 L453.9 1353.0 L465.4 1317.6 L480.7 1274.5 L498.8 1226.1 L524.9 1158.4 L559.5 1195.3 L566.6 1204.5 L573.7 1215.5 L582.4 1231.9 L590.4 1250.1 L597.4 1269.8 L602.3 1287.9 L606.6 1310.5 L609.7 1336.3 L611.5 1364.5 L612.0 1395.4 L611.1 1422.8 L609.1 1446.4 L605.8 1467.7 L603.4 1478.1 L601.0 1486.9 L597.8 1496.3 L594.0 1505.1 L590.0 1512.5 L585.4 1519.8 L580.0 1527.0 L574.1 1533.7 L567.6 1539.7 L561.7 1544.2 L554.1 1548.8 L547.4 1552.0 L540.4 1554.6 L533.2 1556.4 L525.9 1557.5 L518.5 1558.0 L509.0 1557.7 L501.1 1556.7 L493.4 1555.0 L485.8 1552.5 L478.5 1549.2 L473.0 1546.0 L467.7 1542.3 L461.7 1537.0 L457.4 1532.4 L452.5 1526.0 L448.1 1518.9 L443.9 1510.7 L440.3 1502.2 L437.4 1493.5 L435.6 1485.9 L434.0 1476.8 L433.2 1467.6ZM313.0 406.5 L313.5 387.8 L314.6 369.9 L316.3 352.9 L318.6 336.7 L321.5 321.4 L324.8 308.0 L329.1 294.2 L333.7 282.3 L339.0 271.0 L345.0 260.5 L351.7 250.7 L358.6 242.4 L366.9 234.2 L375.1 227.6 L383.9 221.8 L393.2 217.0 L404.0 212.8 L416.3 209.5 L429.0 207.6 L442.0 207.0 L455.6 207.7 L467.5 209.5 L480.3 213.0 L491.3 217.5 L500.7 222.5 L510.5 229.2 L518.7 236.0 L527.0 244.7 L536.4 256.4 L545.3 269.2 L553.1 282.4 L559.3 294.8 L566.0 311.9 L571.5 330.8 L375.7 807.6 L347.4 747.3 L340.1 728.8 L335.1 713.3 L330.8 696.6 L326.9 678.7 L323.4 658.6 L320.3 636.1 L317.8 612.0 L315.8 586.4 L314.3 558.0 L313.1 507.2Z" fill="#95FF00" fill-rule="evenodd"/><path d="M-308.8 0 L3.2 0 L358.1 1776 L46.1 1776 Z" fill="#111214"/></g></svg></em><span>Riverside County</span></p>
 <div class="fees">
-<div class="fee"><div class="lbl">Sales</div><div class="num">1<span class="pct">%</span><span class="comm">commission</span></div><div class="of">of the sale price</div><ul><li><b>1%</b> to sell. <b>1%</b> to buy.</li><li>Any property. Any price.</li><li>Paid at closing.</li></ul></div>
-<div class="fee lease"><div class="lbl">Commercial Leases</div><div class="num">2<span class="pct">%</span><span class="comm">commission</span></div><div class="of">of total base rent</div><ul><li>Base rent only. Free rent comes out.</li><li>Paid on the Lease Commencement Date.</li><li>Renewals, options and expansions: <b>1%</b>.</li></ul></div>
+<div class="fee2"><div class="fbox"><span class="n">1<span class="pct">%</span></span><span class="t">to Sell</span></div><div class="fbox"><span class="n">1<span class="pct">%</span></span><span class="t">to Buy</span></div></div><p class="any3">Any property. Any price.</p>
 </div>
-<div class="thatsit"><div class="ti"><div class="big">That's it.</div><div class="list">No minimums.<br>No add-on fees.<br>No fine print.</div></div><div class="slogan"><span class="g">1%</span> fee.<br><span class="c">100%</span> effort.</div></div>
+<div class="thatsit"><div class="ti"><div class="list">No minimums.<br>No add-on fees.<br>No fine print.</div></div><div class="slogan"><span class="g">1%</span> fee.<br><span class="c">100%</span> effort.</div></div>
 </div>
 <svg class="bldg" viewBox="0 30 1440 264" role="img" aria-label="Drawing of an industrial building with the Bailey and Brooks logo on it">
-<rect x="96" y="60" width="1248" height="232" fill="#1c1f15" stroke="#95FF00" stroke-width="4"/>
-<g stroke="#95FF00" stroke-width="2"><line x1="304" y1="126" x2="304" y2="292"/><line x1="512" y1="126" x2="512" y2="292"/><line x1="720" y1="126" x2="720" y2="292"/><line x1="928" y1="126" x2="928" y2="292"/><line x1="1136" y1="126" x2="1136" y2="292"/><line x1="96" y1="126" x2="1344" y2="126"/></g>
-<rect x="96" y="48" width="1248" height="14" fill="#95FF00"/>
-<rect x="132" y="150" width="140" height="142" fill="#00FFF3" fill-opacity=".85" stroke="#95FF00" stroke-width="4"/><line x1="202" y1="150" x2="202" y2="292" stroke="#95FF00" stroke-width="3"/><line x1="132" y1="196" x2="272" y2="196" stroke="#95FF00" stroke-width="3"/>
-<g fill="#95FF00" stroke="#14160f" stroke-width="4"><rect x="552" y="140" width="130" height="152"/><rect x="968" y="140" width="130" height="152"/></g>
-<g stroke="#14160f" stroke-width="2"><path d="M552 162h130M552 184h130M552 206h130M552 228h130M552 250h130M552 272h130M968 162h130M968 184h130M968 206h130M968 228h130M968 250h130M968 272h130"/></g>
-<g fill="#95FF00"><rect x="530" y="250" width="10" height="42"/><rect x="694" y="250" width="10" height="42"/><rect x="946" y="250" width="10" height="42"/><rect x="1110" y="250" width="10" height="42"/></g>
-<rect x="1166" y="158" width="66" height="134" fill="#2a2e20" stroke="#95FF00" stroke-width="4"/><rect x="1179" y="172" width="40" height="36" fill="#00FFF3" fill-opacity=".85" stroke="#95FF00" stroke-width="3"/><rect x="1218" y="228" width="6" height="16" fill="#95FF00"/><rect x="1256" y="158" width="68" height="64" fill="#00FFF3" fill-opacity=".85" stroke="#95FF00" stroke-width="4"/><line x1="1290" y1="158" x2="1290" y2="222" stroke="#95FF00" stroke-width="3"/><line x1="1256" y1="190" x2="1324" y2="190" stroke="#95FF00" stroke-width="3"/><rect x="1249" y="222" width="82" height="7" fill="#95FF00"/>
-<image href="images/logo.svg" x="116" y="69" width="240" height="51"/>
+<rect x="96" y="60" width="1248" height="232" fill="#f5f5f7" stroke="#111214" stroke-width="2"/>
+<g stroke="#c9c9ce" stroke-width="2"><line x1="304" y1="126" x2="304" y2="292"/><line x1="512" y1="126" x2="512" y2="292"/><line x1="720" y1="126" x2="720" y2="292"/><line x1="928" y1="126" x2="928" y2="292"/><line x1="1136" y1="126" x2="1136" y2="292"/><line x1="96" y1="126" x2="1344" y2="126"/></g>
+<rect x="96" y="48" width="1248" height="14" fill="#111214"/>
+<rect x="132" y="150" width="140" height="142" fill="#e4e8ec" stroke="#111214" stroke-width="2"/><line x1="202" y1="150" x2="202" y2="292" stroke="#111214" stroke-width="1.5"/><line x1="132" y1="196" x2="272" y2="196" stroke="#111214" stroke-width="1.5"/>
+<g fill="#95FF00" stroke="#111214" stroke-width="2"><rect x="552" y="140" width="130" height="152"/><rect x="968" y="140" width="130" height="152"/></g>
+<g stroke="#111214" stroke-width="2"><path d="M552 162h130M552 184h130M552 206h130M552 228h130M552 250h130M552 272h130M968 162h130M968 184h130M968 206h130M968 228h130M968 250h130M968 272h130"/></g>
+<g fill="#111214"><rect x="530" y="250" width="10" height="42"/><rect x="694" y="250" width="10" height="42"/><rect x="946" y="250" width="10" height="42"/><rect x="1110" y="250" width="10" height="42"/></g>
+<rect x="1166" y="158" width="66" height="134" fill="#ffffff" stroke="#111214" stroke-width="2"/><rect x="1179" y="172" width="40" height="36" fill="#e4e8ec" stroke="#111214" stroke-width="1.5"/><rect x="1218" y="228" width="6" height="16" fill="#111214"/><rect x="1256" y="158" width="68" height="64" fill="#e4e8ec" stroke="#111214" stroke-width="2"/><line x1="1290" y1="158" x2="1290" y2="222" stroke="#111214" stroke-width="1.5"/><line x1="1256" y1="190" x2="1324" y2="190" stroke="#111214" stroke-width="1.5"/><rect x="1249" y="222" width="82" height="7" fill="#111214"/>
+<image href="images/logo-white.svg" x="116" y="69" width="240" height="51"/>
 </svg>
 </header>
 
-<section class="do" id="what"><div class="inner"><div class="lead"><h2>What I do</h2>
-<div class="svc">
-<h3>Representation</h3><ul><li>Buyer and Tenant</li><li>Seller and Landlord</li></ul>
-<h3>Transactions</h3><ul><li>Purchases</li><li>Sales</li><li>Leases</li><li>Leased Investments</li><li>Sale-Leasebacks</li></ul>
-<h3>Product Type</h3><ul><li>Industrial</li><li>Office</li><li>Retail</li><li>Multi-Family</li><li>Land</li><li>Residential</li></ul>
-</div></div><dl>
-<div><dt>Buy a building for your business</dt><dd>Stop paying rent to someone else. I find the building, run the numbers with you and get it closed, including SBA-financed purchases.</dd></div>
-<div><dt>Lease commercial space</dt><dd>New space, a renewal or an expansion. I negotiate with the landlord so you don't have to.</dd></div>
-<div><dt>Sell or lease your property</dt><dd>Honest pricing, real marketing and a broker who answers the phone.</dd></div>
-<div><dt>Invest locally</dt><dd>Commercial buildings throughout California for local investors, looked at conservatively.</dd></div>
-<div><dt>Buy or sell a home</dt><dd>Same broker, same straight answers.</dd></div>
-<div><dt>Outside California?</dt><dd>I work with a network of reputable commercial and residential brokers throughout the US.</dd></div>
-</dl></div></section>
-
-<section class="dark story" id="story"><div class="inner"><div><h2>Why I went out on my own</h2>
-<p>I spent more than ten years at Voit Real Estate Services, leasing and selling industrial buildings across North County San Diego.</p>
-<p>Day to day, I wasn't going after institutional owners or nationwide tenants. The work I enjoyed was with people who own the building their business runs out of, and with local investors.</p>
-<p>Opening my own brokerage is more in line with my motives and my values.</p>
-<p>My objective is to create transparent and honest relationships throughout all transactions with the end goal of turning over keys and everyone feeling like it was a fair deal.</p></div>
-<div><p class="big">Money is the reason most of us get into business. Financial freedom is what most of us are after. I want that for my family, and I want it for my clients.</p>
-<img class="shot" src="images/ricky-james-closeup.jpg" width="806" height="1060" alt="Ricky James, Broker/Owner, Bailey &amp; Brooks"></div></div></section>
-
-<section class="name" id="name"><div class="inner"><h2>Where the name comes from</h2>
-<div><h3>David Bailey</h3><p>Motocross and Ironman Coach since 2004</p></div>
-<div><h3>Eric Northbrook</h3><p>Commercial Real Estate Coach and Managing Director since 2015</p></div>
-<p class="both">Both are mentors who have guided my life. Bailey &amp; Brooks is an ultimate sign of respect for these two incredible men who dedicated so much time and effort into me. With this brokerage name comes a sense of responsibility I feel cannot be misrepresented.</p></div></section>
-
-<section id="deals"><div class="inner"><h2>Recent deals I've handled</h2><div class="dealgrid">
-<div class="deal"><div class="num">3198</div><b>Lionshead Ave, Carlsbad</b><span class="sf">19,182 square feet</span><span class="tag">Purchase, owner-user</span></div>
-<div class="deal"><div class="num">340</div><b>Rancheros Dr, Suite 184, San Marcos</b><span class="sf">6,914 square feet</span><span class="tag">Sale</span></div>
-<div class="deal"><div class="num">2925</div><b>Oceanside Blvd, Suite A, Oceanside</b><span class="sf">2,670 square feet</span><span class="tag">Lease, tenant side</span></div>
-</div></div></section>
-
-<section class="help" id="start"><div class="inner">
-<h2>No pressure. Start wherever you are.</h2>
-<p class="lede">Buying, leasing, selling or just curious. Pick the one that sounds like you today. You can always come back to the first one.</p>
-<div class="paths">
-<div class="path"><span class="k">Option 1 &nbsp;|&nbsp; I know what I want</span><h3>Tell me what you're looking for</h3><p>Give me the basics and I'll go find it. On the market, off the market, commercial or residential.</p><div class="go"><button type="button" class="b2 y slant" data-open="tell">Tell me what you need</button></div></div>
-<div class="path"><span class="k">Option 2 &nbsp;|&nbsp; I'm just looking</span><h3>Look around and run the numbers</h3><p>Not ready to talk yet? No problem. Pick a county and browse what's out there, or play with the payment calculator below.</p><div class="go"><label class="cl" for="county">Pick a county</label><select id="county" class="csel"><option value="san-diego|339/CA/San-Diego-County">San Diego County</option><option value="riverside|335/CA/Riverside-County">Riverside County</option><option value="orange|332/CA/Orange-County">Orange County</option><option value="los-angeles|321/CA/Los-Angeles-County">Los Angeles County</option><option value="san-bernardino|338/CA/San-Bernardino-County">San Bernardino County</option></select><a class="b2 o" id="ln-sale" href="https://www.loopnet.com/search/commercial-real-estate/san-diego-county-ca/for-sale/" target="_blank" rel="noopener">Commercial for sale (LoopNet)</a><a class="b2 o" id="ln-lease" href="https://www.loopnet.com/search/commercial-real-estate/san-diego-county-ca/for-lease/" target="_blank" rel="noopener">Commercial for lease (LoopNet)</a><a class="b2 o" id="rf" href="https://www.redfin.com/county/339/CA/San-Diego-County" target="_blank" rel="noopener">Homes for sale (Redfin)</a><a class="b2" href="#calculator">Try the payment calculator</a></div></div>
-<div class="path"><span class="k">Option 3 &nbsp;|&nbsp; I found one</span><h3>Send me the address</h3><p>See something you like? Send me the address or the link and I'll dig into it for you. Price history, zoning, what it's really worth.</p><div class="go"><button type="button" class="b2 y slant" data-open="check">Let me check into it</button></div></div>
-</div>
-<p class="loop">Still not sure about any of it? Go with Option 1 and tell me where you're at. I'll put together a plan that fits you and handle it from the first look to the closing table.</p>
-
-<div class="panel" id="tell"><div class="side"><h3>Tell me what you're looking for</h3><p>Fill in what you know. Skip what you don't. I'll get back to you personally.</p></div>
-<form class="ff" name="looking-for" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="looking-for"><p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<fieldset class="w"><legend>I want to</legend><div class="chips">
-<label><input type="radio" name="i-want-to" value="Buy"><span>Buy</span></label><label><input type="radio" name="i-want-to" value="Lease"><span>Lease</span></label><label><input type="radio" name="i-want-to" value="Sell"><span>Sell</span></label><label><input type="radio" name="i-want-to" value="Invest"><span>Invest</span></label><label><input type="radio" name="i-want-to" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
-<fieldset class="w"><legend>Type of property</legend><div class="chips">
-<label><input type="checkbox" name="property-type[]" value="Industrial"><span>Industrial</span></label><label><input type="checkbox" name="property-type[]" value="Office"><span>Office</span></label><label><input type="checkbox" name="property-type[]" value="Retail"><span>Retail</span></label><label><input type="checkbox" name="property-type[]" value="Multi-Family"><span>Multi-Family</span></label><label><input type="checkbox" name="property-type[]" value="Land"><span>Land</span></label><label><input type="checkbox" name="property-type[]" value="Residential"><span>Residential</span></label></div></fieldset>
-<div><label class="l" for="t-area">Area or city</label><input type="text" id="t-area" name="area" placeholder="Carlsbad, Oceanside, Temecula..."></div>
-<div><label class="l" for="t-budget">Budget or size (optional)</label><input type="text" id="t-budget" name="budget-or-size"></div>
-<div class="w"><label class="l" for="t-msg">Anything else I should know</label><textarea id="t-msg" name="message" placeholder="Timing, must-haves, an address you already like..."></textarea></div>
-<div><label class="l" for="t-name">Your name</label><input type="text" id="t-name" name="name" required autocomplete="name"></div>
-<div><label class="l" for="t-contact">Phone or email</label><input type="text" id="t-contact" name="phone-or-email" required></div>
-<div class="w"><button type="submit" class="b2 y slant send">Send to me</button><p class="priv">This goes straight to me. No lists, no spam.</p></div>
-</form></div>
-
-<div class="panel" id="check"><div class="side"><h3>Send me the address</h3><p>Paste the address or the listing link. Tell me what you want to know and I'll dig in.</p></div>
-<form class="ff" name="check-this-property" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="check-this-property"><p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<div class="w"><label class="l" for="c-addr">Property address or link</label><input type="text" id="c-addr" name="address-or-link" required placeholder="123 Main St, Carlsbad or a LoopNet / Redfin link"></div>
-<div class="w"><label class="l" for="c-msg">What would you like me to check into?</label><textarea id="c-msg" name="message" placeholder="Is the price fair? What's the zoning? Can I use it for my business?"></textarea></div>
-<div><label class="l" for="c-name">Your name</label><input type="text" id="c-name" name="name" required autocomplete="name"></div>
-<div><label class="l" for="c-contact">Phone or email</label><input type="text" id="c-contact" name="phone-or-email" required></div>
-<div class="w"><button type="submit" class="b2 y slant send">Send to me</button><p class="priv">This goes straight to me. No lists, no spam.</p></div>
-</form></div>
-</div></section>
-
-<section class="dark calc" id="calculator"><div class="inner">
-<h2>Payment calculator</h2>
-<p class="lede">Move the numbers around and see what a monthly payment could look like. Nobody will call you for using it.</p>
-<div class="cgrid"><div>
-<div class="lab" style="margin-top:0">Property type</div>
-<div class="tabs" id="ptype"><button type="button" class="tab slant on" data-p="c">Commercial</button><button type="button" class="tab slant" data-p="r">Residential</button></div>
-<div class="lab">Loan type</div>
-<div class="tabs" id="ltype"></div>
-<p class="fine" id="lnote" style="margin-top:10px"></p>
-<div class="lab">Your numbers</div>
-<div class="fld">
-<div class="f"><label for="k-price">Purchase price</label><input id="k-price" type="text" inputmode="numeric" value="$1,500,000"></div>
-<div class="f"><label for="k-down">Down payment (%)</label><input id="k-down" type="text" inputmode="decimal" value="10"><small>Each loan type starts at a typical amount. Change it to anything.</small></div>
-<div class="f"><label for="k-rate">Interest rate (%)</label><input id="k-rate" type="text" inputmode="decimal" value="7.00"><small>Starting rates are market averages as of November 2026. Type in the one you were quoted.</small></div>
-<div class="f"><label for="k-years">Loan length</label><select id="k-years"><option>10</option><option>15</option><option>20</option><option selected>25</option><option>30</option></select><small>Years</small></div>
+<section class="ez" id="2ez"><div class="inner">
+<div><span class="k">How it works</span><h2>The 2EZ4U Process<sup class="tm">&trade;</sup></h2>
+<p class="ezsub">Run your whole transaction on your screen before you hire anyone. Buying or selling. A broker with you the whole way.</p>
+<a class="b2 y slant" href="2ez-process/index.html">Try the 2EZ4U Process&trade;</a></div>
+<div><h3 class="why">Why 1% works</h3>
+<p class="whyl">Most of the hours in a deal go to paperwork, scheduling and data entry. We built a system that handles that part, so the fee only has to pay for the part a broker should be doing.</p>
+<div class="ezc">
+<div class="ezcard"><span class="k">The system</span><h4>Does the busywork</h4><p>Intake, forms, scheduling, write-ups and deadline tracking are set up to run fast and the same way every time. Designed by a working broker, not a software company.</p></div>
+<div class="ezcard"><span class="k">The broker</span><h4>Does what matters</h4><p>Ricky works out the price or the budget with you, sees the property in person, reviews everything before it goes out, and negotiates every offer. You get his cell number.</p></div>
+<div class="ezcard"><span class="k">You</span><h4>See everything</h4><p>One fee, in writing, before you sign. No minimums, no add-on fees, no fine print. Every step, date and document shows on your own page.</p></div>
 </div></div>
-<div class="res"><div class="t">Estimated monthly payment</div><div class="big" id="o-pay">$0</div><div class="per">principal and interest</div>
-<table><tr><td>Loan amount</td><td id="o-loan"></td></tr><tr><td>Down payment</td><td id="o-down"></td></tr><tr><td>Total of payments</td><td id="o-total"></td></tr></table>
-<button type="button" class="b2 y slant" id="lender">Ask me to connect you with a lender</button>
-<p class="fine">Estimate only. Not a loan offer or a quote. Taxes, insurance, mortgage insurance and loan fees are not included. Your lender sets the real terms.</p></div></div>
+</div></section>
+<section class="help" id="research"><div class="inner">
+<div class="r2">
+<div class="rc"><h2>WeSearch4U™</h2>
+<div data-for="look"><p class="lede">We want to earn your trust. We get it. Why go with an agent who doesn't pay attention to what you <b>really</b> want? Research is our specialty and our passion.</p>
+<p class="lede">We'll build a custom search of what's on the market right now, filtered by an agent who knows it. If the right one isn't out there yet, you'll see it the day it's listed, in a private portal.</p>
+<p class="lede">Window shop as long as you like. When the right one lands in your inbox, we're one click or call away to go see it.</p>
+</div>
+<div data-for="own" hidden><p class="lede">We'll send you the approximate value of your property and what we'd market it for AKA a <span class="s-res">Broker Price Opinion (BPO)</span><span class="s-com">Broker Opinion of Value (BOV)</span>.</p>
+<p class="lede">Whether it's for sale <span class="s-res">BPO</span><span class="s-com">BOV</span>, you get actual comps and tools only brokers can get, a price we would stand behind, and what you would walk away with after costs.</p>
+<p class="lede">No pressure. Nothing to sign. If you like what you see and how our listing platform works, that is when you open your 2EZ4U&trade; file.</p>
+</div>
+<div class="who2"><button type="button" class="wb on" data-who="look">Buyer</button><button type="button" class="wb" data-who="own">Seller</button></div>
+<div data-for="look"><a class="b2 o" href="wish-list/index.html">Create Custom Search</a></div>
+<div data-for="own" hidden><a class="b2 o" href="whats-it-worth/index.html">Get My Property's Value</a></div>
+</div> <div class="rc"><h2>ReSearch 4 Yourself™</h2>
+<p class="lede" data-for="look">Not ready to talk yet? No problem. Pick a county, or narrow it to a city, and browse what is on the market. When you find one, or want to see how a deal works first, come back and try The 2EZ4U Process&trade;. If you don't find one, let us make sure you didn't miss anything or miss a new listing with WeSearch4U&trade;.</p>
+<p class="lede" data-for="own" hidden>Wondering what your property is worth? Pick a county, or narrow it to a city. See what homes like yours have sold for, and what is on the market that you would be competing with.</p>
+<div class="who2"><button type="button" class="wb on" data-who="look">Buyer</button><button type="button" class="wb" data-who="own">Seller</button></div>
+<div data-for="look"><div class="rbox"><div class="rpick two"><div><label class="cl" for="county">Pick a county</label><select id="county" class="csel"><option value="sd">San Diego County</option><option value="rv">Riverside County</option></select></div><div><label class="cl" for="city">City <span style="font-weight:600;letter-spacing:0;text-transform:none;opacity:.7">optional</span></label><select id="city" class="csel"></select></div></div><div class="rgrp s-res"><span class="rlab">Homes</span><div class="rbtns"><a class="b2 o" id="rf" href="https://www.redfin.com/county/339/CA/San-Diego-County" target="_blank" rel="noopener">For Sale (Redfin)</a></div></div><div class="rgrp s-com"><span class="rlab">Commercial</span><div class="rbtns"><a class="b2 o" id="ln-sale" href="https://www.loopnet.com/search/commercial-real-estate/san-diego-county-ca/for-sale/" target="_blank" rel="noopener">For Sale (LoopNet)</a></div></div></div></div>
+<div data-for="own" hidden><div class="rbox"><div class="rpick two"><div><label class="cl" for="county2">Pick a county</label><select id="county2" class="csel"><option value="sd">San Diego County</option><option value="rv">Riverside County</option></select></div><div><label class="cl" for="city2">City <span style="font-weight:600;letter-spacing:0;text-transform:none;opacity:.7">optional</span></label><select id="city2" class="csel"></select></div></div><div class="rgrp s-res"><span class="rlab">Homes</span><div class="rbtns"><a class="b2 o" id="rf-sold" href="https://www.redfin.com/county/339/CA/San-Diego-County/recently-sold" target="_blank" rel="noopener">Recently Sold (Redfin)</a><a class="b2 o" id="rf2" href="https://www.redfin.com/county/339/CA/San-Diego-County" target="_blank" rel="noopener">For Sale Now (Redfin)</a></div></div><div class="rgrp s-com"><span class="rlab">Commercial</span><div class="rbtns"><a class="b2 o" id="ln-sale2" href="https://www.loopnet.com/search/commercial-real-estate/san-diego-county-ca/for-sale/" target="_blank" rel="noopener">For Sale (LoopNet)</a></div></div></div>
+<p class="fine2 s-com">Sold prices for commercial property are not published the way home sales are. That is the part we pull for you.</p></div>
+</div></div></div></section>
+<section class="do" id="what"><div class="inner wd"><h2 class="rc"><span class="s-res">Residential</span><span class="s-amp"> <svg class="amp" xmlns="http://www.w3.org/2000/svg" viewBox="1082 8 432 572" role="img" aria-label="and"><g transform="translate(1184.38,568.30) scale(0.31210409628378377,-0.31210409628378377)"><path d="M380.5 -21.0 L355.8 -19.9 L333.0 -17.4 L309.9 -13.4 L288.6 -8.1 L267.2 -1.1 L247.5 7.0 L228.5 16.5 L210.4 27.4 L192.2 40.3 L175.6 54.0 L159.0 69.8 L144.0 86.4 L129.1 105.1 L115.8 124.4 L103.1 145.3 L91.6 167.1 L411.8 1769.3 L437.7 1773.3 L463.6 1775.5 L491.3 1776.0 L518.4 1774.7 L545.7 1771.7 L572.3 1766.8 L598.2 1760.1 L622.4 1752.0 L646.8 1741.8 L659.1 1735.8 L670.5 1729.7 L691.5 1716.8 L711.3 1702.3 L721.1 1694.1 L730.6 1685.5 L739.7 1676.5 L748.5 1667.1 L757.0 1657.2 L765.2 1646.9 L780.0 1625.8 L793.7 1602.9 L804.5 1581.4 L809.8 1568.8 L814.4 1556.8 L822.5 1531.5 L827.1 1513.6 L831.0 1495.0 L834.2 1475.8 L836.7 1455.9 L838.5 1435.3 L839.6 1414.1 L840.0 1392.2 L839.7 1370.4 L838.8 1349.3 L837.2 1328.7 L835.0 1308.7 L832.0 1288.2 L828.5 1269.3 L824.2 1250.0 L819.1 1231.3 L813.6 1214.2 L807.8 1198.4 L801.8 1184.0 L795.0 1169.3 L787.9 1155.8 L778.9 1140.1 L768.7 1123.8 L758.2 1108.3 L747.1 1093.0 L735.8 1078.4 L723.2 1063.3 L710.6 1048.9 L696.6 1033.9 L669.6 1007.2 L650.3 989.5 L630.8 972.7 L630.3 971.4 L724.6 733.5 L725.3 732.7 L726.4 732.6 L727.3 733.4 L735.7 753.2 L744.6 772.7 L754.1 791.6 L763.5 808.9 L772.3 823.9 L781.5 838.5 L791.1 852.6 L800.4 865.4 L811.2 879.4 L822.4 892.8 L834.1 905.8 L845.4 917.5 L857.9 929.4 L870.0 940.2 L883.2 951.2 L896.0 961.0 L1035.0 744.0 L1020.5 731.8 L1006.3 718.6 L993.0 705.2 L979.4 690.2 L966.1 674.3 L953.1 657.4 L940.9 640.4 L928.5 621.7 L916.4 602.1 L904.6 581.6 L893.6 561.1 L882.4 538.7 L871.5 515.4 L860.9 491.1 L850.1 464.8 L841.1 441.1 L1017.0 0.0 L677.0 0.0 L639.0 92.7 L638.4 93.4 L637.5 93.6 L636.5 93.1 L624.4 79.5 L611.4 66.7 L598.2 55.2 L584.0 44.1 L568.8 33.6 L551.7 23.0 L533.5 13.0 L517.8 5.4 L501.6 -1.2 L485.8 -6.6 L468.7 -11.3 L452.1 -15.0 L434.1 -17.9 L416.7 -19.8 L398.8 -20.8ZM461.0 1458.2 L462.5 1440.6 L466.3 1418.0 L473.0 1388.4 L480.0 1363.3 L492.5 1324.9 L509.8 1276.5 L534.1 1212.2 L534.8 1211.5 L535.9 1211.3 L537.6 1212.9 L542.2 1218.7 L549.7 1229.8 L556.7 1243.0 L563.0 1257.2 L569.2 1273.7 L573.0 1285.9 L576.5 1301.1 L579.4 1317.7 L581.8 1337.8 L583.3 1359.8 L584.0 1384.8 L583.7 1408.6 L582.6 1429.6 L580.8 1447.4 L577.9 1464.1 L574.5 1477.9 L569.6 1491.0 L566.8 1496.7 L563.6 1502.0 L559.7 1507.6 L555.5 1512.6 L551.2 1516.9 L547.3 1520.1 L542.5 1523.2 L538.3 1525.5 L533.1 1527.5 L528.5 1528.8 L522.9 1529.7 L518.0 1530.0 L511.3 1529.8 L505.8 1529.1 L500.7 1528.0 L495.9 1526.4 L491.5 1524.4 L487.3 1522.0 L480.6 1516.4 L477.4 1512.7 L474.5 1508.5 L468.4 1497.0 L464.1 1484.9 L461.7 1472.2 L461.1 1465.1ZM341.0 405.3 L342.1 377.6 L344.4 353.7 L348.2 330.8 L353.3 310.4 L356.3 301.5 L359.9 292.4 L363.5 284.7 L367.4 277.6 L371.6 271.0 L376.6 264.4 L381.5 258.9 L386.7 254.1 L393.4 248.9 L400.0 244.9 L407.6 241.3 L415.0 238.7 L423.5 236.6 L431.7 235.5 L441.1 235.0 L450.6 235.3 L458.8 236.4 L466.6 238.1 L474.1 240.6 L482.0 244.1 L488.7 248.0 L495.1 252.6 L501.1 257.9 L506.7 263.9 L512.7 271.5 L518.9 280.0 L524.0 287.9 L529.0 296.6 L533.4 305.5 L536.9 313.6 L540.4 323.5 L541.9 329.3 L375.3 734.8 L374.1 735.7 L373.2 735.5 L372.6 734.8 L366.3 718.9 L361.8 704.8 L357.6 688.5 L354.2 672.5 L351.2 655.2 L348.6 636.8 L346.4 617.1 L343.3 577.5 L341.5 535.1 L341.0 500.0Z" fill="#111214" fill-rule="evenodd"/><path d="M435.4 1744.8 L455.3 1746.9 L474.9 1747.9 L495.9 1747.9 L516.2 1746.8 L535.1 1744.9 L554.5 1741.8 L573.5 1737.8 L592.0 1732.8 L610.0 1726.7 L627.6 1719.7 L644.8 1711.6 L661.5 1702.6 L676.6 1693.1 L691.0 1682.6 L704.7 1671.2 L717.7 1658.9 L730.1 1645.6 L741.8 1631.4 L752.8 1616.1 L762.7 1600.7 L771.5 1585.2 L779.0 1569.8 L786.0 1552.9 L792.0 1535.8 L797.4 1517.0 L801.9 1498.2 L805.6 1477.5 L808.4 1456.9 L810.4 1435.4 L811.6 1413.1 L812.0 1389.9 L811.6 1365.8 L809.9 1337.4 L806.9 1309.2 L802.6 1282.4 L797.0 1256.8 L790.2 1232.5 L782.1 1209.4 L772.7 1187.7 L762.2 1167.1 L747.6 1142.8 L731.7 1119.3 L713.9 1096.0 L694.3 1072.8 L672.9 1049.7 L650.4 1027.5 L626.1 1005.5 L596.5 980.5 L726.0 654.1 L726.4 655.1 L741.8 617.0 L753.6 584.3 L758.3 569.3 L762.0 555.4 L767.2 530.3 L770.5 504.8 L771.9 478.5 L771.6 449.9 L769.6 422.3 L765.9 396.0 L760.5 370.4 L753.4 345.4 L748.5 331.3 L742.6 316.1 L736.5 301.9 L729.2 286.5 L721.2 270.8 L712.4 254.8 L692.5 221.7 L677.2 198.1 L659.4 172.2 L639.0 143.5 L615.9 112.2 L602.9 97.6 L587.8 83.2 L576.9 73.9 L565.1 65.0 L552.6 56.5 L540.1 48.7 L526.1 40.7 L512.8 33.9 L499.9 28.2 L486.8 23.2 L473.2 18.9 L460.2 15.4 L446.0 12.4 L432.3 10.1 L417.3 8.4 L402.8 7.4 L388.0 7.0 L371.8 7.3 L351.1 8.6 L331.2 11.1 L312.1 14.8 L292.9 19.8 L275.2 25.8 L258.3 32.9 L242.0 41.1 L225.6 50.9 L209.9 62.0 L195.5 73.7 L181.0 87.4 L167.8 101.6 L155.1 117.1 L142.8 134.3 L131.5 152.0 L120.9 171.1ZM433.0 1458.3 L433.5 1448.6 L434.6 1438.1 L438.8 1412.5 L446.2 1380.2 L453.9 1353.0 L465.4 1317.6 L480.7 1274.5 L498.8 1226.1 L524.9 1158.4 L559.5 1195.3 L566.6 1204.5 L573.7 1215.5 L582.4 1231.9 L590.4 1250.1 L597.4 1269.8 L602.3 1287.9 L606.6 1310.5 L609.7 1336.3 L611.5 1364.5 L612.0 1395.4 L611.1 1422.8 L609.1 1446.4 L605.8 1467.7 L603.4 1478.1 L601.0 1486.9 L597.8 1496.3 L594.0 1505.1 L590.0 1512.5 L585.4 1519.8 L580.0 1527.0 L574.1 1533.7 L567.6 1539.7 L561.7 1544.2 L554.1 1548.8 L547.4 1552.0 L540.4 1554.6 L533.2 1556.4 L525.9 1557.5 L518.5 1558.0 L509.0 1557.7 L501.1 1556.7 L493.4 1555.0 L485.8 1552.5 L478.5 1549.2 L473.0 1546.0 L467.7 1542.3 L461.7 1537.0 L457.4 1532.4 L452.5 1526.0 L448.1 1518.9 L443.9 1510.7 L440.3 1502.2 L437.4 1493.5 L435.6 1485.9 L434.0 1476.8 L433.2 1467.6ZM313.0 406.5 L313.5 387.8 L314.6 369.9 L316.3 352.9 L318.6 336.7 L321.5 321.4 L324.8 308.0 L329.1 294.2 L333.7 282.3 L339.0 271.0 L345.0 260.5 L351.7 250.7 L358.6 242.4 L366.9 234.2 L375.1 227.6 L383.9 221.8 L393.2 217.0 L404.0 212.8 L416.3 209.5 L429.0 207.6 L442.0 207.0 L455.6 207.7 L467.5 209.5 L480.3 213.0 L491.3 217.5 L500.7 222.5 L510.5 229.2 L518.7 236.0 L527.0 244.7 L536.4 256.4 L545.3 269.2 L553.1 282.4 L559.3 294.8 L566.0 311.9 L571.5 330.8 L375.7 807.6 L347.4 747.3 L340.1 728.8 L335.1 713.3 L330.8 696.6 L326.9 678.7 L323.4 658.6 L320.3 636.1 L317.8 612.0 L315.8 586.4 L314.3 558.0 L313.1 507.2Z" fill="#95FF00" fill-rule="evenodd"/><path d="M-308.8 0 L3.2 0 L358.1 1776 L46.1 1776 Z" fill="#111214"/></g></svg> </span><span class="s-com">Commercial</span> Services</h2>
+<div class="wrow"><h3>Representation</h3><ul class="two" style="--n:2"><li>Buyer</li><li>Seller</li></ul></div>
+<div class="wrow"><h3>Transactions</h3><ul class="s-tx" style="--n:4"><li>Purchases</li><li>Sales</li><li class="s-res">Investments</li><li class="s-com">Leased Investments</li><li class="s-com">Sale-Leasebacks</li></ul></div>
+<div class="wrow"><h3>Product Type</h3><ul class="s-pt" style="--n:4"><li class="s-res">Single Family Residence</li><li class="s-res">Condominiums</li><li class="s-res">Land</li><li class="s-com">Industrial</li><li class="s-com">Office</li><li class="s-com">Retail</li><li class="s-com">Land</li><li class="s-com">Multi-Family</li></ul></div>
 </div></section>
 
-<section class="p19" id="prop19"><div class="inner"><div><span class="k">Good to know</span><h2>Prop 19 could save you on property taxes</h2></div>
-<div>
-<p class="me">I used Prop 19 myself. A lot of people who qualify have never heard of it.</p>
-<p>If you own your home in California and you are 55 or older, severely disabled, or lost your home to a wildfire or natural disaster, you may be able to take your current property tax base with you when you buy your next home.</p>
-<div class="svc"><ul>
-<li>Works anywhere in California, not just in your county</li>
-<li>Can be used up to three times if you are 55+ or severely disabled</li>
-<li>The new home can cost more. Only the difference gets taxed at today's value</li>
-<li>You file the claim with the County Assessor where the new home is</li>
-</ul></div>
-<p>Thinking about a move and wondering if this fits you? Ask me. I'll walk you through how it worked for me and point you to the right forms. <a class="more" href="https://www.boe.ca.gov/pdf/pub801.pdf" target="_blank" rel="noopener">Read the state's fact sheet</a></p>
-<p class="fine">General information, not tax advice. Rules and deadlines apply. Confirm your situation with your County Assessor or a tax professional.</p>
-</div></div></section>
+<section class="dark story" id="story"><div class="inner"><h2 class="sth">Evolution of the Company</h2><div>
+<p>Ricky James spent more than ten years in Commercial Real Estate, leasing and selling commercial properties across North County San Diego. Prior to that, he spent time in residential property sales.</p>
+<p>Now the grand idea is to combine the two very different worlds of commercial and residential real estate into the most efficient and seamless experience possible. The code is yet to be broken, and we are on a search to discover it for our clients.</p>
+<p>Opening his own brokerage is more in line with his motives and his values than what other brokerages can offer.</p>
+<p>His objective is to create transparent and honest relationships throughout all transactions with the end goal of turning over keys and everyone feeling like it was a fair deal.</p>
+<p class="nmh"><b>Where the Name Comes From</b></p>
+<p class="nmw"><b>David Bailey</b>, Motocross and Ironman Coach since 2004, and <b>Eric Northbrook</b>, Commercial Real Estate Coach and Managing Director since 2015.</p>
+<p>Both are mentors who have guided Ricky's life. Bailey &amp; Brooks is an ultimate sign of respect for these two incredible men who dedicated so much time and effort into him. With this brokerage name comes a sense of responsibility that cannot be misrepresented.</p></div> <div><img class="shot" src="images/ricky-james-closeup-white.jpg" style="background:#fff;border:1px solid #e3e3e8" width="806" height="1060" alt="Ricky James, Broker/Owner, Bailey &amp; Brooks"></div></div></section>
 
-<section class="contact" id="contact"><div class="inner"><h2>Contact me. Hassle-free.</h2></div></section>
 
-<footer><div class="inner"><a class="flogo" href="#top"><img src="images/logo.svg" alt="Bailey &amp; Brooks" width="2740" height="582"></a><span class="who"><span>Ricky James, Broker/Owner</span><span><b>CA DRE #01984985</b></span><a href="tel:+17602122185"><b>760.212.2185</b></a><a href="mailto:ricky@baileyandbrooks.com"><b>ricky@baileyandbrooks.com</b></a><a href="https://www.instagram.com/baileyandbrooksco/" target="_blank" rel="noopener"><b>Instagram</b></a><a href="https://www.facebook.com/baileyandbrooksco" target="_blank" rel="noopener"><b>Facebook</b></a></span></div></footer>
+
+
+
+
+
+
+
+
+
+
+<footer class="ft"><div class="inner"><div class="frow"><a class="flogo" href="index.html"><img src="images/logo-white.svg" alt="Bailey &amp; Brooks" width="2740" height="582"></a><div class="who"><div><b style="white-space:nowrap">760.517.8240</b> &nbsp;&middot;&nbsp; <a href="mailto:info@baileyandbrooks.com">info@baileyandbrooks.com</a></div><div class="area"><b style="white-space:nowrap">CA DRE #01984985</b> &nbsp;&middot;&nbsp; San Diego County &amp; Riverside County</div></div><div class="soc"><a class="ico" href="https://www.instagram.com/baileyandbrooksco/" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/social/instagram.svg" alt="Instagram" width="34" height="34"></a><a class="ico" href="https://www.facebook.com/baileyandbrooksco" target="_blank" rel="noopener" aria-label="Facebook"><img src="images/social/facebook.png" alt="Facebook" width="34" height="34"></a><a class="ico" href="https://www.tiktok.com/@baileyandbrooksco" target="_blank" rel="noopener" aria-label="TikTok"><img src="images/social/tiktok.png" alt="TikTok" width="34" height="34"></a><a class="ico" href="https://x.com/BaileyBrooksCo" target="_blank" rel="noopener" aria-label="X"><img src="images/social/x.png" alt="X" width="34" height="34"></a></div></div><div class="cols"><div><h5>Resources</h5><a href="2ez-process/index.html">The 2EZ4U Process&trade;</a><a href="wish-list/index.html">WeSearch4U™</a><a href="deals/index.html">Closed Transactions</a><a href="good-to-know/index.html">Good To Know</a></div><div><h5>Clients</h5><a href="https://my.baileyandbrooks.com/start">Open Your File</a><a href="https://my.baileyandbrooks.com/">Client Sign-In</a></div></div><div class="base"><a href="privacy/index.html">Privacy Policy</a><span class="bar">|</span><a href="terms/index.html">Terms and Conditions</a><span class="marks"><img src="images/marks/realtor.png" alt="REALTOR&reg;" width="158" height="184"><img src="images/marks/realtor-commercial.png" alt="REALTOR&reg; Commercial" width="158" height="184"><img src="images/marks/equal-housing.png" alt="Equal Housing Opportunity" width="151" height="160"></span><span class="lic"><b>Ricky James</b>Broker of Record<i>CA DRE #01984985</i></span></div></div></footer>
 <script>
-(function(){
-var d=document;d.documentElement.className+=' js';
-function $(i){return d.getElementById(i)}
-function open(id){['tell','check'].forEach(function(p){$(p).classList.toggle('show',p===id)});var el=$(id);el.scrollIntoView({behavior:'smooth',block:'start'});var f=el.querySelector('input[type=text],input[type=radio]');if(f)setTimeout(function(){f.focus({preventScroll:true})},500)}
-[].forEach.call(d.querySelectorAll('[data-open]'),function(b){b.addEventListener('click',function(){open(b.getAttribute('data-open'))})});
-if(location.hash==='#tell'||location.hash==='#check')open(location.hash.slice(1));
-var L={c:[['SBA 504',10,7.00,25,'SBA 504 is for a business buying the building it will operate from. The starting rate blends the bank loan and the SBA portion.'],['SBA 7(a)',10,9.75,25,'SBA 7(a) is for a business buying the building it will operate from. Rates are usually variable and move with the prime rate.'],['Conventional',25,7.25,25,'A standard bank loan. Often has a balloon payment due before the loan is fully paid off.']],
-r:[['Conventional',20,7.11,30,'A standard home loan. Less than 20% down is possible, usually with mortgage insurance.'],['FHA',3.5,6.63,30,'FHA allows as little as 3.5% down. FHA mortgage insurance is extra.'],['VA',0,6.75,30,'For eligible veterans and service members. No down payment required. The VA funding fee is extra.']]};
-var P={c:1500000,r:900000},pt='c',li=0;
-function num(v){return parseFloat(String(v).replace(/[^0-9.]/g,''))||0}
-function usd(n){return '$'+Math.round(n).toLocaleString('en-US')}
-function calc(){var price=num($('k-price').value),dp=Math.min(num($('k-down').value),100),r=num($('k-rate').value)/1200,n=num($('k-years').value)*12,down=price*dp/100,loan=price-down,m=r?loan*r/(1-Math.pow(1+r,-n)):loan/n;
-$('o-pay').textContent=usd(m);$('o-loan').textContent=usd(loan);$('o-down').textContent=usd(down);$('o-total').textContent=usd(m*n)}
-function pick(i){li=i;var x=L[pt][i];$('k-down').value=x[1];$('k-rate').value=x[2].toFixed(2);$('k-years').value=x[3];$('lnote').textContent=x[4];[].forEach.call($('ltype').children,function(b,j){b.classList.toggle('on',j===i)});calc()}
-function loans(){var h=$('ltype');h.innerHTML='';L[pt].forEach(function(x,i){var b=d.createElement('button');b.type='button';b.className='tab slant';b.textContent=x[0];b.addEventListener('click',function(){pick(i)});h.appendChild(b)});$('k-price').value=usd(P[pt]);pick(0)}
-[].forEach.call($('ptype').children,function(b){b.addEventListener('click',function(){pt=b.getAttribute('data-p');[].forEach.call($('ptype').children,function(o){o.classList.toggle('on',o===b)});loans()})});
-['k-price','k-down','k-rate','k-years'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
-$('k-price').addEventListener('blur',function(){var v=num(this.value);if(v){P[pt]=v;this.value=usd(v)}});
-$('lender').addEventListener('click',function(){$('t-msg').value="I'd like to be connected with a lender. I was looking at a "+(pt==='c'?'commercial':'residential')+' '+L[pt][li][0]+' loan: '+$('k-price').value+' purchase price, '+$('k-down').value+'% down, about '+$('o-pay').textContent+' a month.';open('tell')});
-function cty(){var v=$('county').value.split('|'),u='https://www.loopnet.com/search/commercial-real-estate/'+v[0]+'-county-ca/';$('ln-sale').href=u+'for-sale/';$('ln-lease').href=u+'for-lease/';$('rf').href='https://www.redfin.com/county/'+v[1]}
-$('county').addEventListener('change',cty);cty();
-loans();
+(function(){var d=document;function $(i){return d.getElementById(i)}
+var A={sd:{n:'San Diego County',l:'san-diego-county-ca',r:'county/339/CA/San-Diego-County',c:[['Alpine','alpine-ca','city/21164/CA/Alpine'],['Bonsall','bonsall-ca','city/21563/CA/Bonsall'],['Carlsbad','carlsbad-ca','city/2891/CA/Carlsbad'],['Chula Vista','chula-vista-ca','city/3494/CA/Chula-Vista'],['Coronado','coronado-ca','city/4257/CA/Coronado'],['Del Mar','del-mar-ca','city/4792/CA/Del-Mar'],['El Cajon','el-cajon-ca','city/5597/CA/El-Cajon'],['Encinitas','encinitas-ca','city/5844/CA/Encinitas'],['Escondido','escondido-ca','city/5876/CA/Escondido'],['Fallbrook','fallbrook-ca','city/22605/CA/Fallbrook'],['Imperial Beach','imperial-beach-ca','city/9239/CA/Imperial-Beach'],['La Mesa','la-mesa-ca','city/10202/CA/La-Mesa'],['Lakeside','lakeside-ca','city/23714/CA/Lakeside'],['Lemon Grove','lemon-grove-ca','city/10476/CA/Lemon-Grove'],['National City','national-city-ca','city/12963/CA/National-City'],['Oceanside','oceanside-ca','city/13753/CA/Oceanside'],['Poway','poway-ca','city/15153/CA/Poway'],['Ramona','ramona-ca','city/25144/CA/Ramona'],['Rancho Santa Fe','rancho-santa-fe-ca','city/25161/CA/Rancho-Santa-Fe'],['San Diego','san-diego-ca','city/16904/CA/San-Diego'],['San Marcos','san-marcos-ca','city/17472/CA/San-Marcos'],['Santee','santee-ca','city/17939/CA/Santee'],['Solana Beach','solana-beach-ca','city/18500/CA/Solana-Beach'],['Spring Valley','spring-valley-ca','city/26127/CA/Spring-Valley'],['Valley Center','valley-center-ca','city/26631/CA/Valley-Center'],['Vista','vista-ca','city/20583/CA/Vista']]},
+rv:{n:'Riverside County',l:'riverside-county-ca',r:'county/335/CA/Riverside-County',c:[['Banning','banning-ca','city/1029/CA/Banning'],['Beaumont','beaumont-ca','city/1259/CA/Beaumont'],['Blythe','blythe-ca','city/1885/CA/Blythe'],['Calimesa','calimesa-ca','city/2542/CA/Calimesa'],['Canyon Lake','canyon-lake-ca','city/2815/CA/Canyon-Lake'],['Cathedral City','cathedral-city-ca','city/3115/CA/Cathedral-City'],['Coachella','coachella-ca','city/3714/CA/Coachella'],['Corona','corona-ca','city/4249/CA/Corona'],['Desert Hot Springs','desert-hot-springs-ca','city/4899/CA/Desert-Hot-Springs'],['Eastvale','eastvale-ca','city/32425/CA/Eastvale'],['Hemet','hemet-ca','city/8481/CA/Hemet'],['Indian Wells','indian-wells-ca','city/9269/CA/Indian-Wells'],['Indio','indio-ca','city/9273/CA/Indio'],['Jurupa Valley','jurupa-valley-ca','city/35832/CA/Jurupa-Valley'],['La Quinta','la-quinta-ca','city/10297/CA/La-Quinta'],['Lake Elsinore','lake-elsinore-ca','city/10038/CA/Lake-Elsinore'],['Menifee','menifee-ca','city/33742/CA/Menifee'],['Moreno Valley','moreno-valley-ca','city/12621/CA/Moreno-Valley'],['Murrieta','murrieta-ca','city/12866/CA/Murrieta'],['Norco','norco-ca','city/13285/CA/Norco'],['Palm Desert','palm-desert-ca','city/14294/CA/Palm-Desert'],['Palm Springs','palm-springs-ca','city/14315/CA/Palm-Springs'],['Perris','perris-ca','city/14685/CA/Perris'],['Rancho Mirage','rancho-mirage-ca','city/15403/CA/Rancho-Mirage'],['Riverside','riverside-ca','city/15935/CA/Riverside'],['San Jacinto','san-jacinto-ca','city/17176/CA/San-Jacinto'],['Temecula','temecula-ca','city/19701/CA/Temecula'],['Wildomar','wildomar-ca','city/26782/CA/Wildomar'],['Winchester','winchester-ca','city/26797/CA/Winchester']]}};
+function fill(k){['city','city2'].forEach(function(id){var e=$(id);e.innerHTML='';var o=d.createElement('option');o.value='';o.textContent='All cities';e.appendChild(o);A[k].c.forEach(function(c,i){o=d.createElement('option');o.value=String(i);o.textContent=c[0];e.appendChild(o)})})}
+function cty(){var a=A[$('county').value],ci=$('city').value,x=ci===''?[a.n,a.l,a.r]:a.c[+ci];var u='https://www.loopnet.com/search/commercial-real-estate/'+x[1]+'/',r='https://www.redfin.com/'+x[2];
+$('ln-sale').href=u+'for-sale/';$('rf').href=r;$('rf2').href=r;$('ln-sale2').href=u+'for-sale/';$('rf-sold').href=r+'/recently-sold'}
+['county','county2'].forEach(function(id){$(id).addEventListener('change',function(){var v=this.value;$('county').value=v;$('county2').value=v;fill(v);cty()})});
+['city','city2'].forEach(function(id){$(id).addEventListener('change',function(){var v=this.value;$('city').value=v;$('city2').value=v;cty()})});
+fill($('county').value);cty();
+[].forEach.call(d.querySelectorAll('.who2 .wb'),function(b){b.addEventListener('click',function(){var w=b.getAttribute('data-who'),c=b.closest('.rc');
+[].forEach.call(c.querySelectorAll('.who2 .wb'),function(x){x.classList.toggle('on',x===b)});
+[].forEach.call(c.querySelectorAll('[data-for]'),function(x){x.hidden=x.getAttribute('data-for')!==w})})});
 })();
 </script>
-</body>
+<div id="bbgate" role="dialog" aria-modal="true" aria-labelledby="gh"><div class="gbox"><img src="images/logo-white.svg" alt="Bailey &amp; Brooks" width="2740" height="582"><h2 id="gh">Welcome to Bailey &amp; Brooks</h2><p class="g1">Home Of The 1% Commission&trade;</p><p class="g2">What brings you here today?</p><div class="gbtns"><button type="button" data-side="res">Residential<small>Homes, condos, apartments</small></button><button type="button" data-side="com">Commercial<small>Industrial, office, retail and more</small></button></div></div></div><script>(function(){var d=document.documentElement;function set(s){try{localStorage.setItem("bb-side",s)}catch(e){}d.setAttribute("data-side",s);d.classList.remove("gate")}[].forEach.call(document.querySelectorAll("#bbgate button,.sidebar button"),function(b){b.addEventListener("click",function(){set(b.getAttribute("data-side"))})})})();</script></body>
 </html>

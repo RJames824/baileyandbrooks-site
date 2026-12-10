@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Perfect Purchase | Bailey &amp; Brooks</title>
+<meta name="description" content="Run a whole home purchase before you spend a dollar. Payment, cash to close, a real home, the offer and every date to closing. 1% buyer's fee. Nothing is saved or sent.">
+<meta name="robots" content="noindex">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+@font-face{font-family:Anton;src:url(../fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#14160f;--bg2:#1c1f15;--lime:#95FF00;--cyan:#00FFF3;--paper:#f3f4ec;--paper2:#fbfcf6;--ink:#191c11;--soft:#4c5142;--muted:#c8ccb8;--green:#335E00;--pad:clamp(18px,5vw,72px)}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Archivo,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:clamp(17px,1.25vw,18.5px);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.inner{max-width:1440px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.slant{clip-path:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+nav{position:sticky;top:0;z-index:50;background:rgba(20,22,15,.96);border-bottom:1px solid rgba(149,255,0,.24);color:#fff}
+nav .inner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+nav a{text-decoration:none}
+.mark img{display:block;height:clamp(36px,3.4vw,50px);width:auto}
+nav .r{display:flex;gap:clamp(14px,2vw,28px);align-items:center;font-weight:700;font-size:16px;color:var(--muted)}
+nav .r a:hover{color:#fff}
+nav .r .go{color:var(--lime)}
+.top{background-color:var(--bg);background-image:radial-gradient(1100px 420px at 82% -12%,rgba(149,255,0,.16),transparent 60%),radial-gradient(rgba(149,255,0,.06) 1px,transparent 1px);background-size:auto,16px 16px;color:#fff;padding:clamp(30px,3.6vw,52px) 0 clamp(34px,4vw,56px)}
+.eyebrow{font-weight:800;font-size:clamp(12.5px,1vw,14.5px);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:min(112px,13vw);line-height:.98;margin-top:10px}
+h1 em{font-style:normal;color:var(--lime)}
+.sub{font-size:clamp(19px,1.7vw,24px);line-height:1.4;max-width:880px;margin-top:16px}
+.sub b{color:var(--lime)}
+.safe{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;font-size:16px;font-weight:700;color:var(--muted)}
+.safe span:before{content:"";display:inline-block;width:11px;height:6px;border-left:3px solid var(--lime);border-bottom:3px solid var(--lime);transform:rotate(-45deg);margin-right:10px;position:relative;top:-4px}
+main{padding:clamp(26px,3.4vw,48px) 0 clamp(60px,7vw,100px)}
+.app{display:grid;grid-template-columns:270px 1fr;gap:clamp(20px,2.6vw,38px);align-items:start}
+.rail{position:sticky;top:92px;background:var(--bg);color:#fff;padding:18px 0 14px}
+.rail h2{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 20px 10px}
+.rail ol{list-style:none}
+.rail button{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;font-weight:700;font-size:16px;color:var(--muted);background:none;border:0;border-left:4px solid transparent;padding:9px 16px;cursor:pointer}
+.rail button i{font-style:normal;font-family:Anton,Impact,sans-serif;font-size:19px;color:#6d7260;text-align:center}
+.rail button:hover{color:#fff}
+.rail li.on button{color:#fff;border-left-color:var(--lime);background:var(--bg2)}
+.rail li.on button i{color:var(--lime)}
+.rail li.done button i{color:var(--cyan)}
+.rail .tiny{font-size:13.5px;color:var(--muted);padding:12px 20px 0;line-height:1.4;border-top:1px solid rgba(255,255,255,.14);margin-top:10px}
+.prog{display:none}
+.pane{display:none;background:#fff;border:2px solid var(--ink);box-shadow:12px 12px 0 rgba(20,22,15,.13);padding:clamp(20px,2.8vw,40px)}
+.pane.show{display:block}
+.pane .n{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#3F6608}
+.pane h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(32px,3.4vw,50px);line-height:1.04;margin-top:6px}
+.pane p.h{color:var(--soft);margin-top:10px;max-width:780px}
+h3.sec{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#3F6608;margin:30px 0 10px;padding-top:18px;border-top:2px solid var(--ink)}
+label.f{display:block;font-weight:800;font-size:15px;margin-top:20px;margin-bottom:7px}
+label.f span{font-weight:500;color:var(--soft)}
+input[type=text],input[type=number],select,textarea{font:inherit;font-size:17.5px;width:100%;padding:12px 13px;border:2px solid var(--ink);background:var(--paper2);color:var(--ink);border-radius:0}
+textarea{min-height:170px;line-height:1.5;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips label{cursor:pointer;position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:8px 15px;border:2px solid var(--ink);font-weight:700;font-size:15.5px;background:#fff}
+.chips input:checked+span{background:var(--lime)}
+.chips input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
+.btn{display:inline-block;font:inherit;font-weight:800;font-size:17.5px;padding:14px 28px;border:0;cursor:pointer;background:var(--lime);color:var(--bg);text-decoration:none}
+.btn.dark{background:var(--bg);color:#fff}
+.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:hover{filter:brightness(1.07)}
+.nav2{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;align-items:center}
+.link{background:none;border:0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--soft)}
+.err{color:#b00020;font-weight:700;font-size:15px;margin-top:8px}
+.real{margin-top:28px;background:var(--bg);color:#fff;padding:18px 22px;border-left:5px solid var(--cyan)}
+.real h4{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.real p{font-size:16px;color:var(--muted);margin-top:6px}
+.real p b{color:#fff}
+.real p.me b{color:var(--lime)}
+.sample{background:#fff7c2;border:2px solid var(--ink);padding:11px 15px;font-size:15.5px;font-weight:600;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:16.5px}
+.money td{padding:8px 0;border-bottom:1px solid #d7dacb;vertical-align:middle}
+.money td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.money td.in{width:150px}
+.money td.in input,.money td.in select{padding:7px 9px;font-size:16px;text-align:right}
+.money tr.big td{font-size:21px;border-bottom:0;padding-top:14px;font-weight:800}
+.money tr.big td:last-child{color:var(--green)}
+.money tr.neg td:last-child{color:#7a1b1b}
+.small{font-size:14.5px;color:var(--soft);margin-top:10px;line-height:1.45}
+.comps th{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--soft);padding-bottom:6px}
+.comps td{padding:5px 8px 5px 0}
+.comps td:last-child{padding-right:0;font-weight:800;white-space:nowrap;text-align:right;width:110px}
+.range{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:18px;border:2px solid var(--ink)}
+.range div{padding:14px 16px;border-right:2px solid var(--ink)}
+.range div:last-child{border-right:0}
+.range div.mid{background:var(--lime)}
+.range small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.range b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,36px);line-height:1.1}
+.q{display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:center;padding:12px 0;border-bottom:1px solid #d7dacb}
+.q p{font-weight:600}
+.q .chips span{padding:6px 13px;font-size:15px}
+.list{list-style:none;margin-top:6px}
+.list li{padding:6px 0 6px 28px;position:relative}
+.list li:before{content:"";position:absolute;left:3px;top:14px;width:12px;height:7px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.list.flag li:before{border:0;width:10px;height:10px;background:#e6a700;transform:none;top:14px}
+.listing{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;margin-top:22px}
+.cardL{border:2px solid var(--ink);background:#fff}
+.photo{aspect-ratio:16/10;background:repeating-linear-gradient(135deg,#e7e9dc 0 14px,#dfe2d2 14px 28px);display:flex;align-items:center;justify-content:center;color:var(--soft);font-weight:800;font-size:15px;letter-spacing:.1em;text-transform:uppercase;position:relative}
+.photo b{position:absolute;left:0;top:14px;background:var(--lime);color:var(--bg);padding:5px 14px;font-size:13px}
+.cardL .body{padding:18px 20px 20px}
+.cardL .price{font-family:Anton,Impact,sans-serif;font-size:38px;line-height:1}
+.cardL .facts{font-weight:800;margin-top:6px}
+.cardL .addr{color:var(--soft);font-size:16px}
+.cardL .by{margin-top:14px;padding-top:12px;border-top:1px solid #d7dacb;font-size:14.5px;color:var(--soft)}
+.facts2 td{padding:6px 0;border-bottom:1px solid #d7dacb;font-size:16px}
+.facts2 td:first-child{color:var(--soft);width:44%}
+.facts2 td:last-child{font-weight:700}
+.terms{border:2px solid var(--ink);margin-top:20px}
+.terms .hd{background:var(--bg);color:#fff;padding:12px 18px;font-weight:800;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.terms .hd span{color:var(--lime)}
+.terms table{margin:0}
+.terms td{padding:10px 18px;border-bottom:1px solid #d7dacb;font-size:16.5px}
+.terms td:first-child{color:var(--soft);width:42%}
+.terms td:last-child{font-weight:800}
+.terms tr:last-child td{border-bottom:0}
+.sigbox{margin-top:20px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end}
+.signed{display:none;margin-top:18px;border:2px dashed var(--green);padding:16px 18px;background:#f4ffe4}
+.signed .name{font-family:"Brush Script MT","Segoe Script",cursive;font-size:38px;line-height:1.1}
+.tl{list-style:none;margin-top:8px}
+.tl li{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid #d7dacb;font-size:16.5px}
+.tl li:last-child{border:0}
+.tl time{font-weight:800;color:var(--green)}
+.tl li.live{font-weight:800}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.offer{border:2px solid var(--ink);padding:16px 16px 18px;background:#fff;position:relative}
+.offer.best{box-shadow:inset 0 0 0 3px var(--lime)}
+.offer .tag{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#3F6608}
+.offer .p{font-family:Anton,Impact,sans-serif;font-size:32px;line-height:1.05;margin-top:4px}
+.offer dl{margin-top:10px;font-size:15.5px}
+.offer dt{color:var(--soft);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+.offer dd{font-weight:600}
+.offer .net{margin-top:14px;padding-top:12px;border-top:2px solid var(--ink)}
+.offer .net small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.offer .net b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;color:var(--green)}
+.read{margin-top:20px;border:2px solid var(--ink);padding:16px 20px;background:var(--paper2)}
+.read p{margin-top:6px}
+.read p:first-child{margin-top:0}
+.counter{display:none;margin-top:16px;border-left:5px solid var(--lime);background:var(--bg);color:#fff;padding:16px 20px}
+.counter b{color:var(--lime)}
+.pk{margin-top:22px;border:2px solid var(--ink)}
+.pk .hd{background:var(--bg);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.pk .hd img{height:38px;width:auto;display:block}
+.pk .hd div{font-size:14.5px;color:var(--muted);text-align:right}
+.pk .hd div b{display:block;color:#fff;font-size:17px}
+.pk section{padding:18px 22px;border-bottom:1px solid #c8ccb8}
+.pk section:last-child{border-bottom:0}
+.pk h4{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#3F6608;margin-bottom:8px}
+.pk .two{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px}
+.pk p{font-size:16px}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.tally div{padding:18px 20px;border:2px solid var(--ink)}
+.tally div.me{background:var(--bg);color:#fff}
+.tally small{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#3F6608}
+.tally .me small{color:var(--lime)}
+.tally b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;line-height:1.1;margin:4px 0 6px}
+.tally p{font-size:16px}
+.tally .me p{color:var(--muted)}
+.fine{margin-top:22px;font-size:14.5px;color:var(--soft);max-width:860px}
+footer{background:var(--bg);color:var(--muted);border-top:1px solid rgba(149,255,0,.24);padding:30px 0;font-size:15.5px}
+footer .inner{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;justify-content:space-between}
+footer img{height:40px;width:auto;display:block}
+footer b{color:#fff}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.rail{display:none}.prog{display:block;position:sticky;top:60px;z-index:40;background:var(--bg);color:#fff;padding:10px 16px;font-weight:800;font-size:15px;margin-bottom:16px}.prog i{display:block;height:6px;background:#3a3e30;margin-top:7px}.prog i u{display:block;height:6px;background:var(--lime);width:10%}.offers{grid-template-columns:1fr}.listing{grid-template-columns:1fr}}
+@media(max-width:680px){.row,.row3,.row4,.tally,.pk .two{grid-template-columns:1fr 1fr}.row,.tally,.pk .two,.sigbox{grid-template-columns:1fr}.q{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:0}.money td.in{width:112px}.btn{width:100%;text-align:center}nav .r .hide{display:none}.range b{font-size:22px}.range div{padding:10px}.pane{box-shadow:6px 6px 0 rgba(20,22,15,.13)}.comps td:last-child{width:84px}}
+@media print{
+ nav,.top,.rail,.prog,footer,.nav2,.noprint,.real{display:none!important}
+ body{background:#fff;font-size:11.5pt}
+ main{padding:0}.inner{padding:0;max-width:none}.app{display:block}
+ .pane{display:none!important;border:0;box-shadow:none;padding:0}
+ #s12.pane{display:block!important}
+ #s12 > .n,#s12 > h2,#s12 > p.h,.tally,.fine{display:none}
+ .pk{border:1px solid #000;margin:0}.pk section{break-inside:avoid}
+ .pk .hd{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.mode-c .or,.mode-r .oc{display:none!important}
+.pickmode{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.pickmode label{cursor:pointer;position:relative}
+.pickmode input{position:absolute;opacity:0}
+.pickmode span{display:block;border:2px solid var(--ink);padding:16px 18px;background:#fff;color:var(--soft);font-size:15.5px;height:100%}
+.pickmode span b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;color:var(--ink);line-height:1.1;margin-bottom:2px}
+.pickmode input:checked+span{background:var(--lime);color:var(--ink)}
+.pickmode input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
+@media(max-width:520px){.pickmode{grid-template-columns:1fr}}
+.pk .money td:last-child{white-space:normal;padding-left:14px}
+.send{margin-top:26px;border:2px solid var(--ink);background:var(--paper2);padding:22px 24px 24px;box-shadow:8px 8px 0 rgba(20,22,15,.1)}
+.send h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,2.6vw,36px);line-height:1.06}
+.send p{margin-top:8px;color:var(--soft)}
+.send .ok{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-weight:700;cursor:pointer}
+.send .ok input{width:22px;height:22px;margin-top:2px;accent-color:#335E00;flex:none}
+
+/* ===== Look A: white, lime as the one pop ===== */
+:root{--bg:#111214;--bg2:#f5f5f7;--lime:#95FF00;--cyan:#111214;--paper:#fff;--paper2:#f5f5f7;--ink:#111214;--soft:#5b5f66;--muted:#5b5f66;--green:#2f6b00}
+body{background:#fff;color:#111214}
+.slant{clip-path:none!important;border-radius:999px}
+nav{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid #e6e6ea;color:#111214}
+nav ul{color:#3b3e44} nav ul a:hover,nav .r a:hover{color:#000}
+nav ul a[style]{color:#111214!important;font-weight:800}
+nav .tel,nav .r .go{background:#fff;color:#111214;border:1px solid #c4c4ca;border-radius:999px;padding:8px 18px}
+nav .r{color:#3b3e44}
+nav li.wc{border-left-color:#d9d9de} nav li.wc a{color:#3b3e44} nav li.wc a:hover{color:#000}
+.top{background:#fff;background-image:none;color:#111214}
+h1,h2,h3,.path h3,.panel h3,.way h3,.pane h2,.card h3,.next h2{font-family:Archivo,"Segoe UI",Helvetica,Arial,sans-serif!important;font-weight:700!important;text-transform:none!important;letter-spacing:-.03em!important}
+h1{font-size:min(112px,9.4vw);line-height:1}
+h1 em{color:#111214}
+h2{font-size:clamp(34px,3.6vw,52px);line-height:1.06}
+.num,.fee .num,.res .big,.thatsit .big,.thatsit .slogan,.rail button i,.way li:before{font-family:Archivo,"Segoe UI",Helvetica,Arial,sans-serif!important;font-weight:800!important;letter-spacing:-.04em;text-transform:none!important}
+.sub{color:#3b3e44} .sub b{color:#111214}
+.eyebrow{color:#6b6f76}
+.safe{color:#5b5f66} .safe span:before{border-color:#2f6b00}
+.fee{background:#f5f5f7;border-top:0;border-radius:26px;color:#111214}
+.fee .lbl{color:#6b6f76}
+.fee .num,.fee.lease .num{color:#111214}
+.fee ul{border-top:1px solid #dcdce1}
+.thatsit .list{border-left:3px solid #95FF00}
+.thatsit .slogan .g,.thatsit .slogan .c{color:#111214}
+.btn{border-radius:999px}
+.btns .btn{background:#fff;color:#111214;border:1px solid #c4c4ca}
+.btns .btn.y{background:#95FF00;color:#111214;border-color:#95FF00}
+.btn.dark{background:#111214;color:#fff}
+.btn.line{background:#fff;color:#111214;box-shadow:inset 0 0 0 1px #c4c4ca}
+.do dl div{border-top:1px solid #dcdce1} .do dl div:last-child{border-bottom:1px solid #dcdce1}
+.svc h3,.k{color:#2f6b00;font-weight:800!important;letter-spacing:.1em!important;text-transform:uppercase!important;font-size:13px!important}
+.svc li:before{background:#95FF00;border:0;border-radius:50%;transform:none;width:8px;height:8px}
+.dark{background:#f5f5f7;color:#3b3e44}
+.dark h2{color:#111214}
+.story .big{color:#111214}
+.shot{border:0;border-radius:26px;box-shadow:none;background:#e9e9ee}
+.name{background:#fff} .name h3{color:#111214;font-size:clamp(22px,1.8vw,26px)!important}
+.name .both{border-top:1px solid #dcdce1}
+.dealgrid{border-top:1px solid #dcdce1} .deal{border-left:1px solid #dcdce1}
+.tag{background:#f5f5f7;color:#111214;border-radius:999px}
+.contact{background:#95FF00;color:#111214}
+.contact h2{font-size:min(96px,11vw)}
+footer{background:#f5f5f7;color:#5b5f66;border-top:1px solid #e6e6ea}
+footer b{color:#111214}
+.help{background:#fff}
+.lede{color:#5b5f66}
+.path,.pane,.card{border:1px solid #e3e3e8;border-radius:24px;box-shadow:none}
+.b2{background:#111214;color:#fff;border-radius:999px}
+.b2.y{background:#95FF00;color:#111214}
+.b2.o{background:#fff;color:#111214;border:1px solid #c4c4ca}
+.csel{border:1px solid #c4c4ca;background:#fff;border-radius:14px}
+.loop{border-top:1px solid #dcdce1}
+.panel{border-top:1px solid #dcdce1}
+.ff input[type=text],.ff textarea,input[type=text],input[type=email],input[type=tel],textarea,select{border:1px solid #c4c4ca!important;border-radius:14px!important}
+.chips span{border:1px solid #c4c4ca;border-radius:999px}
+.chips input:checked+span{background:#95FF00;border-color:#95FF00}
+.calc .lede,.ways .lede{color:#5b5f66} .ways .lede b{color:#111214!important}
+.tab{background:#fff;color:#111214;border:1px solid #c4c4ca;border-radius:999px}
+.tab.on{background:#95FF00;color:#111214;border-color:#95FF00}
+.lab{color:#2f6b00}
+.f label{color:#111214}
+.f input,.f select{border:1px solid #c4c4ca!important}
+.f small{color:#5b5f66}
+.res{background:#fff;border:1px solid #e3e3e8;border-radius:24px;box-shadow:none}
+.res .t{color:#6b6f76} .res .big{color:#111214} .res .per{color:#111214}
+.res td{border-top:1px solid #ececf0} .res td:last-child{color:#111214}
+.fine{color:#5b5f66}
+.p19 p.me{border-left:4px solid #95FF00}
+.p19 a.more{border-bottom:3px solid #95FF00}
+.ways h2 em{color:#111214}
+.way,.way.buy{background:#fff;border:1px solid #e3e3e8;border-top:1px solid #e3e3e8;border-radius:24px}
+.way .k,.way.buy .k{color:#2f6b00}
+.way h3{color:#111214} .way p{color:#5b5f66}
+.way li{color:#111214;border-bottom:1px solid #ececf0}
+.way li:before,.way.buy li:before{color:#6b6f76}
+.way .b2.c{background:#111214;color:#fff}
+.way .b2.g{background:#fff;color:#111214;box-shadow:inset 0 0 0 1px #c4c4ca}
+.rail{background:#f5f5f7;color:#111214;border-radius:22px}
+.rail h2{color:#6b6f76;font-size:12.5px!important;letter-spacing:.14em!important;text-transform:uppercase!important;font-weight:800!important}
+.rail button{color:#5b5f66} .rail button:hover{color:#000}
+.rail button i{color:#9a9da3}
+.rail li.on button{color:#111214;border-left-color:#95FF00;background:#fff}
+.rail li.on button i{color:#111214} .rail li.done button i{color:#2f6b00}
+.rail .tiny{color:#5b5f66;border-top:1px solid #dcdce1}
+.pane .n{color:#2f6b00}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #111214;outline-offset:3px}
+
+.real{background:#f5f5f7;color:#111214;border-left:4px solid #95FF00;border-radius:18px}
+.real h4{color:#2f6b00} .real p{color:#3b3e44} .real p b,.real p.me b{color:#111214}
+.sample{border:1px solid #e6dfa0;border-radius:14px}
+.money td,.q,.facts2 td,.terms td,.tl li,.cardL .by{border-bottom-color:#ececf0}
+.range{border:1px solid #dcdce1;border-radius:18px;overflow:hidden} .range div{border-right:1px solid #dcdce1}
+.range b,.cardL .price,.offer .p,.offer .net b{font-family:Archivo,"Segoe UI",Helvetica,Arial,sans-serif!important;font-weight:800!important;letter-spacing:-.03em}
+.cardL,.offer,.terms{border:1px solid #e3e3e8;border-radius:20px;overflow:hidden}
+.offer.best{box-shadow:inset 0 0 0 2px #95FF00} .offer .net{border-top:1px solid #dcdce1}
+.photo{background:#f1f1f4} .photo b{background:#95FF00;color:#111214;border-radius:0 999px 999px 0}
+.terms .hd{background:#f5f5f7;color:#111214} .terms .hd span{color:#2f6b00}
+.signed{border:1px dashed #2f6b00;border-radius:16px}
+.prog i{background:#ececf0} .prog u{background:#95FF00}
+
+h3.sec{border-top:1px solid #dcdce1;color:#2f6b00;font-size:13px!important;letter-spacing:.14em!important;text-transform:uppercase!important;font-weight:800!important}
+.read,.never,.key,.pk,.box,.tally div,.ten div,.demo,.send{border:1px solid #e3e3e8;border-radius:18px;box-shadow:none}
+.read,.never{background:#f5f5f7}
+.key{background:#fffbe0;border-color:#ece3a3}
+.counter{background:#f5f5f7;color:#111214;border-left:4px solid #95FF00;border-radius:16px} .counter b{color:#111214}
+.pk{overflow:hidden} .pk .hd,.demo .bar{background:#f5f5f7;color:#111214} .demo .bar .safe{color:#2f6b00} .demo{overflow:hidden}
+.tally div.me{background:#f5f5f7;color:#111214} .tally .me small{color:#2f6b00}
+.tally b,.pickmode span b,.send h3,.home b,.step h3,.pane h3,.clock b,.ten i,.step:before,summary:after{font-family:Archivo,"Segoe UI",Helvetica,Arial,sans-serif!important;font-weight:700!important;text-transform:none!important;letter-spacing:-.02em!important}
+.pickmode span{border:1px solid #c4c4ca;border-radius:18px}
+.pickmode input:checked+span{background:#95FF00;border-color:#95FF00}
+.real li span{color:#2f6b00}
+.home{background:#f5f5f7;color:#111214;border-left:0;border-radius:18px} .home small{color:#2f6b00}
+.rec{background:#111214;color:#fff;border-radius:999px;padding:2px 9px}
+h1 .c{color:#111214}
+.btn.alt{background:#fff;color:#111214;box-shadow:inset 0 0 0 1px #c4c4ca}
+.disc{border-left:3px solid #95FF00;color:#5b5f66}
+section.dk{background:#f5f5f7;color:#111214} .dk h2 em{color:#111214}
+.step:before{color:#111214} .step .get b{color:#2f6b00}
+.human div{border-left:3px solid #95FF00;color:#5b5f66}
+.dots i.on{background:#111214}
+.box.dkb{background:#f5f5f7;color:#111214} .box.dkb h4{color:#2f6b00}
+.tl time,.tl li.live time,.tl li.live span{color:#2f6b00}
+.clock{border-top:1px solid #dcdce1} details:first-of-type{border-top:1px solid #dcdce1} details{border-bottom-color:#dcdce1!important}
+.ten i{color:#111214}
+.range div.mid{background:#95FF00}
+
+h2 em{color:#111214}
+section.dk .step{border:1px solid #e3e3e8!important;background:#fff;border-radius:20px}
+section.dk .step,section.dk .step h3,section.dk h3,section.dk h4,section.dk .human b{color:#111214}
+section.dk p,section.dk .step p,section.dk .step .get,section.dk .human div,section.dk .lede{color:#5b5f66}
+section.dk .step .get b{color:#2f6b00}
+
+.wgrid .way:not(:first-child) .b2.y,.paths .path:not(:first-child) .b2.y{background:#111214;color:#fff}
+.contact{background:#fff;color:#111214;border-top:1px solid #e6e6ea;padding-top:clamp(44px,5vw,72px);padding-bottom:clamp(44px,5vw,72px)}
+.contact h2{font-size:clamp(30px,3.2vw,46px)}
+.contact .row{font-size:clamp(19px,1.8vw,25px);font-weight:700;margin-top:16px;gap:10px clamp(24px,4vw,56px)}
+.contact .row a{border-bottom:2px solid #95FF00} .contact .row a:hover{border-bottom-color:#111214}
+.dk [style*="color:#fff"],.dark [style*="color:#fff"]{color:#111214!important}
+
+/* Look A extras */
+nav .on{color:#111214;font-weight:800} nav li.re-link{border-left-color:#d9d9de}
+.disc b{color:#111214}
+.photo span{color:#8a8d93!important;font-family:Archivo,"Segoe UI",Arial,sans-serif!important;font-weight:800!important;text-transform:none!important;letter-spacing:-.02em!important}
+.badge{background:#95FF00;color:#111214;border-radius:0 999px 999px 0}.badge.new{background:#111214;color:#fff}
+.who b{color:#111214}
+
+/* all buttons lime */
+.b2,.b2.y,.b2.o,.b2.g,.b2.c,.btn,.btn.alt,.btn.dark,.btn.line,.btns .btn,.way .b2.g,.way .b2.c,.wgrid .way:not(:first-child) .b2.y,.paths .path:not(:first-child) .b2.y,.card.ask .b2{background:#95FF00!important;color:#111214!important;border:0!important;box-shadow:none!important;border-radius:999px}
+.card.ask{background:#f5f5f7!important}
+.tm{font-size:.34em;font-weight:700;vertical-align:super;letter-spacing:0;margin-left:.06em;line-height:0}
+h3 .tm,.way h3 .tm{font-size:.45em}
+nav a.cta{background:#95FF00;color:#111214!important;border-radius:999px;padding:8px 18px;font-weight:800}
+@media (max-width:900px){nav ul li.cta-li{display:block!important}}
+.startnote{margin-top:12px;font-size:16px;color:#5b5f66;max-width:340px}.startnote b{color:#111214}
+.rs{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:30px}.rs .b2{width:auto;padding:13px 22px;text-decoration:none}.rs .csel{width:auto;min-width:240px;margin:0;padding:12px 14px}.rs>div{display:flex;flex-direction:column;gap:6px}
+
+/* 2EZ block on the home page */
+.ez{background:#f5f5f7}
+.ez .inner{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.ez h2{font-size:clamp(46px,5.6vw,84px)!important;line-height:.98}
+.ez .ezsub{font-size:clamp(18px,1.5vw,21px);color:#3b3e44;margin-top:18px;max-width:440px}.ez .ezsub b{color:#111214}
+.ez .b2{display:inline-block;width:auto;margin-top:26px;padding:16px 30px;text-decoration:none;font-size:18px}
+.ez h3.why{font-size:clamp(26px,2.4vw,34px)!important;line-height:1.1}
+.ez .whyl{color:#5b5f66;margin-top:10px;max-width:760px}
+.ezc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.ezcard{background:#fff;border:1px solid #e3e3e8;border-radius:22px;padding:22px 20px}
+.ezcard h4{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-top:8px;line-height:1.15}
+.ezcard p{color:#5b5f66;font-size:15.5px;line-height:1.5;margin-top:10px}
+@media (max-width:1100px){.ezc{grid-template-columns:1fr}}
+@media (max-width:900px){.ez .inner{grid-template-columns:1fr}}
+/* trial cards: names on one line, steps line up, button right under the list */
+.way h3{font-size:clamp(24px,2.5vw,36px)!important;white-space:nowrap;line-height:1.1}
+.way{padding:24px 26px 26px}
+.way p{margin-top:10px;font-size:16.5px}
+.way ol{margin:16px 0 18px}
+.way li{padding:6px 0;font-size:16px}
+.way .go{margin-top:0}
+@supports (grid-template-rows:subgrid){.wgrid .way{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}.wgrid .way .go{align-self:end}}
+@media(max-width:480px){.way h3{white-space:normal}}
+/* footer */
+footer.ft{background:#f5f5f7;color:#5b5f66;border-top:1px solid #e6e6ea}
+footer.ft .inner{display:block;padding-top:clamp(36px,4vw,56px);padding-bottom:28px;font-size:16px}
+.ft .frow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.ft .flogo img{height:clamp(44px,4.2vw,58px);width:auto;display:block}.ft .base{gap:6px 10px!important}.ft .base .bar{color:#9aa0a6;font-weight:500}.ft .base .lic{margin-left:auto;color:#5b5f66;font-weight:500}
+.ft .soc{display:flex;flex-wrap:wrap;gap:10px}
+.ft .soc a{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #d9d9de;border-radius:999px;padding:9px 16px;font-weight:700;color:#111214;font-size:15px;text-decoration:none}
+.ft .soc a:hover{border-color:#111214}
+.ft .soc svg{width:15px;height:15px;display:block}
+.ft .soc a.ico{background:none;border:0;padding:0;border-radius:0}.ft .soc a.ico+a.ico{margin-left:8px}.ft .soc a.ico img{width:34px;height:34px;display:block}
+.ft .who{flex:1;min-width:260px;font-size:15.5px;line-height:1.6;color:#5b5f66;padding-left:clamp(0px,2.4vw,34px)}.ft .who b{color:#111214}.ft .who a{color:#111214;font-weight:700;text-decoration:none}
+@media(max-width:760px){.ft .who{flex-basis:100%;padding-left:0}}
+.ft .cols{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:22px clamp(28px,5vw,80px);margin-top:34px;padding-top:28px;border-top:1px solid #dcdce1}
+.ft .cols h5{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#2f6b00;margin-bottom:10px}
+.ft .cols a{display:block;color:#111214;font-weight:600;padding:4px 0;text-decoration:none}
+.ft .cols a:hover{text-decoration:underline}
+.ft .base{margin-top:26px;padding-top:18px;border-top:1px solid #dcdce1;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.ft .base b{color:#111214}.ft .base a{color:#111214;font-weight:700;text-decoration:none}
+@media (max-width:640px){.ft .cols{grid-template-columns:1fr 1fr}}
+</style>
+<style id="bb-gate2">#bbgate{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}html.gate #bbgate{display:flex}html.gate,html.gate body{overflow:hidden}#bbgate .gbox{background:#fff;border:2px solid #111214;border-radius:22px;box-shadow:0 30px 80px rgba(17,18,20,.22);padding:clamp(26px,4vw,48px) clamp(22px,4vw,56px);max-width:640px;width:100%;text-align:center}#bbgate img{height:clamp(40px,6vw,58px);width:auto;display:block;margin:0 auto}#bbgate h2{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:22px 0 0;color:#111214;text-transform:none}#bbgate .g1{font-size:clamp(17px,2.2vw,22px);font-weight:700;margin:8px 0 0;color:#111214}#bbgate .g2{font-size:clamp(16px,2vw,19px);color:#5b5f66;margin:22px 0 14px}#bbgate .gbtns{display:grid;grid-template-columns:1fr 1fr;gap:14px}#bbgate .gbtns button{font:inherit;font-weight:800;font-size:clamp(17px,2.3vw,21px);color:#111214;background:#95FF00;border:0;box-shadow:inset 0 0 0 2px #111214;border-radius:16px;padding:20px 10px;cursor:pointer}#bbgate .gbtns button small{display:block;font-size:13.5px;font-weight:600;margin-top:5px;color:#111214;opacity:.75}@media(max-width:480px){#bbgate .gbtns{grid-template-columns:1fr}}html[data-side] #mode.pickmode,html[data-side] #kind.pickmode{display:none!important}</style><script>(function(){var s=null;try{s=localStorage.getItem("bb-side")}catch(e){}var d=document.documentElement;if(s==="res"||s==="com")d.setAttribute("data-side",s);else d.className+=" gate"})();</script><style id="bb-ft">footer.ft{background:#f5f5f7!important;color:#5b5f66!important;border-top:1px solid #e6e6ea!important;padding:0!important;font-size:16px!important;text-align:left}footer.ft .inner{display:block!important;padding-top:clamp(36px,4vw,56px);padding-bottom:28px;font-size:16px}footer.ft .frow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}footer.ft .flogo img{height:clamp(44px,4.2vw,58px)!important;width:auto;display:block}footer.ft .soc{display:flex;flex-wrap:wrap;gap:10px}footer.ft .soc a.ico{background:none;border:0;padding:0;border-radius:0;display:inline-flex}footer.ft .soc a.ico+a.ico{margin-left:8px}footer.ft .soc a.ico img{width:34px!important;height:34px!important;display:block}footer.ft .who{display:block!important;flex:1;min-width:260px;font-size:15.5px;line-height:1.6;color:#5b5f66;padding-left:clamp(0px,2.4vw,34px)}footer.ft .who b{color:#111214!important}footer.ft .who a{color:#111214;font-weight:700;text-decoration:none}footer.ft .cols{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:22px clamp(28px,5vw,80px);margin-top:34px;padding-top:28px;border-top:1px solid #dcdce1}footer.ft .cols h5{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#2f6b00;margin:0 0 10px}footer.ft .cols a{display:block;color:#111214;font-weight:600;padding:4px 0;text-decoration:none}footer.ft .cols a:hover{text-decoration:underline}footer.ft .base{margin-top:26px;padding-top:18px;border-top:1px solid #dcdce1;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}footer.ft .base a{color:#111214;font-weight:700;text-decoration:none}footer.ft .base a:hover{text-decoration:underline}footer.ft .base .bar{color:#9aa0a6;font-weight:500}footer.ft .base .marks{margin-left:auto;display:flex;align-items:center;gap:22px}footer.ft .base .marks img{height:46px!important;width:auto!important;display:block}footer.ft .base .lic{margin-left:22px;color:#5b5f66;font-weight:500;line-height:1.3;white-space:nowrap}footer.ft .base .lic b{display:block;color:#111214!important;font-weight:700}footer.ft .base .lic i{display:block;font-style:normal}footer.ft .base .lic{font-size:13.5px}@media(max-width:760px){footer.ft .who{flex-basis:100%;padding-left:0}}@media(max-width:640px){footer.ft .cols{grid-template-columns:1fr 1fr}}@media(max-width:560px){footer.ft .base .marks{margin:12px 0 0;flex-basis:auto}footer.ft .base .lic{margin:12px 0 0 18px;flex-basis:auto}footer.ft .base .bar+a::after{content:;display:block}footer.ft .base{row-gap:0}footer.ft .base .marks{order:2}footer.ft .base .lic{order:3}footer.ft .base::after{content:;flex-basis:100%;order:1}}@media(max-width:620px){nav ul:has(li.cta-li ~ li.cta-li ~ li.cta-li){gap:5px!important}nav ul:has(li.cta-li ~ li.cta-li ~ li.cta-li) li.cta-li{flex:1 1 auto}nav ul:has(li.cta-li ~ li.cta-li ~ li.cta-li) li.cta-li .cta{font-size:12px;padding:9px 3px;white-space:nowrap;letter-spacing:-.01em}}@media(max-width:375px){nav ul:has(li.cta-li ~ li.cta-li ~ li.cta-li) li.cta-li .cta{font-size:11px}}@media(max-width:620px){nav .inner{gap:12px}nav .mark img{height:32px!important;width:auto}nav li.cta-li .cta{font-size:14px!important;padding:9px 14px!important;white-space:nowrap}}</style><style id="bb-outline">a.cta:not(#_),.b2:not(#_),.btn:not(#_),.wb.on:not(#_),label input:checked+span:not(#_){box-shadow:inset 0 0 0 2px #111214!important}.wb.on:not(#_){border-color:#111214!important;box-shadow:none!important}label input:checked+span:not(#_),.chips input:checked+span:not(#_),.pickmode input:checked+span:not(#_){border-color:#111214!important;box-shadow:inset 0 0 0 1px #111214!important}.tab.on:not(#_),.nchips button.on:not(#_),.nopt button.on:not(#_),.btns .btn.y:not(#_){border-color:#111214!important}</style></head>
+<body class="mode-r">
+<nav><div class="inner"><a class="mark" href="../index.html"><img src="../images/logo-white.svg" alt="Bailey &amp; Brooks" width="2740" height="582"></a><div class="r"><a href="../2ez-process/index.html" style="white-space:nowrap;font-size:clamp(12.5px,3.3vw,16px)">&larr; Back 2 Trial Transactions</a></div></div></nav>
+
+<header class="top"><div class="inner">
+<div class="eyebrow">Bailey &amp; Brooks &nbsp;&middot;&nbsp; For Buyers &nbsp;&middot;&nbsp; Twelve Steps. One at a Time.</div>
+<h1>The <em>Perfect</em> Purchase<sup class="tm">&trade;</sup></h1>
+<p class="sub">From looking to keys. Run the whole purchase before you spend a dollar. Your payment, your cash to close, a real property you have your eye on, the offer, and every date after the seller says yes. <b>1% buyer's fee. About 20 minutes.</b></p>
+<div class="safe"><span>Nothing is saved</span><span>Nothing is sent unless you choose to send it</span><span>No name or phone needed to try it</span><span>Close the page and it's gone</span></div>
+</div></header>
+
+<main><div class="inner">
+<div class="prog" id="prog"><span id="progt">Step 1 of 12</span><i><u id="progb"></u></i></div>
+<div class="app">
+<aside class="rail" aria-label="Steps"><h2>Your purchase</h2><ol id="rail"></ol><p class="tiny">Jump to any step. Your answers stay on this screen unless you send them at the end.</p></aside>
+<div id="panes">
+
+<!-- 1 -->
+<div class="pane show" id="s1">
+<div class="n">Step 1 of 12</div><h2>Where you are</h2>
+<p class="h">Before the property, you. An honest look at why you are buying and what matters most. Everything after this gets planned around it.</p>
+<div class="pickmode" id="mode"><label><input type="radio" name="mode" value="r" checked><span><b>A home</b>House, condo, townhome, up to four units</span></label><label><input type="radio" name="mode" value="c"><span><b>Commercial property</b>Industrial, office, retail, apartments, land</span></label></div>
+<label class="f">Why are you buying?</label>
+<div class="chips" id="w_why"><label><input type="radio" name="w_why" value="I am done paying rent" checked><span>I am done paying rent</span></label><label><input type="radio" name="w_why" value="I need more room"><span>I need more room</span></label><label><input type="radio" name="w_why" value="I am moving to the area"><span>I am moving to the area</span></label><label><input type="radio" name="w_why" value="As an investment"><span>As an investment</span></label><label><input type="radio" name="w_why" value="Just exploring"><span>Just exploring</span></label></div>
+<label class="f">What matters most to you?</label>
+<div class="chips" id="w_most"><label><input type="radio" name="w_most" value="The right place" checked><span>The right place</span></label><label><input type="radio" name="w_most" value="The right price"><span>The right price</span></label><label><input type="radio" name="w_most" value="The monthly payment"><span>The monthly payment</span></label><label><input type="radio" name="w_most" value="Moving fast"><span>Moving fast</span></label></div>
+<div class="read" id="w_note" style="margin-top:18px"></div>
+<div class="real"><h4>In the real thing</h4><p><b>The system:</b> asks you these same questions by text before anything else happens.</p><p class="me"><b>The broker:</b> this is the first thing we ask on our first call. Every step after it gets planned around your answer.</p></div>
+<div class="nav2"><button class="btn slant" data-go="2">Next: your custom search</button></div>
+</div>
+
+<!-- 2 -->
+<div class="pane" id="s2">
+<div class="n">Step 2 of 12</div><h2>What you're looking for</h2>
+<p class="h">The more exact this is, the less time you spend looking at places that were never going to work.</p>
+<div class="read" id="fromsearch" hidden style="margin:0 0 16px"><b>Filled in from your custom search.</b> Change anything you like, or just keep going.</div>
+<label class="f" for="area">Where? <span>City, neighborhood or zip codes</span></label>
+<input type="text" id="area" placeholder="Oceanside, Carlsbad, Vista" autocomplete="off">
+<div class="err" id="e1"></div>
+<div class="or">
+<div class="row3">
+<div><label class="f" for="type">Type</label><select id="type"><option>House</option><option>Condo</option><option>Townhome</option><option>Any of these</option></select></div>
+<div><label class="f" for="beds">Bedrooms, at least</label><select id="beds"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+<div><label class="f" for="baths">Bathrooms, at least</label><select id="baths"><option>1</option><option selected>2</option><option>3</option></select></div>
+</div>
+<label class="f">Must-haves <span>Only the ones you would walk away over</span></label>
+<div class="chips" id="must">
+<label><input type="checkbox" value="single story"><span>Single story</span></label><label><input type="checkbox" value="garage"><span>Garage</span></label><label><input type="checkbox" value="yard"><span>Yard</span></label><label><input type="checkbox" value="pool"><span>Pool</span></label><label><input type="checkbox" value="no HOA"><span>No HOA</span></label><label><input type="checkbox" value="home office"><span>Home office</span></label><label><input type="checkbox" value="RV parking"><span>RV parking</span></label><label><input type="checkbox" value="ADU or guest unit"><span>ADU / guest unit</span></label><label><input type="checkbox" value="move-in ready"><span>Move-in ready</span></label><label><input type="checkbox" value="step-free entry"><span>Step-free entry</span></label>
+</div>
+</div>
+<div class="oc">
+<label class="f">Why are you buying?</label>
+<div class="chips" id="cfor"><label><input type="radio" name="cfor" value="own" checked><span>My business will use it</span></label><label><input type="radio" name="cfor" value="inv"><span>As an investment</span></label></div>
+<div class="row"><div><label class="f" for="ctype">Type</label><select id="ctype"><option>Industrial / warehouse</option><option>Flex</option><option>Office</option><option>Retail</option><option>Apartments</option><option>Land</option></select></div><div><label class="f" for="csf">Size <span>square feet, your best guess</span></label><input type="text" inputmode="numeric" id="csf" placeholder="8,000"></div></div>
+<label class="f">Must-haves <span>Only what you can't work without</span></label>
+<div class="chips" id="cmust"><label><input type="checkbox" value="dock doors"><span>Dock doors</span></label><label><input type="checkbox" value="grade-level doors"><span>Grade-level doors</span></label><label><input type="checkbox" value="heavy power"><span>Heavy power</span></label><label><input type="checkbox" value="a fenced yard"><span>Fenced yard</span></label><label><input type="checkbox" value="office space"><span>Office space</span></label><label><input type="checkbox" value="high ceilings"><span>High ceilings</span></label><label><input type="checkbox" value="good parking"><span>Good parking</span></label><label><input type="checkbox" value="street frontage"><span>Street frontage</span></label><label><input type="checkbox" value="zoning that fits my use"><span>Right zoning</span></label><label><input type="checkbox" value="step-free entry"><span>Step-free entry</span></label></div>
+</div>
+<div class="row">
+<div><label class="f">How are you paying?</label><div class="chips" id="pay"><label><input type="radio" name="pay" value="loan" checked><span>With a loan</span></label><label><input type="radio" name="pay" value="cash"><span>All cash</span></label></div></div>
+<div><label class="f">When do you want to be in?</label><div class="chips" id="when"><label><input type="radio" name="when" value="As soon as the right one shows up" checked><span>ASAP</span></label><label><input type="radio" name="when" value="In the next 3 months"><span>3 months</span></label><label><input type="radio" name="when" value="In 6 months or more"><span>6 months+</span></label></div></div>
+</div>
+<label class="f"><span class="or">Do you have a home to sell first?</span><span class="oc">Do you have a property to sell first?</span></label>
+<div class="chips" id="sellfirst"><label><input type="radio" name="sellfirst" value="no" checked><span>No</span></label><label><input type="radio" name="sellfirst" value="yes"><span>Yes</span></label></div>
+<div class="real"><h4>In the real thing</h4><p><b>The system:</b> watches the MLS around the clock and texts you every <span class="or">home</span><span class="oc">property</span> that fits, the hour it hits the market. No scrolling through ones that don't.</p><p class="me"><b>The broker:</b> <span class="or">nothing yet. You haven't needed us.</span><span class="oc">We also call owners whose buildings aren't for sale. A lot of commercial property trades without ever being listed.</span></p></div>
+<div class="nav2"><button class="btn slant" data-go="3">Next: your payment</button></div>
+</div>
+
+<!-- 2 -->
+<div class="pane" id="s3">
+<div class="n">Step 3 of 12</div><h2>Your monthly payment</h2>
+<p class="h">The whole payment, not just the loan. Change any number and watch it move.</p>
+<div class="oc loanonly"><label class="f">Kind of loan</label><div class="chips" id="lt"><label><input type="radio" name="lt" value="504" checked><span>SBA 504</span></label><label><input type="radio" name="lt" value="7a"><span>SBA 7(a)</span></label><label><input type="radio" name="lt" value="conv"><span>Conventional</span></label></div><p class="small" id="ltNote"></p></div>
+<div class="row3">
+<div><label class="f" for="target">Price you're aiming for</label><input type="text" inputmode="numeric" id="target" placeholder="$800,000"></div>
+<div class="loanonly"><label class="f" for="down">Down payment <span>percent</span></label><input type="text" inputmode="decimal" id="down" value="20"></div>
+<div class="loanonly"><label class="f" for="rate">Interest rate <span class="or">30-year fixed</span><span class="oc">percent</span></label><input type="text" inputmode="decimal" id="rate" value="7.25"></div>
+</div>
+<div class="oc loanonly" style="max-width:260px"><label class="f" for="years">Paid off over</label><select id="years"><option>10</option><option>15</option><option>20</option><option selected>25</option></select><span class="small">years</span></div>
+<div class="err" id="e2"></div>
+<table class="money" style="margin-top:22px"><tbody>
+<tr class="loanonly"><td>Loan payment <span class="small" id="mLoanNote" style="display:block;margin:0"></span></td><td class="in"></td><td id="mPI"></td></tr>
+<tr><td>Property tax <span class="small" style="display:block;margin:0">Percent of price per year</span></td><td class="in"><input type="text" inputmode="decimal" id="taxp" value="1.2"></td><td id="mTax"></td></tr>
+<tr><td><span class="or">Home insurance</span><span class="oc">Property insurance</span> <span class="small" style="display:block;margin:0">Per month</span></td><td class="in"><input type="text" inputmode="numeric" id="ins" value="150"></td><td id="mIns"></td></tr>
+<tr class="or"><td>HOA dues <span class="small" style="display:block;margin:0">Per month, 0 if none</span></td><td class="in"><input type="text" inputmode="numeric" id="hoa" value="0"></td><td id="mHoa"></td></tr>
+<tr class="loanonly" id="pmiRow"><td>Mortgage insurance <span class="small" style="display:block;margin:0">Estimate, when you put down less than 20%</span></td><td class="in"></td><td id="mPmi"></td></tr>
+<tr class="big"><td>Your payment each month</td><td class="in"></td><td id="mTot"></td></tr>
+</tbody></table>
+<p class="small">An estimate. Your lender gives the real rate and payment. <span class="or">The rate shown is a starting point close to the national average this week, so type in what your lender quoted if you have it.</span><span class="oc">Commercial rates and terms change by lender and by loan type. These are starting points, so type in what your lender quoted if you have it. Many commercial loans also come due before they are fully paid off.</span></p>
+<div class="oc"><h3 class="sec" id="crentH">Own it or keep renting</h3>
+<div class="row" style="align-items:end"><div><label class="f" for="crent" style="margin-top:0" id="crentL">Rent you pay now <span>per month, optional</span></label><input type="text" inputmode="numeric" id="crent" placeholder="$" style="max-width:220px"></div><div id="crentOut" style="font-weight:800;font-size:19px"></div></div></div>
+<h3 class="sec loanonly">Work it backward</h3>
+<div class="row loanonly" style="align-items:end"><div><label class="f" for="mmax" style="margin-top:0">Want to stay under a certain payment? <span>Per month, optional</span></label><input type="text" inputmode="numeric" id="mmax" placeholder="$5,000" style="max-width:220px"></div><div id="mback" style="font-weight:800;font-size:19px"></div></div>
+<div class="real"><h4>In the real thing</h4><p><b>The system:</b> runs this payment on every <span class="or">home</span><span class="oc">property</span> it sends you, with its real taxes<span class="or"> and HOA</span>, so you see the monthly number before you <span class="or">see the kitchen</span><span class="oc">drive out there</span>.</p><p class="me"><b>The broker:</b> We tell you what the property taxes will be after the sale. They reset to your price, and that catches a lot of buyers off guard.</p></div>
+<div class="nav2"><button class="btn slant" data-go="4">Next: cash to close</button><button class="link" data-go="2">Back</button></div>
+</div>
+
+<!-- 3 -->
+<div class="pane" id="s4">
+<div class="n">Step 4 of 12</div><h2>Cash to close</h2>
+<p class="h">What you need in the bank on closing day, with our fee in plain sight.</p>
+<table class="money" style="margin-top:20px"><tbody>
+<tr><td>Down payment</td><td class="in" id="cDownP" style="text-align:right;font-weight:800"></td><td id="cDown"></td></tr>
+<tr><td>Closing costs <span class="small" style="display:block;margin:0">Lender, escrow, title, first insurance and tax bills. Estimate, as a percent of price</span></td><td class="in"><input type="text" inputmode="decimal" id="bclose" value="2"></td><td id="cClose"></td></tr>
+<tr class="oc"><td>Inspections and reports <span class="small" style="display:block;margin:0">Building inspection, environmental report, survey</span></td><td class="in"><input type="text" inputmode="numeric" id="dd" value="8000"></td><td id="cDd"></td></tr>
+<tr><td>Our fee, 1% <span class="small" style="display:block;margin:0">Who pays it?</span></td><td class="in" style="width:230px"><select id="whofee"><option value="seller">Ask the seller to pay</option><option value="me">I'll pay it</option></select></td><td id="cFee"></td></tr>
+<tr class="big"><td>Cash you need to close</td><td class="in"></td><td id="cTot"></td></tr>
+</tbody></table>
+<p class="small" id="cFeeNote"></p>
+<h3 class="sec">Your deposit</h3>
+<p>When a seller says yes, you put a deposit into escrow to show you mean it. It counts toward your down payment.</p>
+<div class="row" style="align-items:end"><div><label class="f">How much?</label><div class="chips" id="dep"><label><input type="radio" name="dep" value="1"><span>1%</span></label><label><input type="radio" name="dep" value="2"><span>2%</span></label><label><input type="radio" name="dep" value="3" checked><span>3%</span></label></div></div><div id="depOut" style="font-weight:800;font-size:19px"></div></div>
+<h3 class="sec">Compare it</h3>
+<div class="row" style="align-items:end"><div><label class="f" for="quote" style="margin-top:0">Did another agent quote you a buyer's fee? <span>Percent, optional</span></label><input type="text" inputmode="decimal" id="quote" placeholder="2.5" style="max-width:200px"></div><div id="cmp" style="font-weight:800;font-size:19px"></div></div>
+<div class="real"><h4>In the real thing</h4><p><b>The system:</b> rebuilds this sheet for the exact home and the exact offer, so the number you wire on closing day is one you have seen for weeks.</p><p class="me"><b>The broker:</b> We ask the seller to cover our fee in your offer. When they say yes, it costs you nothing out of pocket. When they say no, you decide before you're committed.</p></div>
+<div class="nav2"><button class="btn slant" data-go="5">Next: get loan-ready</button><button class="link" data-go="3">Back</button></div>
+</div>
+
+<!-- 4 -->
+<div class="pane" id="s5">
+<div class="n">Step 5 of 12</div><h2 id="h4">Get loan-ready</h2>
+<p class="h">Sellers take an offer seriously when the money is already checked. Where are you with that?</p>
+<div class="chips" id="lender" style="margin-top:18px"><label><input type="radio" name="lender" value="approved"><span>Pre-approved already</span></label><label><input type="radio" name="lender" value="talking"><span>Talking to a lender</span></label><label><input type="radio" name="lender" value="none" checked><span>Haven't started</span></label></div>
+<h3 class="sec">What to have ready</h3>
+<ul class="list" id="docs"></ul>
+<p class="small" id="lenderNote"></p>
+<div class="real"><h4>In the real thing</h4><p><b>The system:</b> gives you one checklist, tracks what's in and what's missing, and keeps your approval letter ready to attach to an offer the same day.</p><p class="me"><b>The broker:</b> We call your lender before we write an offer and again before the seller's agent does, so the first thing that agent hears is that your loan is solid. If you don't have a lender, we can give you a few names. You choose.</p></div>
+<div class="nav2"><button class="btn slant" data-go="6">Next: sign once</button><button class="link" data-go="4">Back</button></div>
+</div>
+
+<!-- 5 -->
+<div class="pane" id="s6">
+<div class="n">Step 6 of 12</div><h2>Sign once</h2>
+<p class="h">California has buyers and their agent put the deal in writing before any offer goes out. Here is all of it, on one page, in plain words.</p>
+<div class="terms"><div class="hd">Your buyer terms <span>Practice copy</span></div><table><tbody>
+<tr><td>Where we're looking</td><td id="tArea"></td></tr>
+<tr><td>How long</td><td><select id="term" style="max-width:300px;padding:7px 9px;font-size:16px"><option>1 month</option><option selected>3 months (the most the state allows)</option></select></td></tr>
+<tr><td>Our fee</td><td>1% of the purchase price, paid at closing. <span id="tFee"></span></td></tr>
+<tr><td>Who pays it</td><td>We ask the seller first, in your offer. Whatever the seller doesn't cover, you do.</td></tr>
+<tr><td>Minimums, add-on fees, up-front costs</td><td>None</td></tr>
+<tr><td>If you don't buy</td><td>You owe nothing</td></tr>
+</tbody></table></div>
+<h3 class="sec">What you'd sign for real</h3>
+<ul class="list"><li>The buyer representation agreement, on the standard California form</li><li>Our commission terms, one page</li><li>The state's agency disclosure, which says who we work for: you</li></ul>
+<p class="small">One signing session on your phone. About five minutes.<span class="oc"> If you are buying as a company, the three-month limit doesn't apply and we can set a longer term.</span></p>
+<div class="sigbox noprint"><div><label class="f" for="sig">Practice signature <span>Type any name. It goes nowhere.</span></label><input type="text" id="sig" placeholder="Your name" autocomplete="off"></div><button class="btn dark slant" id="dosign">Sign (practice)</button></div>
+<div class="signed" id="signed"><div class="name" id="sigName"></div><p class="small" style="margin-top:4px">Practice only. This is not a contract and nothing was signed or sent.</p><p style="margin-top:10px;font-weight:700">You're set. From here we can get you into any property on the market and write an offer the same day.</p></div>
+<div class="real"><h4>In the real thing</h4><p><b>The system:</b> fills the forms in from what you already told it and sends one signing link.</p><p class="me"><b>The broker:</b> We sign too, and we answer any question on any line first. From this point we owe you our loyalty and our advice, in writing.</p></div>
+<div class="nav2"><button class="btn slant" data-go="7">Next: pick a home</button><button class="link" data-go="5">Back</button></div>
+</div>
+
+<!-- 6 -->
+<div class="pane" id="s7">
+<div class="n">Step 7 of 12</div><h2><span class="or">A home you like</span><span class="oc">A property you like</span></h2>
+<p class="h">Use a real one you have seen online. The rest of the walk-through gets built around it.</p>
+<label class="f" for="haddr">Its address</label>
+<input type="text" id="haddr" placeholder="456 Ocean View Drive, Oceanside" autocomplete="off">
+<div class="row4">
+<div><label class="f" for="hlist">Asking price</label><input type="text" inputmode="numeric" id="hlist" placeholder="$"></div>
+<div><label class="f" for="hsqft">Square feet</label><input type="text" inputmode="numeric" id="hsqft"></div>
+<div><label class="f" for="hyear">Year built</label><input type="text" inputmode="numeric" id="hyear"></div>
+<div><label class="f" for="hdom">Days on market <span>if shown</span></label><input type="text" inputmode="numeric" id="hdom"></div>
+</div>
+<div class="oc"><label class="f" for="hnoi">Net income per year, if it's leased <span>Optional. It is usually on the flyer</span></label><input type="text" inputmode="numeric" id="hnoi" placeholder="$" style="max-width:300px"></div>
+<div class="err" id="e6"></div>
+<h3 class="sec">See it in person</h3>
+<label class="f" style="margin-top:0">Day</label><div class="chips" id="tday"></div>
+<label class="f">Time</label><div class="chips" id="ttime"><label><input type="radio" name="ttime" value="Morning" checked><span>Morning</span></label><label><input type="radio" name="ttime" value="Midday"><span>Midday</span></label><label><input type="radio" name="ttime" value="After work"><span>After work</span></label></div>
+<h3 class="sec"><span class="or">What we check while you look at the kitchen</span><span class="oc">What we check while you walk the floor</span></h3>
+<ul class="list" id="tour"></ul>
+<div class="real"><h4>In the real thing</h4><p><b>The system:</b> you tap "see it" on any <span class="or">home</span><span class="oc">property</span> it sent you. It requests the showing, confirms the time, puts it on both our calendars, and pulls the home's history: past sales, price changes, permits.</p><p class="me"><b>The broker:</b> We open the door and walk it with you. Ricky has spent ten-plus years looking at buildings for a living, and he'll tell you what he sees, good or bad.</p></div>
+<div class="nav2"><button class="btn slant" data-go="8">Next: what it's worth</button><button class="link" data-go="6">Back</button></div>
+</div>
+
+<!-- 7 -->
+<div class="pane" id="s8">
+<div class="n">Step 8 of 12</div><h2>What it's really worth</h2>
+<p class="h">The asking price is what the seller hopes for. What <span class="or">homes</span><span class="oc">buildings</span> like it sold for is what it's worth. <span class="or">When we can find the address, we fill in three recent sales near it from public records. Change any of them, or add your own.</span><span class="oc">Find three that sold nearby in the last year or two and put them in.</span></p>
+<table class="comps" style="margin-top:20px"><thead><tr><th><span class="or">Sold home</span><span class="oc">Sold building</span></th><th>Sold price</th><th>Square feet</th><th style="text-align:right">Per sq ft</th></tr></thead><tbody>
+<tr><td><input type="text" id="c1n" placeholder="Street or nickname"></td><td><input type="text" inputmode="numeric" id="c1p" placeholder="$"></td><td><input type="text" inputmode="numeric" id="c1s"></td><td id="c1r">&nbsp;</td></tr>
+<tr><td><input type="text" id="c2n" placeholder="Street or nickname"></td><td><input type="text" inputmode="numeric" id="c2p" placeholder="$"></td><td><input type="text" inputmode="numeric" id="c2s"></td><td id="c2r">&nbsp;</td></tr>
+<tr><td><input type="text" id="c3n" placeholder="Street or nickname"></td><td><input type="text" inputmode="numeric" id="c3p" placeholder="$"></td><td><input type="text" inputmode="numeric" id="c3s"></td><td id="c3r">&nbsp;</td></tr>
+</tbody></table>
+<div id="rangeWrap" style="display:none">
+<div class="range"><div><small>Low</small><b id="rLo"></b></div><div class="mid"><small>Middle</small><b id="rMid"></b></div><div><small>High</small><b id="rHi"></b></div></div>
+<div class="read" id="verdict"></div>
+<p class="small">Straight math from the homes you entered. It can't see condition, lot, view or upgrades, and that is the part we adjust.</p>
+</div>
+<p class="small" id="rNeed">Add this home's square footage in step 6 and at least two sold homes here, and you'll see where the asking price sits. Don't have them handy? Keep going. The offer step still works.</p>
+<div class="real"><h4>In the real thing</h4><p><b>The system:</b> pulls the sales and builds this for you on any property, before you ever ask.</p><p class="me"><b>The broker:</b> We adjust for what the numbers can't see, then we call the listing agent and find out what the seller needs, whether there are other offers, and what would get it done. That call is worth more than the math.</p></div>
+<div class="nav2"><button class="btn slant" data-go="9">Next: build your offer</button><button class="link" data-go="7">Back</button></div>
+</div>
+
+<!-- 8 -->
+<div class="pane" id="s9">
+<div class="n">Step 9 of 12</div><h2>Build your offer</h2>
+<p class="h">Price is one piece. Sellers read the whole thing. Set each piece and see how it lands on the other side of the table.</p>
+<div class="row">
+<div><label class="f" for="oprice">Your offer price</label><input type="text" inputmode="numeric" id="oprice"><p class="small" id="oVs"></p></div>
+<div><label class="f" for="ocredit">Ask the seller for a credit? <span>Dollars toward your closing costs, optional</span></label><input type="text" inputmode="numeric" id="ocredit" placeholder="$0"></div>
+</div>
+<label class="f">Close in</label>
+<div class="chips or" id="oclose"><label><input type="radio" name="oclose" value="21"><span>21 days</span></label><label><input type="radio" name="oclose" value="30" checked><span>30 days</span></label><label><input type="radio" name="oclose" value="45"><span>45 days</span></label></div>
+<div class="chips oc" id="cclose"><label><input type="radio" name="cclose" value="45"><span>45 days</span></label><label><input type="radio" name="cclose" value="60" checked><span>60 days</span></label><label><input type="radio" name="cclose" value="90"><span>90 days</span></label></div>
+<label class="f">Your outs <span>Ways you can walk away and keep your deposit</span></label>
+<div class="chips" id="outs"><label><input type="checkbox" value="insp" checked><span>Inspection<i class="oc" style="font-style:normal"> period</i></span></label><label class="loanonly"><input type="checkbox" value="appr" checked><span>Appraisal</span></label><label class="loanonly"><input type="checkbox" value="loan" checked><span>Loan</span></label></div>
+<label class="f">How long do you keep them?</label>
+<div class="chips or" id="odays"><label><input type="radio" name="odays" value="7"><span>7 days</span></label><label><input type="radio" name="odays" value="10"><span>10 days</span></label><label><input type="radio" name="odays" value="17" checked><span>17 days</span></label></div>
+<div class="chips oc" id="cdays"><label><input type="radio" name="cdays" value="21"><span>21 days</span></label><label><input type="radio" name="cdays" value="30" checked><span>30 days</span></label><label><input type="radio" name="cdays" value="45"><span>45 days</span></label></div>
+<h3 class="sec">Your offer on one page</h3>
+<table class="facts2" id="oSheet"></table>
+<h3 class="sec">How the seller reads it</h3>
+<div class="read" id="oRead" style="margin-top:0"></div>
+<div class="nav2 noprint" style="margin-top:18px"><button class="btn line slant" id="showCounter">Show me how the seller might answer</button></div>
+<div class="counter" id="counter"></div>
+<div class="real"><h4>In the real thing</h4><p><b>The system:</b> writes the offer on the standard <span class="or">California</span><span class="oc">AIR commercial</span> contract from these choices, attaches your approval letter, and has it ready to sign in minutes.</p><p class="me"><b>The broker:</b> We tell you where we'd set each piece and why, present it to the listing agent ourselves, and negotiate the counter. You make every call.</p></div>
+<div class="nav2"><button class="btn slant" data-go="10">Next: acceptance</button><button class="link" data-go="8">Back</button></div>
+</div>
+
+<!-- 10 -->
+<div class="pane" id="s10">
+<div class="n">Step 10 of 12</div><h2>Acceptance</h2>
+<p class="h">The seller said yes. Escrow is now open, and inspections and due diligence start right away, with plenty of time to look under the hood while your deposit is not at risk.</p>
+<h3 class="sec">What gets checked</h3>
+<ul class="list" id="i_list"></ul>
+<h3 class="sec">When it finds something</h3>
+<p>It almost always does. Here is a sample on your offer, and three ways to ask.</p>
+<div class="offers" id="i_opts"></div>
+<p class="small">A sample. The real number depends on what the inspector finds.</p>
+<div class="real"><h4>In the real thing</h4><p><b>The system:</b> books the inspectors inside your window, collects every report in one place, and counts down the deadline.</p><p class="me"><b>The broker:</b> We are at the inspection. We tell you which findings are normal and which are not, and we negotiate the request.</p></div>
+<div class="nav2"><button class="btn slant" data-go="11">Next: closing</button><button class="link" data-go="9">Back</button></div>
+</div>
+
+<!-- 9 -->
+<div class="pane" id="s11">
+<div class="n">Step 11 of 12</div><h2>From here to keys</h2>
+<p class="h">This is where deals get dropped. Every date below comes from the offer you just built, counted from today.</p>
+<ul class="tl" id="etl" style="margin-top:18px"></ul>
+<p class="small">Counted in plain calendar days from today. The real contract moves a deadline that lands on a weekend or holiday.</p>
+<div class="sample" style="background:#fff;border-color:#b00020"><b>One rule on wiring money:</b> wire instructions only ever come from the escrow company. Before you send a dollar, call escrow at a number you looked up yourself. We will never email you wire instructions.</div>
+<div class="real"><h4>In the real thing</h4><p><b>The system:</b> puts every deadline on your phone, reminds you two days ahead, books the inspector, and tracks the loan, the appraisal and the paperwork so nothing sits.</p><p class="me"><b>The broker:</b> We're at the inspection. We negotiate repairs or a credit from what it finds. If the appraisal comes in low, we fight that out with the other side. And we walk the home with you one last time before you sign.</p></div>
+<div class="nav2"><button class="btn slant" data-go="12">Finish: get my packet</button><button class="link" data-go="10">Back</button></div>
+</div>
+
+<!-- 10 -->
+<div class="pane" id="s12">
+<div class="n">Step 12 of 12</div><h2>Your buyer packet</h2>
+<p class="h">Everything you just built, on one sheet. Print it or save it as a PDF. It stays on your screen unless you open your file.</p>
+<div class="nav2 noprint" style="margin-top:18px"><button class="btn dark slant" id="print">Print or save as PDF</button><button class="link" data-go="1">Change my answers</button></div>
+<div class="pk" id="pk"></div>
+<div class="send noprint"><h3>Make it real. Open your file.</h3>
+<p>Your answers come with you, so the form is mostly filled in. It takes about two minutes. Nothing is sent until you press send on that form.</p>
+<div class="nav2" style="margin-top:16px"><button class="btn slant" type="button" id="openfile">Open my file</button><a id="gslink" href="../get-started/index.html" hidden></a></div>
+<p class="small" id="sendmsg"></p></div>
+<div class="tally">
+<div><small>Your part</small><b>About 25 minutes</b><p>What you just did, plus one signing session, and showing up to see the homes you like.</p></div>
+<div class="me"><small>Our part</small><b>The four things that count</b><p>Getting you in the door. Telling you what it's really worth. Writing an offer that wins without overpaying. Holding the deal together until you have keys.</p></div>
+</div>
+
+<p class="small noprint" style="margin-top:16px">Have a home to sell too? <a href="../simple-sell/full/index.html" style="font-weight:700">Run The Simple Sell</a>.</p>
+<p class="fine">This walk-through is a demonstration. It is not a buyer representation agreement, a loan approval, an appraisal or an offer to purchase, and the numbers are estimates from what you typed. Real estate commissions are not set by law and are fully negotiable. Ricky James, Broker/Owner, Bailey &amp; Brooks, CA DRE #01984985.</p>
+</div>
+
+</div></div>
+</div></main>
+
+<footer class="ft"><div class="inner"><div class="frow"><a class="flogo" href="../index.html"><img src="../images/logo-white.svg" alt="Bailey &amp; Brooks" width="2740" height="582"></a><div class="who"><div><b style="white-space:nowrap">760.517.8240</b> &nbsp;&middot;&nbsp; <a href="mailto:info@baileyandbrooks.com">info@baileyandbrooks.com</a></div><div class="area"><b style="white-space:nowrap">CA DRE #01984985</b> &nbsp;&middot;&nbsp; San Diego County &amp; Riverside County</div></div><div class="soc"><a class="ico" href="https://www.instagram.com/baileyandbrooksco/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../images/social/instagram.svg" alt="Instagram" width="34" height="34"></a><a class="ico" href="https://www.facebook.com/baileyandbrooksco" target="_blank" rel="noopener" aria-label="Facebook"><img src="../images/social/facebook.png" alt="Facebook" width="34" height="34"></a><a class="ico" href="https://www.tiktok.com/@baileyandbrooksco" target="_blank" rel="noopener" aria-label="TikTok"><img src="../images/social/tiktok.png" alt="TikTok" width="34" height="34"></a><a class="ico" href="https://x.com/BaileyBrooksCo" target="_blank" rel="noopener" aria-label="X"><img src="../images/social/x.png" alt="X" width="34" height="34"></a></div></div><div class="cols"><div><h5>Resources</h5><a href="../2ez-process/index.html">The 2EZ4U Process&trade;</a><a href="../wish-list/index.html">WeSearch4U™</a><a href="../deals/index.html">Closed Transactions</a><a href="../good-to-know/index.html">Good To Know</a></div><div><h5>Clients</h5><a href="../get-started/index.html">Open Your File</a><a href="../my-page/index.html">Client Sign-In</a></div></div><div class="base"><a href="../privacy/index.html">Privacy Policy</a><span class="bar">|</span><a href="../terms/index.html">Terms and Conditions</a><span class="marks"><img src="../images/marks/realtor.png" alt="REALTOR&reg;" width="158" height="184"><img src="../images/marks/realtor-commercial.png" alt="REALTOR&reg; Commercial" width="158" height="184"><img src="../images/marks/equal-housing.png" alt="Equal Housing Opportunity" width="151" height="160"></span><span class="lic"><b>Ricky James</b>Broker of Record<i>CA DRE #01984985</i></span></div></div></footer>
+
+<script>
+(function(){
+var d=document;function $(i){return d.getElementById(i)}
+function all(s){return [].slice.call(d.querySelectorAll(s))}
+function money(n){return (n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US')}
+function num(s){var v=parseFloat(String(s).replace(/[^0-9.]/g,''));return isNaN(v)?0:v}
+function big(s){var v=num(s);if(v>0&&v<10000)v=v*1000;return v}
+function r1000(n){return Math.round(n/1000)*1000}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pick(name){var x=d.querySelector('input[name="'+name+'"]:checked');return x?x.value:''}
+function checked(id){return all('#'+id+' input:checked').map(function(x){return x.value})}
+function join(a){return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:(a[0]||'')}
+function day(n){var t=new Date(Date.now()+n*864e5);return t.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
+var names=['Where you are', 'Custom search', 'Your payment', 'Cash to close', 'Loan-ready', 'Sign', 'A home you like', "What it's worth", 'Your offer', 'Acceptance', 'Closing', 'Your packet'];
+var seen={1:true},signed=false,offerTouched=false;
+var LT={'504':[10,7.00,25,'SBA 504 is for a business buying the building it will work out of. As little as 10% down.'],'7a':[10,9.75,25,'SBA 7(a) is also for a business buying its own building. The rate usually moves with the prime rate.'],'conv':[25,7.25,25,'A standard bank loan. Expect 25% down or more, and a loan that comes due before it is paid off.']};
+function setLT(){var x=LT[pick('lt')];$('down').value=x[0];$('rate').value=x[1].toFixed(2);$('years').value=x[2];$('ltNote').textContent=x[3]+(pick('cfor')==='inv'&&pick('lt')!=='conv'?' SBA loans are not for investment property, so use Conventional.':'')}
+function setMode(){var m=pick('mode');d.body.className='mode-'+m;if(m==='c'){setLT();$('ins').value='450'}else{$('down').value='20';$('rate').value='7.25';$('ins').value='150'}names[6]=m==='c'?'A property you like':'A home you like';var b=all('#rail li button')[6];if(b)b.lastChild.nodeValue=names[6];crentLabel()}
+function crentLabel(){var inv=pick('cfor')==='inv';$('crentH').textContent=inv?'Does the income carry it':'Own it or keep renting';$('crentL').firstChild.nodeValue=inv?'Net income it brings in ':'Rent you pay now ';$('crentL').querySelector('span').textContent=inv?'per year, optional':'per month, optional'}
+$('rail').innerHTML=names.map(function(n,i){return '<li><button data-go="'+(i+1)+'"><i>'+(i+1)+'</i>'+n+'</button></li>'}).join('');
+(function(){var h='';for(var i=1;i<=3;i++){var t=new Date(Date.now()+i*864e5);var lab=(i===1?'Tomorrow, ':'')+t.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});h+='<label><input type="radio" name="tday" value="'+lab.replace('Tomorrow, ','')+'"'+(i===1?' checked':'')+'><span>'+lab+'</span></label>'}$('tday').innerHTML=h})();
+
+function S(){var cash=pick('pay')==='cash';var o={cash:cash,area:$('area').value.trim(),target:big($('target').value),down:cash?100:Math.min(100,num($('down').value)),rate:num($('rate').value),taxp:num($('taxp').value),ins:num($('ins').value),hoa:num($('hoa').value),bclose:Math.min(8,num($('bclose').value)),who:$('whofee').value,dep:num(pick('dep')),quote:num($('quote').value),haddr:$('haddr').value.trim(),list:big($('hlist').value),hsqft:num($('hsqft').value),hyear:num($('hyear').value),hdom:num($('hdom').value),offer:big($('oprice').value),credit:num($('ocredit').value),close:+pick('oclose'),odays:+pick('odays'),outs:checked('outs')};
+ if(cash)o.outs=o.outs.filter(function(x){return x==='insp'});
+ o.m=pick('mode');if(o.m==='c'){o.hoa=0;o.close=+pick('cclose');o.odays=+pick('cdays');o.yrs=+$('years').value||25;o.dd=num($('dd').value);o.inv=pick('cfor')==='inv';o.hnoi=num($('hnoi').value);o.crent=num($('crent').value)}else{o.yrs=30;o.dd=0;o.inv=false;o.hnoi=0;o.crent=0}
+ if(!o.list)o.list=o.target;return o}
+function pay(o,price){var loan=price*(1-o.down/100),r=o.rate/1200,N=o.yrs*12,pi=o.cash?0:(r?loan*r/(1-Math.pow(1+r,-N)):loan/N),tax=price*o.taxp/1200,pmi=(!o.cash&&o.down<20&&o.m!=='c')?loan*.005/12:0;return {loan:loan,pi:pi,tax:tax,pmi:pmi,tot:pi+tax+pmi+o.ins+o.hoa}}
+function cash2close(o,price){var dn=price*o.down/100,cl=price*o.bclose/100,fee=o.who==='me'?price*.01:0;return {dn:dn,cl:cl,fee:fee,dd:o.dd,tot:dn+cl+fee+o.dd}}
+function loanOnly(){var c=pick('pay')==='cash';all('.loanonly').forEach(function(x){x.style.display=c?'none':''})}
+
+/* 2 */
+function payment(){var o=S(),p=pay(o,o.target);
+ $('mLoanNote').textContent=o.target?money(p.loan)+' borrowed at '+o.rate+'% over '+o.yrs+' years':'';
+ $('mPI').textContent=money(p.pi);$('mTax').textContent=money(p.tax);$('mIns').textContent=money(o.ins);$('mHoa').textContent=money(o.hoa);$('mPmi').textContent=money(p.pmi);
+ $('pmiRow').style.display=(!o.cash&&o.down<20&&o.m!=='c')?'':'none';
+ $('mTot').textContent=o.target?money(p.tot):'Add a price';
+ var m=num($('mmax').value),t='';
+ if(m>0&&!o.cash){var r=o.rate/1200,N=o.yrs*12,k=r?r/(1-Math.pow(1+r,-N)):1/N,f=(1-o.down/100)*k+o.taxp/1200+(o.down<20&&o.m!=='c'?(1-o.down/100)*.005/12:0),px=(m-o.ins-o.hoa)/f;
+  t=px>0?'To stay under '+money(m)+' a month with '+o.down+'% down, shop up to about <span style="color:var(--green)">'+money(r1000(px))+'</span>.':'That payment is under your insurance and HOA alone.'}
+ $('mback').innerHTML=t;
+ var c='';if(o.m==='c'&&o.crent&&o.target){if(o.inv){var cov=p.pi?o.crent/(p.pi*12):0;c=o.cash?'On '+money(o.target)+' that income is a '+(o.crent/o.target*100).toFixed(1)+'% return on your cash.':'The income covers the loan payment <span style="color:'+(cov>=1.25?'var(--green)':'#7a1b1b')+'">'+cov.toFixed(2)+' times</span>. Most lenders want about 1.25. '+(cov>=1.25?'This one carries itself.':'A bank will want a bigger down payment or a lower price.')}else{var df=p.tot-o.crent;c=df>0?'Owning costs about '+money(df)+' more a month than your rent now. Part of every payment pays the building off, and nobody raises your rent.':'Owning costs about <span style="color:var(--green)">'+money(-df)+' less</span> a month than your rent now, and part of every payment pays the building off.'}}$('crentOut').innerHTML=c}
+['target','down','rate','taxp','ins','hoa','mmax','crent'].forEach(function(i){$(i).addEventListener('input',payment)});
+$('years').addEventListener('change',payment);$('lt').addEventListener('change',function(){setLT();payment()});$('cfor').addEventListener('change',function(){crentLabel();setLT()});$('mode').addEventListener('change',setMode);
+$('target').addEventListener('blur',function(){var v=big($('target').value);if(v>0)$('target').value=money(v)});
+
+/* 3 */
+function cashpage(){var o=S(),c=cash2close(o,o.target);
+ $('cDownP').textContent=o.down+'%';$('cDown').textContent=money(c.dn);$('cClose').textContent=money(c.cl);
+ $('cDd').textContent=money(o.dd);$('cFee').textContent=o.who==='me'?money(c.fee):'$0 to you';$('cTot').textContent=money(c.tot);
+ $('cFeeNote').textContent=o.who==='me'?'At your price our fee is '+money(o.target*.01)+'. If the seller agrees to cover it in the offer, this line drops to zero.':'At your price our fee is '+money(o.target*.01)+'. We ask the seller to pay it as part of your offer. If the seller says no, you choose whether to pay it or keep looking.';
+ $('depOut').innerHTML=o.dep+'% is '+money(o.target*o.dep/100)+', due within three business days of a yes.';
+ var t='';if(o.quote>1&&o.quote<=10){t='At '+o.quote+'% that agent costs '+money(o.target*o.quote/100)+'. I cost '+money(o.target*.01)+'. <span style="color:var(--green)">That is '+money(o.target*(o.quote-1)/100)+' less that you or the seller has to cover.</span>'}$('cmp').innerHTML=t}
+['bclose','whofee','quote','dd'].forEach(function(i){$(i).addEventListener('input',cashpage);$(i).addEventListener('change',cashpage)});
+$('dep').addEventListener('change',cashpage);
+
+/* 4 */
+function docs(){var o=S(),l=pick('lender'),a;
+ if(o.cash){$('h4').textContent='Show the money';all('#lender label').forEach(function(x){x.style.display='none'});
+  a=['A bank or brokerage statement showing the full price plus closing costs','Account numbers blacked out. The seller only needs the balance and your name','If the money is moving from somewhere else, a short note on where it is coming from','Photo ID'];
+  $('lenderNote').textContent='Paying cash, this statement is your whole proof. It goes in with the offer.'}
+ else if(o.m==='c'){$('h4').textContent='Get loan-ready';all('#lender label').forEach(function(x){x.style.display=''});
+  a=o.inv?['Last two years of personal tax returns','A list of the real estate you own, with loans and income on each','Bank statements showing your down payment','A personal financial statement','The entity that will take title, and who signs for it']:['Last three years of business tax returns','Last three years of personal tax returns for each owner','This year\'s profit and loss, and a balance sheet','A list of the business\'s debts and payments','A personal financial statement for each owner','Your business entity papers'];
+  $('lenderNote').textContent=l==='approved'?'Good. Make sure the letter names the loan type and covers at least '+(o.target?money(o.target):'your price')+'.':(o.inv?'An investment loan is approved on the property\'s income as much as on you. The lender will want the rent roll and leases as soon as we find one.':'SBA loans take longer than a home loan, often 60 to 90 days. Starting the paperwork before you find the building is what makes your offer believable.')}
+ else{$('h4').textContent='Get loan-ready';all('#lender label').forEach(function(x){x.style.display=''});
+  a=['Last two pay stubs','Last two years of W-2s, or tax returns if you work for yourself','Last two months of bank statements, every page','Photo ID','A letter for any large deposit that is not your paycheck'];
+  if(pick('sellfirst')==='yes')a.push('Your current mortgage statement, since you have a home to sell');
+  $('lenderNote').textContent=l==='approved'?'Good. Make sure the letter is less than 60 days old and is for at least '+(o.target?money(o.target):'your price')+'.':(l==='talking'?'Ask for a full pre-approval, not a quick pre-qualification. The difference is whether anyone checked your paperwork.':'Start here before you fall for a house. A real pre-approval usually takes a few days once the lender has these.')}
+ $('docs').innerHTML=a.map(function(x){return '<li>'+x+'</li>'}).join('')}
+$('lender').addEventListener('change',docs);
+
+/* 5 */
+function terms(){var o=S();$('tArea').textContent=o.area||'Your search area';$('tFee').textContent=o.target?'At '+money(o.target)+', that is '+money(o.target*.01)+'.':''}
+$('dosign').addEventListener('click',function(){signed=true;$('sigName').textContent=$('sig').value.trim()||'Your Name';$('signed').style.display='block'});
+
+/* 6 */
+function tour(){var o=S();if(o.m==='c'){var c=['The roof: age, leaks, and who has been patching it','Power: what the panel really delivers','Heating and air: how old each unit is','Loading doors, truck access and ceiling height','Zoning, and whether the city allows what you plan to do there','Parking count and accessibility','Signs of environmental trouble: old tanks, floor stains, what the neighbors do','Repairs that have been put off'];var mu=checked('cmust');if(mu.length)c.unshift('Your must-haves: '+join(mu));if(o.hnoi)c.push('The leases: who the tenants are, what they pay, and when each one ends');if(o.hdom>60)c.push(o.hdom+' days on the market. We find out why before we talk price');$('tour').innerHTML=c.map(function(x){return '<li>'+x+'</li>'}).join('');return}
+ var a=['Roof, water heater, furnace and AC: how old, and how much life is left','Water stains on ceilings and under sinks','Cracks, sloping floors and doors that stick','The electrical panel','Work that looks newer than the rest, and whether it had permits','The street, the neighbors and the noise at that hour'];
+ if(o.hyear&&o.hyear<1978)a.push('Built before 1978, so we look at paint condition and you get a lead-based paint disclosure');
+ if(o.hyear&&o.hyear<1990)a.push('At this age: the plumbing type and whether the sewer line has been scoped');
+ if(o.hoa>0)a.push('HOA: the dues, the reserves, any special assessment coming, and the rules you would live under');
+ if(o.hdom>30)a.push(o.hdom+' days on the market. We find out why before we talk price');
+ $('tour').innerHTML=a.map(function(x){return '<li>'+x+'</li>'}).join('')}
+['hyear','hdom'].forEach(function(i){$(i).addEventListener('input',tour)});
+$('hlist').addEventListener('blur',function(){var v=big($('hlist').value);if(v>0)$('hlist').value=money(v)});
+
+/* 7 */
+var MID=0;
+function comps(){var o=S(),r=[];[1,2,3].forEach(function(i){var p=big($('c'+i+'p').value),s=num($('c'+i+'s').value);if(p>0&&s>200){r.push(p/s);$('c'+i+'r').textContent='$'+Math.round(p/s)}else{$('c'+i+'r').innerHTML='&nbsp;'}});
+ if(r.length>=2&&o.hsqft>200){r.sort(function(a,b){return a-b});var lo=r[0]*o.hsqft,hi=r[r.length-1]*o.hsqft,mid=(r.length===3?r[1]:(r[0]+r[1])/2)*o.hsqft;MID=r1000(mid);
+  $('rLo').textContent=money(r1000(lo));$('rMid').textContent=money(MID);$('rHi').textContent=money(r1000(hi));
+  var diff=o.list-MID,pct=Math.abs(diff)/MID*100,v;
+  if(o.list>r1000(hi))v='<p><b>Asking '+money(o.list)+'. That is above every sale you entered.</b> It is '+money(diff)+' over the middle. Unless this one has something the others don\'t, there is room to come in under asking.</p>';
+  else if(o.list<r1000(lo))v='<p><b>Asking '+money(o.list)+'. That is below every sale you entered.</b> Either it needs work or it is priced to start a bidding war. Expect company, and expect it to sell over asking.</p>';
+  else if(pct<2)v='<p><b>Asking '+money(o.list)+'. That is right where the sold homes say it should be.</b> Fairly priced. A clean offer near asking is the play, and the terms will matter as much as the price.</p>';
+  else v='<p><b>Asking '+money(o.list)+', which is '+money(Math.abs(diff))+(diff>0?' over':' under')+' the middle</b> but inside the range. '+(diff>0?'Some room to negotiate, not a lot.':'A fair deal at asking if the condition checks out.')+'</p>';
+  if(o.m==='c'&&o.hnoi&&o.list)v+='<p><b>By the income:</b> at asking, '+money(o.hnoi)+' a year is a '+(o.hnoi/o.list*100).toFixed(1)+'% return before any loan. If buildings like this trade at a higher return than that, the price is rich.</p>';
+  if(o.hdom>(o.m==='c'?90:30))v+='<p>It has sat '+o.hdom+' days. Time is on your side here.</p>';if(o.hdom>0&&o.hdom<=7)v+='<p>It has been up '+o.hdom+' days. If you want it, we move this week.</p>';
+  $('verdict').innerHTML=v;$('rangeWrap').style.display='block';$('rNeed').style.display='none'}
+ else{MID=0;$('rangeWrap').style.display='none';$('rNeed').style.display='block'}}
+all('#s8 .comps input').forEach(function(x){x.addEventListener('input',comps)});
+
+/* 8 */
+function offer(){var o=S();
+ if(!offerTouched||!o.offer){$('oprice').value=money(o.list);o=S()}
+ var P=o.offer,p=pay(o,P),c=cash2close(o,P),d=P-o.list;
+ $('oVs').textContent=(d===0?'At asking.':money(Math.abs(d))+(d>0?' over':' under')+' asking.')+(MID?' The sold homes put it near '+money(MID)+'.':'');
+ var CM=o.m==='c',outNames={insp:CM?'Inspection period':'Inspection',appr:'Appraisal',loan:'Loan'},on=o.outs.map(function(x){return outNames[x]});
+ var rows=[[CM?'Property':'Home',o.haddr||(CM?'The property you picked':'The home you picked')],['Price',money(P)],['How you pay',o.cash?'All cash':o.down+'% down, '+money(p.loan)+(CM?' '+({'504':'SBA 504','7a':'SBA 7(a)','conv':'conventional'})[pick('lt')]:'')+' loan'],['Deposit',money(P*o.dep/100)+' ('+o.dep+'%), into escrow within three business days'],['Closing',o.close+' days, on or about '+day(o.close)],['Your outs',on.length?join(on)+', '+o.odays+' days':'None. You are committed once the seller signs'],['Credit you ask for',o.credit?money(o.credit):'None'],['Our 1% fee',o.who==='seller'?'Seller is asked to pay '+money(P*.01):'You pay '+money(P*.01)+' at closing'],['Your monthly payment',money(p.tot)],['Cash you need to close',money(Math.max(0,c.tot-o.credit))]];
+ $('oSheet').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>'}).join('');
+ var ask=o.credit+(o.who==='seller'?P*.01:0),h='';
+ h+='<p><b>The price:</b> '+(d===0?'Full asking price.':(d>0?money(d)+' over asking.':money(-d)+' under asking.'))+(ask?' After the '+(o.credit&&o.who==='seller'?'credit and our fee':(o.credit?'credit':'fee you ask them to cover'))+', the seller really sees <b>'+money(P-ask)+'</b>. That is the number they compare.':'')+'</p>';
+ if(CM){h+='<p><b>The money:</b> '+(o.cash?'Cash. Nothing reads stronger.':(pick('lt')==='conv'?o.down+'% down with a bank loan reads solid.':'An SBA loan with '+o.down+'% down is normal for a business buying its own building. It is also the slowest kind of closing, so we make sure the seller\'s broker hears from your lender early.'))+'</p>';
+  h+='<p><b>Your outs:</b> '+(on.length?on.length+' for '+o.odays+' days. The inspection period is when you check the roof, the title, the environmental report and any leases. '+(o.odays<=21?'Twenty-one days is tight if a bank needs an environmental report.':(o.odays===30?'Thirty days is what most sellers expect.':'Forty-five days is safe for you. Some sellers will push back.'))+' When it ends, your deposit usually stays with the seller if you walk.':'None. That is as strong as an offer gets, and as risky.')+'</p>';
+  if(o.outs.indexOf('insp')<0)h+='<p><b>Our pushback:</b> you dropped the inspection period. On a commercial building we would not let that go without a fight. Keep it and make it shorter.</p>';
+  h+='<p><b>The timing:</b> '+(o.close<=45?'Forty-five days is fast for commercial. It works with cash or a lender who is already moving.':(o.close===60?'Sixty days is what most sellers expect.':'Ninety days is normal for an SBA loan. Some sellers will want a bigger deposit for the wait.'))+'</p>'}
+ else{h+='<p><b>The money:</b> '+(o.cash?'Cash. Nothing reads stronger, because there is no lender who can say no.':(o.down>=20?o.down+'% down reads solid.':(o.down>=10?o.down+'% down is fine. We make sure their agent hears from your lender.':o.down+'% down makes some sellers nervous about the appraisal. Our call with your lender matters most here.')))+'</p>';
+ h+='<p><b>Your outs:</b> '+(on.length?on.length+' for '+o.odays+' days. Every out is a way the deal can fall apart, and sellers count them. '+(o.odays<=10?'Short and tidy.':'Seventeen days is standard. Shorter looks stronger.'):'None. That is as strong as an offer gets, and as risky.')+'</p>';
+ if(o.outs.indexOf('insp')<0)h+='<p><b>Our pushback:</b> you dropped the inspection. We would talk you out of that on almost any home. Keep it and make it short instead.</p>';
+ if(!o.cash&&o.outs.indexOf('appr')<0)h+='<p><b>Know what this means:</b> with no appraisal out, if the home appraises under '+money(P)+' you make up the gap in cash. Only do it if that cash is sitting there.</p>';
+ h+='<p><b>The timing:</b> '+(o.close<=21?'A 21-day close is fast. Sellers who want out love it, and your lender has to be able to keep up.':(o.close===30?'Thirty days is what most sellers expect.':'Forty-five days is slow. It helps if the seller needs time to move, and hurts if they don\'t.'))+'</p>'}
+ $('oRead').innerHTML=h;
+ /* counter */
+ var t;
+ if(d<0){var cp=r1000(P+(o.list-P)*.6),m1=pay(o,cp).tot;
+  t='<p><b>A likely answer:</b> the seller comes back at '+money(cp)+(o.credit?', with no credit':'')+', everything else as you wrote it.</p><p style="margin-top:8px">The gap is '+money(cp-P)+'. On your payment that is <b>'+money(m1-p.tot)+' a month</b>. Framed that way it is easier to decide. We would come back in the middle at '+money(r1000((cp+P)/2))+(o.credit?' and keep half the credit':'')+', and tell their agent it is our last move.</p>'}
+ else if(o.credit||o.odays>10){t='<p><b>A likely answer:</b> the seller takes your price'+(o.credit?', cuts the credit to '+money(Math.round(o.credit/2/500)*500):'')+(o.odays>10?', and wants your outs done in 10 days instead of '+o.odays:'')+'.</p><p style="margin-top:8px">That is a seller who wants your offer and is trimming the edges. We would say yes to the shorter timeline only if the inspector can get in this week, and we check that before we answer.</p>'}
+ else{t='<p><b>A likely answer:</b> yes. Full price'+(d>0?' and then some':'')+', short outs and no credit leaves a seller little to push back on.</p><p style="margin-top:8px">If there are other offers they may ask everyone for a best and final. If that happens we find out what you are up against before you raise a dollar.</p>'}
+ $('counter').innerHTML=t}
+['oprice','ocredit'].forEach(function(i){$(i).addEventListener('input',function(){if(i==='oprice')offerTouched=true})});
+['oprice','ocredit'].forEach(function(i){$(i).addEventListener('change',function(){var v=i==='oprice'?big($(i).value):num($(i).value);if(v>0)$(i).value=money(v);offer()})});
+['oclose','outs','odays','cclose','cdays'].forEach(function(i){$(i).addEventListener('change',offer)});
+$('showCounter').addEventListener('click',function(){offer();$('counter').style.display='block'});
+
+/* 9 */
+function escrow(){var o=S(),P=o.offer||o.list,a=[[0,'Seller signs. You are in escrow.'],[0.5,'Deposit of '+money(P*o.dep/100)+' wired to escrow.']];
+ if(o.m==='c'){a.push([3,'Building inspection, environmental report, survey and title review ordered.']);if(o.outs.indexOf('insp')>-1){a.push([Math.round(o.odays*.65),'Reports are back. I go through them with you, and we ask for repairs or a credit.']);a.push([o.odays,'Inspection period ends. You approve and the deposit stays in, or you walk and get it back.'])}if(!o.cash){a.push([Math.round(o.close*.5),'Bank appraisal done.']);a.push([o.close-12,'Lender gives final approval.'])}a.push([o.close-5,'Final walk-through.']);a.push([o.close-3,o.cash?'You sign closing papers and wire the balance.':'You sign loan and closing papers, and wire your cash to close.']);a.push([o.close,'Closed. It records with the county and you get the keys.']);a.sort(function(x,y){return x[0]-y[0]});return a.map(function(s,i){return '<li'+(i===a.length-1?' class="live"':'')+'><time>'+(s[0]===0?'Today':(s[0]===0.5?'Within 3 business days':day(s[0])))+'</time><span>'+s[1]+'</span></li>'}).join('')}
+ if(o.outs.indexOf('insp')>-1){a.push([Math.min(5,o.odays-2),'Home inspection. We are there with you.']);a.push([o.odays,'Inspection out ends. By now repairs or a credit are agreed, or you walk with your deposit.'])}
+ else a.push([5,'Inspection, for your own information. No out attached.']);
+ if(!o.cash){a.push([7,'Appraiser visits the home.']);
+  if(o.outs.indexOf('appr')>-1)a.push([o.odays,'Appraisal out ends.']);
+  if(o.outs.indexOf('loan')>-1)a.push([o.odays,'Loan out ends. Your lender has given final approval.'])}
+ a.push([o.close-5,'Final walk-through. We make sure the home is how it was promised.']);
+ a.push([o.close-3,o.cash?'You sign closing papers and wire the balance.':'You sign loan and closing papers, and wire your cash to close.']);
+ a.push([o.close,'Closed. It records with the county and you get the keys.']);
+ a.sort(function(x,y){return x[0]-y[0]});
+ return a.map(function(s,i){return '<li'+(i===a.length-1?' class="live"':'')+'><time>'+(s[0]===0?'Today':(s[0]===0.5?'Within 3 business days':day(s[0])))+'</time><span>'+s[1]+'</span></li>'}).join('')}
+
+/* 10 */
+function packet(){var o=S();if(!o.offer){$('oprice').value=money(o.list);o=S()}
+ var P=o.offer,p=pay(o,P),c=cash2close(o,P),must=checked('must'),outN={insp:'inspection',appr:'appraisal',loan:'loan'};
+ var logo=d.querySelector('nav .mark img').getAttribute('src');
+ var h='<div class="hd"><img src="'+logo+'" alt="Bailey &amp; Brooks"><div><b>Buyer packet'+(o.haddr?': '+esc(o.haddr):'')+'</b>Built '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+' · Practice copy, not a contract</div></div>';
+ if(o.m==='c')must=checked('cmust');
+ h+='<section><h4>What you want</h4><p>'+(o.m==='c'?$('ctype').value+($('csf').value?', about '+num($('csf').value).toLocaleString('en-US')+' square feet,':'')+' '+(o.inv?'as an investment':'for your own business'):$('type').value+', '+$('beds').value+'+ bed, '+$('baths').value+'+ bath')+' in '+esc(o.area||'your area')+'. '+(must.length?'Must have: '+join(must)+'. ':'')+pick('when')+'. '+(o.cash?'Paying cash.':'Buying with a loan, '+o.down+'% down'+(o.m==='c'?' over '+o.yrs+' years.':'.'))+'</p></section>';
+ h+='<section><h4>The '+(o.m==='c'?'property':'home')+' and what it\'s worth</h4><div class="two"><p><b>'+esc(o.haddr||'The place you picked')+'</b><br>Asking '+money(o.list)+(o.hsqft?' · '+o.hsqft.toLocaleString('en-US')+' sq ft · $'+Math.round(o.list/o.hsqft)+' a foot':'')+'</p><p>'+(MID?'Sold homes nearby put it between '+$('rLo').textContent+' and '+$('rHi').textContent+', middle '+money(MID)+'.':'No sold homes entered, so no price check yet.')+'</p></div></section>';
+ h+='<section><h4>Your offer</h4><table class="money"><tbody><tr><td>Price</td><td>'+money(P)+'</td></tr><tr><td>Deposit, '+o.dep+'%</td><td>'+money(P*o.dep/100)+'</td></tr><tr><td>Closing</td><td>'+o.close+' days</td></tr><tr><td>Your outs</td><td>'+(o.outs.length?join(o.outs.map(function(x){return outN[x]}))+', '+o.odays+' days':'None')+'</td></tr><tr><td>Credit asked from seller</td><td>'+money(o.credit)+'</td></tr><tr><td>Our 1% fee</td><td>'+(o.who==='seller'?'Seller asked to pay':'You pay '+money(P*.01))+'</td></tr></tbody></table></section>';
+ h+='<section><h4>Your money</h4><table class="money"><tbody>'+(o.cash?'':'<tr><td>Loan payment, '+money(p.loan)+' at '+o.rate+'%</td><td>'+money(p.pi)+'</td></tr>')+'<tr><td>Property tax</td><td>'+money(p.tax)+'</td></tr><tr><td>Insurance'+(o.hoa?' and HOA':'')+'</td><td>'+money(o.ins+o.hoa)+'</td></tr>'+(p.pmi?'<tr><td>Mortgage insurance, estimate</td><td>'+money(p.pmi)+'</td></tr>':'')+'<tr class="big"><td>Payment each month</td><td>'+money(p.tot)+'</td></tr><tr><td>Down payment, '+o.down+'%</td><td>'+money(c.dn)+'</td></tr><tr><td>Closing costs, estimate</td><td>'+money(c.cl)+'</td></tr>'+(o.dd?'<tr><td>Inspections and reports</td><td>'+money(o.dd)+'</td></tr>':'')+(c.fee?'<tr><td>Our fee, 1%</td><td>'+money(c.fee)+'</td></tr>':'')+(o.credit?'<tr><td>Seller credit, if they agree</td><td>'+money(-o.credit)+'</td></tr>':'')+'<tr class="big"><td>Cash you need to close</td><td>'+money(Math.max(0,c.tot-o.credit))+'</td></tr></tbody></table>'+((o.quote>1&&o.quote<=10)?'<p class="small">Against the '+o.quote+'% you were quoted, the 1% fee is '+money(P*(o.quote-1)/100)+' less.</p>':'')+'</section>';
+ h+='<section><h4>Have ready</h4><ul class="list">'+$('docs').innerHTML+'</ul></section>';
+ h+='<section><h4>From yes to keys</h4><ul class="tl">'+escrow()+'</ul><p class="small">Counted as if the seller said yes today.</p></section>';
+ h+='<section><h4>Terms with us</h4><p>'+$('term').value.replace(/ \(.*/,'')+' agreement. 1% of the purchase price, paid at closing. We ask the seller to pay it first. No minimums, add-on fees or up-front costs. Nothing owed if you don\'t buy.</p></section>';
+ h+='<section><p class="small" style="margin:0">Bailey &amp; Brooks · Ricky James, Broker/Owner · CA DRE #01984985 · 760.517.8240 · info@baileyandbrooks.com. A demonstration built from what you typed. Not an agreement, a loan approval, an appraisal or an offer. Commissions are not set by law and are fully negotiable.</p></section>';
+ $('pk').innerHTML=h.replace('</div></div><section>','</div></div>'+whereSec()+'<section>')}
+$('print').addEventListener('click',function(){window.print()});
+$('openfile').addEventListener('click',function(){var b=d.querySelector('#pk .hd b');var o={need:'Buy',kind:pick('mode')==='c'?'Commercial':'Home',address:b?b.textContent:'',run:'The Perfect Purchase',packet:($('pk').innerText||'').slice(0,4000),at:Date.now()};try{localStorage.setItem('bb_trial',JSON.stringify(o))}catch(x){}location.href=$('gslink').href;});
+
+
+var WN={'The right place':'we take the time to find it, and we tell you when one is close but not it.','The right price':'We show you what each one is really worth before you fall for it, and we walk away from the ones that are not.','The monthly payment':'every place we send you comes with its payment worked out first.','Moving fast':'your paperwork gets finished before we look, so you can write an offer the day you find it.'};
+function wy(){$('w_note').innerHTML='<p><b>What that changes:</b> '+WN[pick('w_most')]+'</p>'}
+$('w_most').addEventListener('change',wy);
+function whereSec(){return '<section><h4>Where you are</h4><p>'+pick('w_why')+'. '+'What matters most: '+pick('w_most').toLowerCase()+'.</p></section>'}
+function stepB(){var o=S(),P=o.offer||o.list,C=o.m==='c',find=Math.round(P*(C?.012:.01)/500)*500,p0=pay(o,P),p1=pay(o,P-find),c0=cash2close(o,P),a;
+ a=C?['The building: roof, structure, electrical, plumbing, heating and air','An environmental report on the site','A survey, and what is recorded on title','Zoning and permits for what you plan to do there',(o.hnoi?'Every lease, and a signed statement from each tenant':'How the building has been used, and by whom'),'What the property taxes will be after the sale']
+     :['A general home inspection, top to bottom','Termites and other pests','The roof',(o.hyear&&o.hyear<1990?'A camera down the sewer line, at this age':'The sewer line, if anything looks off'),'The seller\'s disclosures and the hazard report, line by line','Title: who owns it and what is recorded against it'];
+ $('i_list').innerHTML=a.map(function(x){return '<li>'+x+'</li>'}).join('');
+ var op=[{t:'Ask for the repairs',d:'The seller fixes about '+money(find)+' of work before closing.',k:'Your cash to close',v:money(c0.tot),r:'Costs you nothing, but you don\'t pick who does the work.'},{t:'Ask for a credit',d:'The seller gives you '+money(find)+' at closing and you handle it your way.',k:'Your cash to close',v:money(Math.max(0,c0.tot-find)),r:'What we would ask for most of the time.'},{t:'Ask for a lower price',d:'The price drops '+money(find)+' to '+money(P-find)+'.',k:'Your payment drops',v:money(p0.tot-p1.tot)+' / mo',r:'Helps the payment a little. Helps your cash at closing the least.'}];
+ $('i_opts').innerHTML=op.map(function(f,i){return '<div class="offer'+(i===1?' best':'')+'"><div class="tag">'+f.t+'</div><dl><dd>'+f.d+'</dd><dt>What to know</dt><dd>'+f.r+'</dd></dl><div class="net"><small>'+f.k+'</small><b>'+f.v+'</b></div></div>'}).join('')}
+function enter(n){if(n===1)wy();if(n===10)stepB();loanOnly();
+ if(n===3)payment();if(n===4)cashpage();if(n===5)docs();if(n===6)terms();if(n===7)tour();if(n===8)comps();if(n===9){comps();offer()}
+ if(n===11){if(!S().offer)$('oprice').value=money(S().list);$('etl').innerHTML=escrow()}
+ if(n===12){docs();comps();packet()}}
+function go(n){
+ if(n>2&&$('area').value.trim().length<3){$('area').value='San Diego County'} $('e1').textContent=''; if(n>2&&!big($('target').value)){$('target').value='$850,000'} $('e2').textContent='';
+ seen[n]=true;enter(n);
+ for(var i=1;i<=12;i++)$('s'+i).classList.toggle('show',i===n);
+ all('#rail li').forEach(function(li,i){li.classList.toggle('on',i+1===n);li.classList.toggle('done',!!seen[i+1]&&i+1!==n)});
+ $('progt').textContent='Step '+n+' of 12: '+names[n-1];$('progb').style.width=Math.round(n/12*100)+'%';
+ var y=$('panes').getBoundingClientRect().top+window.pageYOffset-110;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}
+d.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){e.preventDefault();go(+b.getAttribute('data-go'))}});
+$('pay').addEventListener('change',loanOnly);
+$('area').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go(3)}});
+wy();setMode();all('#rail li')[0].classList.add('on');$('progt').textContent='Step 1 of 12: '+names[0];
+})();
+</script>
+<script>
+(function(){try{
+ var d=document,q=JSON.parse(localStorage.getItem('bb_search')||'null');
+ if(!q||!q.buy||Date.now()-q.at>14*864e5)return;
+ var $=function(i){return d.getElementById(i)};
+ var fire=function(e){e.dispatchEvent(new Event('change',{bubbles:true}));e.dispatchEvent(new Event('input',{bubbles:true}))};
+ var radio=function(n,v){var e=d.querySelector('input[name="'+n+'"][value="'+v+'"]');if(e){e.checked=true;fire(e)}};
+ var sel=function(id,v){var e=$(id);if(!e)return;for(var i=0;i<e.options.length;i++)if(e.options[i].text===v){e.selectedIndex=i;fire(e)}};
+ var box=function(wrap,v){var e=d.querySelector('#'+wrap+' input[value="'+v+'"]');if(e){e.checked=true;fire(e)}};
+ radio('mode',q.home?'r':'c');
+ var a=(q.areas||[]).filter(function(x){return x!=='Anywhere in North County'});
+ if((q.areas||[]).indexOf('Anywhere in North County')>-1&&!a.length)a=['North County San Diego'];
+ if(q.other)a.push(q.other);
+ $('area').value=a.length?a.join(', '):'North County San Diego';fire($('area'));
+ if(q.home){
+  var ht=(q.homeType||[]).filter(function(x){return x!=='2 to 4 units'});
+  sel('type',ht.length===1?ht[0]:'Any of these');
+  var n=parseInt(q.beds,10);if(n)sel('beds',String(Math.min(5,n)));
+  n=parseInt(q.baths,10);if(n)sel('baths',String(Math.min(3,n)));
+  var M={'Single story':'single story','Garage':'garage','3-car garage':'garage','Yard':'yard','Pool':'pool','No HOA':'no HOA','Home office':'home office','Room for an RV or boat':'RV parking','Guest house or ADU':'ADU or guest unit','No steps to get in':'step-free entry'};
+  (q.must||[]).forEach(function(x){if(M[x])box('must',M[x])});
+ }else{
+  var C={'Industrial':'Industrial / warehouse','Office':'Office','Retail':'Retail','Apartments':'Apartments','Land':'Land'};
+  var c=(q.ctype||[]).filter(function(x){return C[x]})[0];if(c)sel('ctype',C[c]);
+  if(q.size&&$('csf')){$('csf').value=q.size;fire($('csf'))}
+ }
+ radio('pay',q.paying==='Cash'?'cash':'loan');
+ var W={'As soon as I find it':'As soon as the right one shows up','1 to 3 months':'In the next 3 months','3 to 6 months':'In 6 months or more','Just looking for now':'In 6 months or more'};
+ if(W[q.timing])radio('when',W[q.timing]);
+ var P={'Under $600K':550000,'$600K to $800K':700000,'$800K to $1M':900000,'$1M to $1.5M':1250000,'$1.5M to $2M':1750000,'$2M+':2250000};
+ var pr=(q.price||[]).map(function(x){return P[x]}).filter(Boolean);
+ var v=pr.length?Math.max.apply(null,pr):850000;
+ $('target').value='$'+v.toLocaleString('en-US');fire($('target'));
+ var f=$('fromsearch');if(f)f.hidden=false;
+}catch(e){}})();
+</script>
+<script src="../bb-lookup.js"></script><script id="bb-tlook">(function(){var a=document.getElementById("addr")||document.getElementById("haddr");if(!a||!window.BBLOOK)return;var n=document.createElement("p");n.id="bbrec";n.hidden=true;n.style.cssText="margin:8px 0 0;font-size:14.5px;line-height:1.45;font-weight:600;color:#2f6b00";a.parentNode.insertBefore(n,a.nextSibling);var last="",auto={},rec=null,cdone="";function mode(){var m=document.querySelector("input[name=mode]:checked");return m?m.value:"r"}function put(id,v){var e=document.getElementById(id);if(!e||v==null||v===""||e.offsetParent===null)return 0;if(e.tagName==="SELECT"){var k=-1,s=parseFloat(v);[].forEach.call(e.options,function(o,i){var x=parseFloat(o.value||o.text);if(!isNaN(x)&&x<=s)k=i});if(k<0)return 0;e.selectedIndex=k}else{if(e.value&&e.value!==auto[id])return 0;e.value=String(v);auto[id]=e.value}e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));return 1}function pool(){var c=0;[].forEach.call(document.querySelectorAll(".chips label"),function(l){var i=l.querySelector("input[type=checkbox]"),t=l.querySelector("span");if(i&&t&&t.textContent.trim()==="Pool"&&!i.checked&&l.offsetParent!==null){i.checked=true;i.dispatchEvent(new Event("change",{bubbles:true}));c=1}});return c}async function look(){var v=a.value.trim(),home=mode()==="r",tag=v+"|"+home;if(tag===last)return;last=tag;n.hidden=true;if(v.length<6||!/^\d/.test(v))return;n.style.color="#5b5f66";n.textContent="Checking public records...";n.hidden=false;var x=await BBLOOK.find(v,home);if(a.value.trim()!==v)return;rec={v:v,x:x||{},home:home};if(!x){n.textContent="We could not find this one in public records. Add the city and zip, or fill in the basics yourself.";return}var N=BBLOOK.num,sf=x.sqft?N(x.sqft):null,c=0;if(home){c+=put("beds",x.beds)+put("baths",x.baths)+put("rbeds",x.beds)+put("rbaths",x.baths)+put("sqft",sf)+put("rsf",sf)+put("year",x.year);if(x.pool)c+=pool()}else{c+=put("csf",sf)+put("cyear",x.year)+put("clot",x.acres?x.acres+" acres":(x.lot?N(x.lot)+" sq ft":null))}c+=put("hsqft",sf)+put("hsf",sf)+put("hyear",x.year);n.style.color="#2f6b00";n.textContent="Public records for this address: "+BBLOOK.summary(x)+"."+(c?" We filled in what we found. Fix anything that is off.":"")}var CB="https://uxndhthkurkdfdlpbulr.supabase.co/functions/v1/value-estimate",CK="sb_publishable_SrYha-g5RykJEOY5nP0hfw_lreAxGLK",MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];function setv(id,v){var e=document.getElementById(id);if(!e)return;e.value=v;auto[id]=v;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}))}function cnote(t){var q=document.getElementById("bbcomp");if(!q){var tb=document.querySelector("table.comps");if(!tb)return;q=document.createElement("p");q.id="bbcomp";q.className="small";q.style.cssText="margin-top:10px;font-weight:600;color:#2f6b00";tb.parentNode.insertBefore(q,tb.nextSibling)}q.textContent=t;q.hidden=!t}async function sold(){var c1=document.getElementById("c1n");if(!c1||!rec||!rec.home||mode()!=="r"||!BBLOOK.full(rec.v)||cdone===rec.v)return;var pane=c1.closest(".pane");if(!pane||pane.offsetParent===null)return;var typed=false;[1,2,3].forEach(function(i){["n","p","s"].forEach(function(k){var e=document.getElementById("c"+i+k);if(e&&e.value&&e.value!==auto["c"+i+k])typed=true})});if(typed)return;cdone=rec.v;cnote("Looking up recent sales near this address...");try{var r=await fetch(CB,{method:"POST",headers:{"Content-Type":"application/json","apikey":CK},body:JSON.stringify({address:rec.v,mode:"sold"})}),j=await r.json();var me=rec.v.split(",")[0].toLowerCase().replace(/[^a-z0-9]/g,""),L=((j&&j.found&&j.record&&j.record.sold)||[]).filter(function(c){return c.soldPrice>50000&&c.sqft>200&&c.soldDate&&String(c.address||"").split(",")[0].toLowerCase().replace(/[^a-z0-9]/g,"")!==me});if(!L.length){cnote("");return}var x=rec.x||{},sf=x.sqft||0,yr=x.year||0,bd=x.beds||0,now=Date.now();L.forEach(function(c){var m=(now-new Date(c.soldDate+"T12:00:00").getTime())/2.6e9;c.sc=(sf?Math.abs(Math.log(c.sqft/sf))*3:0)+(yr&&c.year?Math.abs(c.year-yr)/40:0)+(bd&&c.beds?Math.abs(c.beds-bd)*0.15:0)+m*0.03});L.sort(function(p,q){return p.sc-q.sc});L=L.slice(0,3);L.forEach(function(c,i){var d=new Date(c.soldDate+"T12:00:00"),k="c"+(i+1);setv(k+"n",String(c.address||"").split(",")[0]+" ("+MO[d.getMonth()]+" "+String(d.getFullYear()).slice(2)+")");setv(k+"p","$"+BBLOOK.num(c.soldPrice));setv(k+"s",BBLOOK.num(c.sqft))});cnote("Filled in from public sale records: the "+(L.length===3?"three":L.length===2?"two":"one")+" recent sale"+(L.length>1?"s":"")+" nearby closest in size, with the month each one sold. This is an estimate, not an appraisal. Change any of them or add your own.")}catch(e){cnote("")}}async function rentc(){var c1=document.getElementById("c1n");if(!c1||!rec||!rec.home||mode()!=="r"||!BBLOOK.full(rec.v)||cdone===rec.v)return;var pane=c1.closest(".pane");if(!pane||pane.offsetParent===null)return;var typed=false;[1,2,3].forEach(function(i){["n","p","s"].forEach(function(k){var e=document.getElementById("c"+i+k);if(e&&e.value&&e.value!==auto["c"+i+k])typed=true})});if(typed)return;function gv(i){var e=document.getElementById(i);return e?e.value:""}var x=rec.x||{},bd=x.beds!=null?x.beds:(gv("rbeds")==="Studio"?0:parseFloat(gv("rbeds"))),ba=x.baths||parseFloat(gv("rbaths"))||null,sf=x.sqft||parseFloat(String(gv("rsf")||gv("hsf")).replace(/[^0-9.]/g,""))||null;if(bd==null||isNaN(bd))return;cdone=rec.v;cnote("Looking up asking rents near this address...");try{var r=await fetch(CB,{method:"POST",headers:{"Content-Type":"application/json","apikey":CK},body:JSON.stringify({address:rec.v,mode:"rent",beds:bd,baths:ba,sqft:sf})}),j=await r.json();var L=((j&&j.found&&j.record&&j.record.comps)||[]).filter(function(c){return c.price>300&&!(c.daysOnMarket>200)});if(!L.length){cnote("");return}L.sort(function(p,q){return (q.match||0)-(p.match||0)});L=L.slice(0,3);L.forEach(function(c,i){var k="c"+(i+1);setv(k+"n",String(c.address||"").split(",")[0]+" (asking)");setv(k+"p","$"+BBLOOK.num(c.price));if(c.sqft)setv(k+"s",BBLOOK.num(c.sqft))});cnote("Filled in from rental listings nearby: "+(L.length===3?"three asking rents":L.length===2?"two asking rents":"one asking rent")+" for homes closest to this one in size. These are asking rents, not signed leases. This is an estimate, not an appraisal. Change any of them or add your own.")}catch(e){cnote("")}}var RENT=/low-stress-lease|smart-space/.test(location.pathname);document.addEventListener("click",function(){setTimeout(RENT?rentc:sold,220)});a.addEventListener("blur",look);a.addEventListener("change",look);[].forEach.call(document.querySelectorAll("input[name=mode]"),function(m){m.addEventListener("change",function(){last="";look()})})})();</script><style id="bb-sugcss">.bbsug{position:absolute;left:0;right:0;z-index:50;background:#fff;border:2px solid #111214;border-radius:14px;box-shadow:0 14px 34px rgba(17,18,20,.16);overflow:hidden;margin-top:6px}.bbsug button{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:0;border-bottom:1px solid #ececf0;padding:11px 16px;cursor:pointer;color:#111214}.bbsug button:last-of-type{border-bottom:0}.bbsug button b{display:block;font-size:16px;font-weight:700}.bbsug button span{display:block;font-size:13.5px;color:#5b5f66;margin-top:1px}.bbsug button:hover,.bbsug button.on{background:#95FF00}.bbsug button:hover span,.bbsug button.on span{color:#111214}.bbsug i{display:block;font-style:normal;font-size:12px;color:#8a8d93;padding:7px 16px;background:#f5f5f7}</style><script id="bb-sug">(function(){var U="https://webmaps.sandiego.gov/arcgis/rest/services/Planning/PLN_LongRangePlanning/MapServer/1/query";var J={OC:"Oceanside",VS:"Vista",CB:"Carlsbad",SD:"San Diego",EN:"Encinitas",ES:"Escondido",SM:"San Marcos",CV:"Chula Vista",DM:"Del Mar",SO:"Solana Beach",PW:"Poway",ST:"Santee",LM:"La Mesa",EC:"El Cajon",LG:"Lemon Grove",NC:"National City",CO:"Coronado",IB:"Imperial Beach"};var SUF=/^(RD|ROAD|ST|STREET|AVE|AV|AVENUE|WAY|DR|DRIVE|LN|LANE|CT|COURT|PL|PLACE|BLVD|BOULEVARD|CIR|CIRCLE|TER|TERRACE|PKWY|PARKWAY|TRL|TRAIL)$/;function tc(x){return String(x||"").trim().toLowerCase().replace(/\b[a-z]/g,function(c){return c.toUpperCase()})}["addr","haddr","i_addr"].forEach(function(id){var a=document.getElementById(id);if(!a)return;a.setAttribute("autocomplete","off");var box=document.createElement("div");box.className="bbsug";box.hidden=true;var par=a.parentNode;if(getComputedStyle(par).position==="static")par.style.position="relative";par.insertBefore(box,a.nextSibling);var tm=null,seq=0,skip=false,cur=-1;function hide(){box.hidden=true;box.innerHTML="";cur=-1}function pick(v){skip=true;a.value=v;hide();["input","change","blur"].forEach(function(e){a.dispatchEvent(new Event(e,{bubbles:e!=="blur"}))});skip=false}function show(L){box.innerHTML="";cur=-1;if(!L.length){hide();return}box.style.top=(a.offsetTop+a.offsetHeight)+"px";box.style.left=a.offsetLeft+"px";box.style.right="auto";box.style.width=a.offsetWidth+"px";L.forEach(function(o){var b=document.createElement("button");b.type="button";var t=document.createElement("b");t.textContent=o.line;var c=document.createElement("span");c.textContent=o.city;b.appendChild(t);b.appendChild(c);b.addEventListener("mousedown",function(e){e.preventDefault();pick(o.full)});box.appendChild(b)});var f=document.createElement("i");f.textContent="San Diego County public records. Not listed? Keep typing the full address.";box.appendChild(f);box.hidden=false}async function go(){var v=a.value.split(",")[0].toUpperCase().replace(/[^A-Z0-9 ]/g," ").trim(),m=v.match(/^(\d{1,6})\s+(.+)$/);if(!m||a.value.indexOf(",")>-1){hide();return}var t=m[2].split(/\s+/);if(t.length>1&&/^(N|S|E|W)$/.test(t[0]))t=t.slice(1);if(t.length>1&&SUF.test(t[t.length-1]))t=t.slice(0,-1);var name=t.join(" ");if(name.length<2){hide();return}var my=++seq;try{var r=await fetch(U,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({where:"SITUS_ADDRESS = "+m[1]+" AND SITUS_STREET LIKE '"+name+"%'",outFields:"SITUS_ADDRESS,SITUS_PRE_DIR,SITUS_STREET,SITUS_SUFFIX,SITUS_COMMUNITY,SITUS_ZIP,SITUS_JURIS",returnGeometry:"false",resultRecordCount:"40",f:"json"})});var j=await r.json();if(my!==seq)return;var seen={},L=[];(j.features||[]).forEach(function(f){var x=f.attributes,line=[x.SITUS_ADDRESS,String(x.SITUS_PRE_DIR||"").trim(),tc(x.SITUS_STREET),tc(x.SITUS_SUFFIX)].filter(Boolean).join(" "),city=tc(x.SITUS_COMMUNITY)||J[String(x.SITUS_JURIS||"").trim()]||"San Diego County",zip=String(x.SITUS_ZIP||"").trim().slice(0,5);var k=line+"|"+city;if(seen[k]||L.length>=7)return;seen[k]=1;L.push({line:line,city:city+", CA"+(zip?" "+zip:""),full:line+", "+city+", CA"+(zip?" "+zip:"")})});show(L)}catch(e){hide()}}a.addEventListener("input",function(){if(skip)return;clearTimeout(tm);tm=setTimeout(go,220)});a.addEventListener("blur",function(){setTimeout(hide,160)});a.addEventListener("keydown",function(e){var B=box.querySelectorAll("button");if(box.hidden||!B.length)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();cur=(cur+(e.key==="ArrowDown"?1:-1)+B.length)%B.length;[].forEach.call(B,function(b,i){b.classList.toggle("on",i===cur)})}else if(e.key==="Enter"&&cur>-1){e.preventDefault();B[cur].dispatchEvent(new Event("mousedown"))}else if(e.key==="Escape"){hide()}})})})();</script><div id="bbgate" role="dialog" aria-modal="true" aria-labelledby="gh"><div class="gbox"><img src="../images/logo-white.svg" alt="Bailey &amp; Brooks" width="2740" height="582"><h2 id="gh">Welcome to Bailey &amp; Brooks</h2><p class="g1">Home Of The 1% Commission&trade;</p><p class="g2">What brings you here today?</p><div class="gbtns"><button type="button" data-side="res">Residential<small>Homes, condos, apartments</small></button><button type="button" data-side="com">Commercial<small>Industrial, office, retail and more</small></button></div></div></div><script>(function(){var d=document.documentElement,M={res:["r","Home"],com:["c","Commercial"]};function apply(s){[].forEach.call(document.querySelectorAll("#mode input[name=mode],#kind input[name=kind]"),function(i){if(M[s].indexOf(i.value)>-1&&!i.checked){i.checked=true;i.dispatchEvent(new Event("change",{bubbles:true}))}})}function set(s){try{localStorage.setItem("bb-side",s)}catch(e){}d.setAttribute("data-side",s);d.classList.remove("gate");apply(s)}[].forEach.call(document.querySelectorAll("#bbgate button"),function(b){b.addEventListener("click",function(){set(b.getAttribute("data-side"))})});var s=d.getAttribute("data-side");if(s)apply(s)})();</script></body>
+</html>
