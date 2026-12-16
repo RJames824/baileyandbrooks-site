@@ -88,6 +88,7 @@ table{width:100%;border-collapse:collapse;font-size:16.5px}
 .money tr.big td{font-size:21px;border-bottom:0;padding-top:14px;font-weight:800}
 .money tr.big td:last-child{color:var(--green)}
 .money tr.neg td:last-child{color:#7a1b1b}
+.okt{display:flex;gap:11px;align-items:flex-start;margin-top:16px;font-size:14.5px;line-height:1.45;color:var(--soft);cursor:pointer}.okt input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#111214;cursor:pointer}.okt b{color:var(--ink)}.okt a{color:inherit;text-decoration:underline}
 .small{font-size:14.5px;color:var(--soft);margin-top:10px;line-height:1.45}
 .comps th{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--soft);padding-bottom:6px}
 .comps td{padding:5px 8px 5px 0}
@@ -427,6 +428,7 @@ section.dk .step .get b{color:#2f6b00}
 <div><label class="f" for="w_email">Email</label><input type="text" id="w_email" name="email" inputmode="email" autocomplete="email"></div>
 <div><label class="f" for="w_phone">Cell</label><input type="text" id="w_phone" name="phone" inputmode="tel" autocomplete="tel"></div>
 </div>
+<label class="okt" for="w_textok"><input type="checkbox" id="w_textok" name="okay-to-text" value="Yes"><span><b>Okay to text me</b> at the cell number above. Texts are about my own real estate matters, not ads. Message frequency varies. Message and data rates may apply. Reply STOP to stop or HELP for help. Not required to work with Bailey &amp; Brooks. See the <a href="../terms/">Terms</a> and <a href="../privacy/">Privacy Policy</a>.</span></label>
 <p class="small" id="whonote"><span class="req" aria-hidden="true">*</span> Your first name and one way to reach you. Email or cell, your choice.</p>
 <label class="f" for="w_notes">Anything else? <span>optional</span></label><textarea class="short" id="w_notes" name="notes"></textarea>
 
