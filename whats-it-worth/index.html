@@ -468,7 +468,7 @@ d.addEventListener('change',sync);sync();
  $('kn2').addEventListener('click',function(e){e.preventDefault();set(val('kind')==='Home')});
 })();
 window.BBAFTER=function(){
- var lease=val('need')==='Lease out my property',f=d.querySelector('form.pane');if(!f)return;
+ var f=d.querySelector('form.pane');if(!f)return;
  var p=d.createElement('div');p.className='pane';
  p.innerHTML='<div class="n">Sent</div><h2>Got it. I have your property.</h2>'+
   '<p style="font-size:18px;line-height:1.5;margin:10px 0 0">I pull the real numbers and send you a price and your net, usually within two business days.</p>'+
@@ -479,7 +479,7 @@ window.BBAFTER=function(){
   '<a class="btn slant" id="aft_go"></a> <a id="aft_home" style="margin-left:18px;font-weight:700;color:#111214"></a></div>';
  f.parentNode.replaceChild(p,f);
  var go=d.getElementById('aft_go'),hm=d.getElementById('aft_home');
- go.textContent=lease?'Try Leasing Out Your Property':'Try Selling Your Property';go.href=d.getElementById(lease?'lk_lease':'lk_sell').href;
+ go.textContent='Try Selling Your Property';go.href=d.getElementById('lk_sell').href;
  hm.textContent='Back to Bailey & Brooks';hm.href=d.getElementById('lk_home').href;
  window.scrollTo(0,0);
 };

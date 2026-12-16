@@ -419,7 +419,6 @@ section.dk .step .get b{color:#2f6b00}
 <h3 class="sec">4. Budget and timing</h3>
 <div class="grp on" id="g_buy"><div id="g_pcom" hidden><label class="f" for="w_budget">Budget <span>a range is fine</span></label><input type="text" id="w_budget" name="budget" style="max-width:320px"></div><div id="g_phome"><label class="f">Price range <span>tap more than one to widen it</span></label><div class="chips"><label><input type="checkbox" name="price" value="Under $600K"><span>Under $600K</span></label><label><input type="checkbox" name="price" value="$600K to $800K"><span>$600K to $800K</span></label><label><input type="checkbox" name="price" value="$800K to $1M"><span>$800K to $1M</span></label><label><input type="checkbox" name="price" value="$1M to $1.5M"><span>$1M to $1.5M</span></label><label><input type="checkbox" name="price" value="$1.5M to $2M"><span>$1.5M to $2M</span></label><label><input type="checkbox" name="price" value="$2M+"><span>$2M+</span></label><label><input type="checkbox" name="price" value="Not sure yet"><span>Not sure yet</span></label></div></div>
 <label class="f">How would you pay? <span>optional. No paperwork needed yet</span></label><div class="chips"><label><input type="radio" name="paying" value="Loan"><span>Loan</span></label><label><input type="radio" name="paying" value="Cash"><span>Cash</span></label><label><input type="radio" name="paying" value="Not sure yet"><span>Not sure yet</span></label></div></div>
-<div class="grp" id="g_rent"><label class="f" for="w_rent">Monthly rent you want to stay under</label><input type="text" id="w_rent" name="monthly-rent" inputmode="numeric" style="max-width:320px"></div>
 <label class="f">When?</label><div class="chips"><label><input type="radio" name="timing" value="As soon as I find it"><span>As soon as I find it</span></label><label><input type="radio" name="timing" value="1 to 3 months"><span>1 to 3 months</span></label><label><input type="radio" name="timing" value="3 to 6 months"><span>3 to 6 months</span></label><label><input type="radio" name="timing" value="Just looking for now"><span>Just looking for now</span></label></div>
 
 <h3 class="sec" id="h5">5. Where do I send them?</h3>
@@ -475,7 +474,7 @@ function val(n){var e=d.querySelector('input[name="'+n+'"]:checked');return e?e.
 function sync(){
  var buy=val('looking-to')==='Buy',home=val('kind')==='Home';
  $('g_home').classList.toggle('on',home);$('g_com').classList.toggle('on',!home);
- $('g_buy').classList.toggle('on',buy);$('g_rent').classList.toggle('on',!buy);
+ $('g_buy').classList.toggle('on',buy);
  $('g_pcom').hidden=home;$('g_phome').hidden=!home;
 }
 d.addEventListener('change',sync);sync();
@@ -489,10 +488,10 @@ d.addEventListener('change',sync);sync();
 function saveSearch(){try{
  var g=function(n){return [].slice.call(d.querySelectorAll('input[name="'+n+'"]:checked')).map(function(e){return e.value})};
  var t=function(n){var e=d.querySelector('[name="'+n+'"]');return e?String(e.value||'').trim():''};
- localStorage.setItem('bb_search',JSON.stringify({at:Date.now(),buy:val('looking-to')==='Buy',home:val('kind')==='Home',areas:g('areas'),other:t('other-areas'),homeType:g('home-type'),beds:val('beds'),baths:val('baths'),must:g('must-haves'),ctype:g('commercial-type'),size:t('size'),price:g('price'),paying:val('paying'),rent:t('monthly-rent'),timing:val('timing')}));
+ localStorage.setItem('bb_search',JSON.stringify({at:Date.now(),buy:val('looking-to')==='Buy',home:val('kind')==='Home',areas:g('areas'),other:t('other-areas'),homeType:g('home-type'),beds:val('beds'),baths:val('baths'),must:g('must-haves'),ctype:g('commercial-type'),size:t('size'),price:g('price'),paying:val('paying'),timing:val('timing')}));
 }catch(e){}}
 window.BBAFTER=function(){
- var buy=val('looking-to')!=='Rent',f=d.querySelector('form.pane');if(!f)return;
+ var f=d.querySelector('form.pane');if(!f)return;
  var p=d.createElement('div');p.className='pane';
  p.innerHTML='<div class="n">Sent</div><h2>Got it. I have your search.</h2>'+
   '<p style="font-size:18px;line-height:1.5;margin:10px 0 0">I send you a first set that fits what you tapped, usually within a day.</p>'+
@@ -503,7 +502,7 @@ window.BBAFTER=function(){
   '<a class="btn slant" id="aft_go"></a> <a id="aft_home" style="margin-left:18px;font-weight:700;color:#111214"></a></div>';
  f.parentNode.replaceChild(p,f);
  var go=d.getElementById('aft_go'),hm=d.getElementById('aft_home');
- go.textContent=buy?'Try Buying One You Like':'Try Leasing One You Like';go.href=d.getElementById(buy?'lk_buy':'lk_lease').href;
+ go.textContent='Try Buying One You Like';go.href=d.getElementById('lk_buy').href;
  hm.textContent='Back to Bailey & Brooks';hm.href=d.getElementById('lk_home').href;
  window.scrollTo(0,0);
 };
@@ -519,7 +518,6 @@ $('wish').addEventListener('submit',function(e){e.preventDefault();
   var buy=val('looking-to')==='Buy',home=val('kind')==='Home';
   var skip={'form-name':1,'bot-field':1};
   if(home){skip['commercial-type']=1;skip['size']=1;skip['use']=1;skip['commercial-must-haves']=1;skip['budget']=1}else{skip['home-type']=1;skip['beds']=1;skip['baths']=1;skip['must-haves']=1;skip['price']=1}
-  if(buy){skip['monthly-rent']=1}else{skip['price']=1;skip['paying']=1}
   var F=new FormData($('wish')),m={},order=[];
   F.forEach(function(v,k){if(skip[k]||!String(v).trim())return;if(!(k in m)){m[k]=[];order.push(k)}m[k].push(v)});
   var ans={};order.forEach(function(k){ans[k]=m[k].join(', ')});saveSearch();BB.send('wishlist',ans,['Got it. I have your search.','I send you a first set that fits what you tapped, usually within a day.']);}
@@ -528,7 +526,7 @@ if(BB.fileId){BB.file('id, kind, commercial, clients(first_name,email,phone)').t
  if(x.signin){BB.panel('Sign in first','This search belongs to your page. Sign in there, then tap the button again.','Go to my page',BB.HOME);return;}
  if(x.none){BB.panel('That link did not work','Open your page and tap the button again.','Go to my page',BB.HOME);return;}
  var c=x.f.clients||{};$('w_name').value=c.first_name||'Client';$('w_email').value=c.email||'';$('w_phone').value=c.phone||'';
- var pick=function(n,v){var e=d.querySelector('input[name="'+n+'"][value="'+v+'"]');if(e)e.checked=true;};pick('looking-to',x.f.kind==='lease'?'Rent':'Buy');pick('kind',x.f.commercial?'Commercial':'Home');sync();
+ var pick=function(n,v){var e=d.querySelector('input[name="'+n+'"][value="'+v+'"]');if(e)e.checked=true;};pick('looking-to','Buy');pick('kind',x.f.commercial?'Commercial':'Home');sync();
  $('who').style.display='none';$('whonote').style.display='none';$('h5').textContent='5. Anything else?';});}
 })();
 </script>

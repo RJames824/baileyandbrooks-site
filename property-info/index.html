@@ -372,7 +372,7 @@ section.dk .step .get b{color:#2f6b00}
 <header class="top" style="background:#f5f5f7;padding-bottom:clamp(30px,3.6vw,52px)"><div class="inner">
 <div class="eyebrow">Bailey &amp; Brooks &nbsp;&middot;&nbsp; Commercial &nbsp;&middot;&nbsp; About Three Minutes</div>
 <h1>Tell me about <em>the property.</em></h1>
-<p class="sub">This is what I use to write the flyer and answer the first questions every buyer and tenant asks. <b>Skip anything you do not know.</b></p>
+<p class="sub">This is what I use to write the flyer and answer the first questions every buyer asks. <b>Skip anything you do not know.</b></p>
 <div class="safe"><span>Rough numbers are fine</span><span>No codes or account numbers</span><span>Change anything later</span></div>
 </div></header>
 
@@ -393,7 +393,6 @@ section.dk .step .get b{color:#2f6b00}
 <div data-t="Industrial|Flex R&amp;D|Office|Retail|Multi-Family|Specialty"><label class="f" for="p_bsf">Building size <span>square feet, rough is fine</span></label><input type="text" id="p_bsf" name="building-size"></div>
 <div><label class="f" for="p_land">Land size <span>acres or square feet</span></label><input type="text" id="p_land" name="land-size"></div>
 </div>
-<div class="grp" id="g_space"><label class="f" for="p_avail">How much is for lease? <span>the whole building, or how many square feet</span></label><input type="text" id="p_avail" name="space-for-lease"></div>
 
 <h3 class="sec" data-t="Industrial|Flex R&amp;D|Office|Retail|Multi-Family|Specialty">The building</h3>
 <div class="row" data-t="Multi-Family">
@@ -428,22 +427,12 @@ section.dk .step .get b{color:#2f6b00}
 <div data-t="Industrial|Flex R&amp;D|Office|Retail|Multi-Family|Specialty"><label class="f" for="p_hvac">Heating and air <span>age or last replaced</span></label><input type="text" id="p_hvac" name="hvac"></div>
 </div>
 <label class="f">Do you have an environmental report? <span>a Phase I or similar</span></label><div class="chips"><label><input type="radio" name="environmental-report" value="Yes"><span>Yes</span></label><label><input type="radio" name="environmental-report" value="No"><span>No</span></label><label><input type="radio" name="environmental-report" value="Not sure"><span>Not sure</span></label></div>
-<label class="f" for="p_issues">Anything a buyer or tenant will find that I should know first? <span>optional</span></label><textarea class="short" id="p_issues" name="known-issues"></textarea>
+<label class="f" for="p_issues">Anything a buyer will find that I should know first? <span>optional</span></label><textarea class="short" id="p_issues" name="known-issues"></textarea>
 
 <div class="grp" id="g_sale">
 <h3 class="sec">Price and timing</h3>
 <label class="f" for="p_price">Do you have a price in mind? <span>optional. I bring you the comps either way</span></label><input type="text" id="p_price" name="price-in-mind" style="max-width:320px">
 <label class="f">Would you stay as a tenant after the sale?</label><div class="chips"><label><input type="radio" name="leaseback" value="No"><span>No</span></label><label><input type="radio" name="leaseback" value="Yes, short term"><span>Yes, short term</span></label><label><input type="radio" name="leaseback" value="Yes, long term"><span>Yes, long term</span></label></div>
-</div>
-<div class="grp" id="g_lease">
-<h3 class="sec">Your lease terms</h3>
-<div class="row">
-<div><label class="f" for="p_rent">Rent you want <span>per month or per square foot</span></label><input type="text" id="p_rent" name="asking-rent"></div>
-<div><label class="f" for="p_date">When is it available?</label><input type="text" id="p_date" name="available-date"></div>
-</div>
-<label class="f">Who pays the building expenses?</label><div class="chips"><label><input type="radio" name="lease-type" value="Tenant pays them (net)"><span>Tenant pays them (net)</span></label><label><input type="radio" name="lease-type" value="They are in the rent (gross)"><span>They are in the rent (gross)</span></label><label><input type="radio" name="lease-type" value="Not sure"><span>Not sure</span></label></div>
-<label class="f">Lease length you want</label><div class="chips"><label><input type="radio" name="term-wanted" value="1 to 2 years"><span>1 to 2 years</span></label><label><input type="radio" name="term-wanted" value="3 years"><span>3 years</span></label><label><input type="radio" name="term-wanted" value="5 years"><span>5 years</span></label><label><input type="radio" name="term-wanted" value="Longer"><span>Longer</span></label><label><input type="radio" name="term-wanted" value="Open to offers"><span>Open to offers</span></label></div>
-<label class="f">Would you pay for improvements for the right tenant?</label><div class="chips"><label><input type="radio" name="improvements" value="Yes"><span>Yes</span></label><label><input type="radio" name="improvements" value="No"><span>No</span></label><label><input type="radio" name="improvements" value="Depends on the deal"><span>Depends on the deal</span></label></div>
 </div>
 
 <h3 class="sec">Tours</h3>
@@ -495,13 +484,11 @@ var BB=(function(){
 var d=document;function $(i){return d.getElementById(i)}
 function val(n){var e=d.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
 function collect(id,skip){var F=new FormData($(id)),m={},order=[];F.forEach(function(v,k){if(skip[k]||!String(v).trim())return;if(!(k in m)){m[k]=[];order.push(k)}m[k].push(v)});var ans={};order.forEach(function(k){ans[k]=m[k].join(', ')});return {ans:ans,n:order.length};}
-var lease=false;
 function fit(){var t=val('property-type');$('prest').hidden=!t;$('ppick').hidden=!!t;[].forEach.call(d.querySelectorAll('[data-t]'),function(el){var on=!!t&&el.getAttribute('data-t').split('|').indexOf(t)>-1;el.classList.toggle('off',!on);[].forEach.call(el.querySelectorAll('input,textarea,select'),function(i){i.disabled=!on;});});}
-function sync(){fit();$('g_ten').classList.toggle('on',val('occupied-by')==='A tenant or tenants');$('g_sale').classList.toggle('on',!lease);$('g_lease').classList.toggle('on',lease);$('g_space').classList.toggle('on',lease);}
+function sync(){fit();$('g_ten').classList.toggle('on',val('occupied-by')==='A tenant or tenants');}
 d.addEventListener('change',sync);sync();
 $('pinfo').addEventListener('submit',function(e){e.preventDefault();
  var skip={'bot-field':1};if(val('occupied-by')!=='A tenant or tenants')skip['leases-end']=1;
- if(lease){skip['price-in-mind']=1;skip['leaseback']=1}else{skip['asking-rent']=1;skip['available-date']=1;skip['lease-type']=1;skip['term-wanted']=1;skip['improvements']=1;skip['space-for-lease']=1}
  var c=collect('pinfo',skip);
  if(!val('property-type')){$('e_all').textContent='Pick the type of property first.';return}
  if(c.n<3){$('e_all').textContent='Fill in at least a couple of answers before you send it.';return}
@@ -512,8 +499,8 @@ $('pinfo').style.visibility='hidden';
 BB.file('id, kind, property_address, clients(first_name,last_name)').then(function(x){
  if(x.signin){BB.panel('Sign in first','This form belongs to your page. Sign in there, then tap the button again.','Go to my page',BB.HOME);return;}
  if(x.none){BB.panel('That link did not work','Open your page and tap the button again.','Go to my page',BB.HOME);return;}
- var c=x.f.clients||{},nm=((c.first_name||'')+' '+(c.last_name||'')).trim();lease=x.f.kind==='lease_out';
- $('pfor').textContent=nm?('Prepared for '+nm):'Your property';$('paddr').textContent=x.f.property_address||(lease?'About the space':'About the property');$('pprop').value=x.f.property_address||'';
+ var c=x.f.clients||{},nm=((c.first_name||'')+' '+(c.last_name||'')).trim();
+ $('pfor').textContent=nm?('Prepared for '+nm):'Your property';$('paddr').textContent=x.f.property_address||'About the property';$('pprop').value=x.f.property_address||'';
  sync();$('pinfo').style.visibility='';
  if(x.f.property_address&&window.BBLOOK)BBLOOK.find(x.f.property_address).then(function(r){if(!r)return;var land=r.lot?(BBLOOK.num(r.lot)+' sq ft'):(r.acres?(r.acres+' acres'):'');if(land&&!$('p_land').value)$('p_land').value=land;
   var t=['Parcel '+r.apn];if(land)t.push('land '+land);$('prect').textContent=t.join(', ')+'. Change anything below that is wrong.';$('prec').hidden=false;$('prech').value=t.join(', ');$('papn').value=r.apn;});});
