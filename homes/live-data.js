@@ -60,7 +60,11 @@ window.BB_FULL=function(l){
       l.Features=f; l.full=true; return l});
 };
 
-function loadSnap(id){
+function loadSnap(id,tries){
+  tries=tries==null?2:tries;
+  return loadSnap1(id).catch(function(e){if(tries<=0)throw e;return new Promise(function(r){setTimeout(r,1500)}).then(function(){return loadSnap(id,tries-1)})});
+}
+function loadSnap1(id){
   return get("listings_snapshot?select=body&id=eq."+id,{Accept:"application/vnd.pgrst.object+json"})
     .then(function(r){return r.json()}).then(function(o){var b=o.body||{},c=b.cols||[];
       var rows=(b.rows||[]).map(function(a){var r={};for(var k=0;k<c.length;k++)r[c[k]]=a[k];return r});
