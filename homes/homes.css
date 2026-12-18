@@ -176,7 +176,7 @@ body .split>section.listcol{padding:16px var(--pad) 40px}
 body .form label.tx{flex-direction:row;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:#111214}
 body .form label.tx input{width:20px;height:20px;padding:0;accent-color:#111214}
 .form .err{color:#b00020;font-weight:700;margin-top:8px;min-height:0}
-.fbar select.loc{border-color:#111214;font-size:16px;padding:11px 8px;flex:1 1 0;min-width:150px}
+.fbar select.loc{border-color:#111214;font-size:16px;padding:11px 8px;flex:1 1 0;min-width:120px}
 @media(max-width:700px){.fbar select.loc{flex:1 1 100%}}
 .more label.qx{flex-basis:100%;max-width:420px}
 .more label.qx input{width:100%}
