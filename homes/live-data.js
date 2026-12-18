@@ -31,9 +31,9 @@ function inArea(r){return r.latitude!=null&&r.longitude!=null&&r.latitude>32.4&&
 function toUi(r){
   var st=r.status==="ActiveUnderContract"?"Active Under Contract":r.status;
   return {
-    ListingKey:r.listing_key, ListingId:r.listing_id, StandardStatus:st,
+    ListingKey:r.listing_id, ListingId:r.listing_id, StandardStatus:st,
     PropertyType:r.property_type, PropertySubType:subtype(r), RawSubType:r.property_sub_type,
-    UnparsedAddress:addr(r), City:r.city||"", StateOrProvince:"CA", PostalCode:r.postal_code||"",
+    UnparsedAddress:addr(r), City:r.city||"", County:r.county||"", StateOrProvince:"CA", PostalCode:r.postal_code||"",
     Latitude:inArea(r)?r.latitude:null, Longitude:inArea(r)?r.longitude:null,
     ListPrice:+r.list_price||0, OriginalListPrice:+(r.original_list_price||r.list_price)||0,
     ClosePrice:+r.close_price||0, CloseDate:r.close_date,
@@ -49,7 +49,7 @@ function toUi(r){
 
 window.BB_FULL=function(l){
   if(l.full)return Promise.resolve(l);
-  return get("listings?listing_key=eq."+encodeURIComponent(l.ListingKey)+"&select=public_remarks,photos,idx_contact_info,co_list_agent,co_list_office,virtual_tour,pool,view,subdivision,api_modified")
+  return get("listings?listing_id=eq."+encodeURIComponent(l.ListingId)+"&select=public_remarks,photos,idx_contact_info,co_list_agent,co_list_office,virtual_tour,pool,view,subdivision,api_modified")
     .then(function(r){return r.json()}).then(function(a){var r=a[0]||{};
       l.PublicRemarks=r.public_remarks||"";
       l.Photos=(r.photos&&r.photos.length)?r.photos:l.Photos;
@@ -60,8 +60,8 @@ window.BB_FULL=function(l){
       l.Features=f; l.full=true; return l});
 };
 
-function loadAll(){
-  return get("listings_snapshot?select=body&id=eq.1",{Accept:"application/vnd.pgrst.object+json"})
+function loadSnap(id){
+  return get("listings_snapshot?select=body&id=eq."+id,{Accept:"application/vnd.pgrst.object+json"})
     .then(function(r){return r.json()}).then(function(o){var b=o.body||{},c=b.cols||[];
       var rows=(b.rows||[]).map(function(a){var r={};for(var k=0;k<c.length;k++)r[c[k]]=a[k];return r});
       return {rows:rows,asof:b.asof}});
@@ -70,10 +70,13 @@ function loadAll(){
 function show(msg){var e=document.getElementById("cnt");if(e)e.textContent=msg}
 function start(){
   show("Loading homes...");
-  loadAll().then(function(d){
-    var rows=d.rows,asof=d.asof;
-    window.BB_SAMPLE_LISTINGS=rows.map(toUi);
-    window.BB_AS_OF=asof?new Date(asof):new Date();
+  var sold=loadSnap(2), started=false, soldRows=null;
+  sold.then(function(d){soldRows=d.rows.map(toUi);if(started&&window.BB_ADD)window.BB_ADD(soldRows)}).catch(function(e){if(window.console)console.error(e)});
+  loadSnap(1).then(function(d){
+    window.BB_SAMPLE_LISTINGS=d.rows.map(toUi).concat(soldRows||[]);
+    window.BB_SOLD_READY=!!soldRows;
+    window.BB_AS_OF=d.asof?new Date(d.asof):new Date();
+    started=true;
     window.BB_START();
   }).catch(function(e){show("Homes could not load. Please refresh the page.");if(window.console)console.error(e)});
 }

@@ -172,3 +172,7 @@ body .split>section.listcol{padding:16px var(--pad) 40px}
 .dp{isolation:isolate}
 .lc{padding:0!important;box-shadow:none}
 .lc:hover,.lc.hot{box-shadow:0 10px 26px rgba(17,18,20,.14)}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+body .form label.tx{flex-direction:row;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:#111214}
+body .form label.tx input{width:20px;height:20px;padding:0;accent-color:#111214}
+.form .err{color:#b00020;font-weight:700;margin-top:8px;min-height:0}
