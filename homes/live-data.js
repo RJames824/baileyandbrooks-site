@@ -11,8 +11,23 @@ function get(path,extra){return fetch(SB+path,{headers:hdr(extra)}).then(functio
 function subtype(r){
   var t=r.property_type||"",s=(r.property_sub_type||"").toLowerCase();
   if(t==="Land")return "Land";
-  if(t==="Commercial Sale"||t==="Business Opportunity")return "Commercial";
-  if(t==="Residential Income")return "Multi-Family";
+  if(t==="Business Opportunity")return "Business";
+  if(t==="Commercial Sale"){
+    if(/industrial|warehouse/.test(s))return "Industrial";
+    if(/office/.test(s))return "Office";
+    if(/retail/.test(s))return "Retail";
+    if(/mixed|commercial\/residential/.test(s))return "Mixed Use";
+    if(/multi|apartment/.test(s))return "Multi-Family 5+";
+    if(/business/.test(s))return "Business";
+    if(/hotel|motel/.test(s))return "Hotel";
+    if(/unimproved|agricult|ranch/.test(s))return "Land";
+    return "Other Commercial";
+  }
+  if(t==="Residential Income"){
+    if(/apartment/.test(s))return "Multi-Family 5+";
+    if(/commercial\/residential/.test(s))return "Mixed Use";
+    return "Multi-Family";
+  }
   if(t==="Manufactured In Park")return "Manufactured Home";
   if(/condo|cooperative|stock/.test(s))return "Condo";
   if(/town/.test(s))return "Townhouse";

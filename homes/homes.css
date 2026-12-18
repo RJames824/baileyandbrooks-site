@@ -180,3 +180,11 @@ body .form label.tx input{width:20px;height:20px;padding:0;accent-color:#111214}
 @media(max-width:700px){.fbar select.loc{flex:1 1 100%}}
 .more label.qx{flex-basis:100%;max-width:420px}
 .more label.qx input{width:100%}
+.more .twrap{flex-basis:100%}
+.tgrp{display:flex;flex-direction:column;gap:10px}
+.trow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.trow .tl{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#4c5142;min-width:112px}
+.trow[hidden]{display:none!important}
+.fbar select.pt{border-color:#111214}
+.hid{display:none!important}
+body .more label.qx input{width:100%;font-size:16px;padding:9px 10px;border:2px solid #d9d9de;border-radius:12px;background:#fff;box-sizing:border-box}
