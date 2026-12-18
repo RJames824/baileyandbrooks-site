@@ -50,12 +50,13 @@ function scene(l,k){if(l.Photos&&l.Photos[k])return l.Photos[k];if(k===0&&l.Phot
  return photoCache[key]=url(svgWrap(inner,sky))}
 function url(s){return "data:image/svg+xml;utf8,"+encodeURIComponent(s).replace(/'/g,"%27")}
 /* state */
-var S={q:"",status:"sale",pmin:0,pmax:0,beds:0,baths:0,types:[],sqft:0,lot:0,year:0,hoa:0,gar:0,oh:false,red:false,dom:0,sort:"new",page:1,favOnly:false,byMap:false};
+var S={q:"",county:"",city:"",status:"sale",pmin:0,pmax:0,beds:0,baths:0,types:[],sqft:0,lot:0,year:0,hoa:0,gar:0,oh:false,red:false,dom:0,sort:"new",page:1,favOnly:false,byMap:false};
 var favs=store.get("bb_favs",[]);var saves=store.get("bb_saves",[]);
 var map,layer,markers={},mapReady=false,moving=false;
 var PR=[100000,200000,300000,400000,500000,600000,700000,800000,900000,1000000,1250000,1500000,2000000,3000000,5000000,10000000];
 function opts(sel,list,fmt,any){sel.innerHTML="<option value='0'>"+any+"</option>"+list.map(function(v){return "<option value='"+v+"'>"+fmt(v)+"</option>"}).join("")}
-function matchQ(l){if(!S.q.trim())return true;var terms=S.q.toLowerCase().split(/[,;]+/).map(function(s){return s.trim()}).filter(Boolean);var hay=(l.UnparsedAddress+" "+l.City+" "+l.PostalCode+" "+l.ListingId+" ca").toLowerCase();var cty=(l.County||"").toLowerCase()+" county";return terms.some(function(t){return t==="ca"||(/ county$/.test(t)?t===cty:hay.indexOf(t)>-1)})}
+var CITIES={"San Diego": ["Alpine", "Bonsall", "Carlsbad", "Chula Vista", "Coronado", "Del Mar", "El Cajon", "Encinitas", "Escondido", "Fallbrook", "Imperial Beach", "La Mesa", "Lakeside", "Lemon Grove", "National City", "Oceanside", "Poway", "Ramona", "Rancho Santa Fe", "San Diego", "San Marcos", "Santee", "Solana Beach", "Spring Valley", "Valley Center", "Vista"], "Riverside": ["Banning", "Beaumont", "Blythe", "Calimesa", "Canyon Lake", "Cathedral City", "Coachella", "Corona", "Desert Hot Springs", "Eastvale", "Hemet", "Indian Wells", "Indio", "Jurupa Valley", "La Quinta", "Lake Elsinore", "Menifee", "Moreno Valley", "Murrieta", "Norco", "Palm Desert", "Palm Springs", "Perris", "Rancho Mirage", "Riverside", "San Jacinto", "Temecula", "Wildomar", "Winchester"]};
+function matchQ(l){if(S.county&&l.County!==S.county)return false;if(S.city&&l.City.toLowerCase()!==S.city.toLowerCase())return false;if(!S.q.trim())return true;var terms=S.q.toLowerCase().split(/[,;]+/).map(function(s){return s.trim()}).filter(Boolean);var hay=(l.UnparsedAddress+" "+l.City+" "+l.PostalCode+" "+l.ListingId+" ca").toLowerCase();var cty=(l.County||"").toLowerCase()+" county";return terms.some(function(t){return t==="ca"||(/ county$/.test(t)?t===cty:hay.indexOf(t)>-1)})}
 function pass(l,ignoreStatus){
  if(!ignoreStatus){if(S.status==="sale"&&(l.sold||l.pend))return false;if(S.status==="pend"&&!l.pend)return false;if(S.status==="sold"&&!l.sold)return false}
  if(!matchQ(l))return false;var p=l.shown;if(S.pmin&&p<S.pmin)return false;if(S.pmax&&p>S.pmax)return false;
@@ -94,7 +95,7 @@ function hotCard(id,on){var c=$(".lc[data-id='"+id+"']",$("#cards"));if(c)c.clas
 function stats(){
  var base=L.filter(function(l){return pass(l,true)&&!S.favOnly||false});
  var act=base.filter(function(l){return !l.sold&&!l.pend}),sold=base.filter(function(l){return l.sold&&l.closeAge<=90}),pend=base.filter(function(l){return l.pend});
- var area=(S.q.trim()||"San Diego and Riverside counties");
+ var area=(S.city||(S.county?S.county+" County":"")||S.q.trim()||"San Diego and Riverside counties");
  var mp=median(act.map(function(l){return l.shown})),ms2=median(sold.map(function(l){return l.shown})),ppa=median(act.filter(function(l){return l.ppsf}).map(function(l){return l.ppsf})),pps=median(sold.filter(function(l){return l.ppsf}).map(function(l){return l.ppsf}));
  var ratio=mean(sold.map(function(l){return l.ClosePrice/l.OriginalListPrice}))*100;var ratio2=mean(sold.map(function(l){return l.ClosePrice/l.ListPrice}))*100;
  var dom=mean(sold.map(function(l){return l.DaysOnMarket}));var mos=sold.length?(act.length/(sold.length/3)):0;
@@ -163,17 +164,18 @@ function bindD(l){
  cs.forEach(function(k){var e=$("#"+k);if(e)e.addEventListener("input",recalc)});recalc();
  if(LL&&$("#mm")){setTimeout(function(){dmap=LL.map("mm",{scrollWheelZoom:false}).setView([l.Latitude,l.Longitude],14);LL.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap contributors"}).addTo(dmap);LL.marker([l.Latitude,l.Longitude],{icon:LL.divIcon({className:"",html:"<span class='pin'>"+short(l.shown)+"</span>",iconSize:[0,0]})}).addTo(dmap)},120)}}
 /* controls */
-function readControls(){S.q=$("#q").value;S.status=$("#st").value;S.pmin=+$("#pmin").value;S.pmax=+$("#pmax").value;S.beds=+$("#bd").value;S.baths=+$("#ba").value;S.sort=$("#so").value;
+function fillCities(){var c=$("#cty").value,cur=$("#cit").value,list=c?CITIES[c]:CITIES["San Diego"].concat(CITIES["Riverside"]).sort();$("#cit").innerHTML="<option value=''>All cities</option>"+list.map(function(n){return "<option"+(n===cur?" selected":"")+">"+n+"</option>"}).join("")}
+function readControls(){fillCities();S.q=$("#q").value;S.county=$("#cty").value;S.city=$("#cit").value;S.status=$("#st").value;S.pmin=+$("#pmin").value;S.pmax=+$("#pmax").value;S.beds=+$("#bd").value;S.baths=+$("#ba").value;S.sort=$("#so").value;
  S.types=$$("#types input:checked").map(function(i){return i.value});S.sqft=+$("#sq").value||0;S.lot=(+$("#lt").value||0)*43560;S.year=+$("#yb").value||0;S.hoa=$("#hoa").value===""?0:(+$("#hoa").value||0);S.gar=+$("#gr").value||0;S.oh=$("#oh").checked;S.red=$("#rd").checked;S.dom=+$("#dm").value||0;S.page=1}
-function summary(){var a=[];if(S.q)a.push(S.q);a.push({sale:"For sale",pend:"Pending",sold:"Sold",all:"All"}[S.status]);if(S.pmin||S.pmax)a.push((S.pmin?short(S.pmin):"Any")+" to "+(S.pmax?short(S.pmax):"Any"));if(S.beds)a.push(S.beds+"+ bd");if(S.types.length)a.push(S.types.join("/"));return a.join(", ")}
+function summary(){var a=[];if(S.city)a.push(S.city);else if(S.county)a.push(S.county+" County");if(S.q)a.push(S.q);a.push({sale:"For sale",pend:"Pending",sold:"Sold",all:"All"}[S.status]);if(S.pmin||S.pmax)a.push((S.pmin?short(S.pmin):"Any")+" to "+(S.pmax?short(S.pmax):"Any"));if(S.beds)a.push(S.beds+"+ bd");if(S.types.length)a.push(S.types.join("/"));return a.join(", ")}
 function wire(){
  opts($("#pmin"),PR,short,"Min price");opts($("#pmax"),PR,short,"Max price");
- var cities={};L.forEach(function(l){cities[l.City+", CA"]=1;cities[l.PostalCode]=1});$("#dl").innerHTML=Object.keys(cities).sort().map(function(c){return "<option value='"+esc(c)+"'>"}).join("");
- var ids=["q","st","pmin","pmax","bd","ba","so","sq","lt","yb","hoa","gr","oh","rd","dm"];
+ fillCities();
+ var ids=["cty","cit","q","st","pmin","pmax","bd","ba","so","sq","lt","yb","hoa","gr","oh","rd","dm"];
  ids.forEach(function(i){var e=$("#"+i);var ev=(e.tagName==="SELECT"||e.type==="checkbox")?"change":"input";e.addEventListener(ev,function(){readControls();render()})});
  $$("#types input").forEach(function(i){i.addEventListener("change",function(){readControls();render()})});
  $("#moreb").addEventListener("click",function(){var m=$("#more");m.classList.toggle("on");this.setAttribute("aria-expanded",m.classList.contains("on"));setBars()});
- $("#clear").addEventListener("click",function(){$("#q").value="";["st","pmin","pmax","bd","ba","so"].forEach(function(i){$("#"+i).selectedIndex=0});["sq","lt","yb","hoa","gr","dm"].forEach(function(i){$("#"+i).value=""});$$("#types input").forEach(function(i){i.checked=false});$("#oh").checked=false;$("#rd").checked=false;S.favOnly=false;$("#favb").classList.remove("y");readControls();render()});
+ $("#clear").addEventListener("click",function(){$("#q").value="";$("#cty").value="";fillCities();["st","pmin","pmax","bd","ba","so"].forEach(function(i){$("#"+i).selectedIndex=0});["sq","lt","yb","hoa","gr","dm"].forEach(function(i){$("#"+i).value=""});$$("#types input").forEach(function(i){i.checked=false});$("#oh").checked=false;$("#rd").checked=false;S.favOnly=false;$("#favb").classList.remove("y");readControls();render()});
  $("#loadmore").addEventListener("click",function(){S.page++;render(false)});
  $("#favb").addEventListener("click",function(){S.favOnly=!S.favOnly;this.classList.toggle("y",S.favOnly);if(S.favOnly){$("#st").value="all";}readControls();render()});
  $("#favn").textContent=favs.length;
@@ -184,10 +186,10 @@ function wire(){
  $$(".tabsm button").forEach(function(b){b.addEventListener("click",function(){var m=b.dataset.t==="map";$$(".tabsm button").forEach(function(x){x.classList.toggle("on",x===b)});$("#mapcol").classList.toggle("on",m);$("#listcol").classList.toggle("off",m);if(m&&mapReady){map.invalidateSize();render()}})});
  $("#bymap").addEventListener("change",function(){S.byMap=this.checked;render(false)});
  window.addEventListener("resize",setBars);
- function syncControls(){$("#q").value=S.q;$("#st").value=S.status;$("#pmin").value=S.pmin;$("#pmax").value=S.pmax;$("#bd").value=S.beds;$("#ba").value=S.baths;$("#so").value=S.sort;$$("#types input").forEach(function(i){i.checked=S.types.indexOf(i.value)>-1});$("#sq").value=S.sqft||"";$("#lt").value=S.lot?S.lot/43560:"";$("#yb").value=S.year||"";$("#hoa").value=S.hoa||"";$("#gr").value=S.gar||"";$("#oh").checked=S.oh;$("#rd").checked=S.red;$("#dm").value=S.dom||""}}
+ function syncControls(){$("#q").value=S.q||"";$("#cty").value=S.county||"";fillCities();$("#cit").value=S.city||"";$("#st").value=S.status;$("#pmin").value=S.pmin;$("#pmax").value=S.pmax;$("#bd").value=S.beds;$("#ba").value=S.baths;$("#so").value=S.sort;$$("#types input").forEach(function(i){i.checked=S.types.indexOf(i.value)>-1});$("#sq").value=S.sqft||"";$("#lt").value=S.lot?S.lot/43560:"";$("#yb").value=S.year||"";$("#hoa").value=S.hoa||"";$("#gr").value=S.gar||"";$("#oh").checked=S.oh;$("#rd").checked=S.red;$("#dm").value=S.dom||""}}
 function setBars(){var n=$("nav"),b=$("#fbar");var nh=n?n.offsetHeight:70;document.documentElement.style.setProperty("--navh",nh+"px");document.documentElement.style.setProperty("--barh",(b?b.offsetHeight:64)+"px");if(mapReady)map.invalidateSize()}
 function init(){wire();
- try{var qp=new URLSearchParams(location.search);if(qp.get("q"))$("#q").value=qp.get("q").slice(0,80);var st=qp.get("st");if(st&&/^(sale|pend|sold|all)$/.test(st))$("#st").value=st;var ty=qp.get("type");if(ty)$$("#types input").forEach(function(i){if(i.value===ty)i.checked=true})}catch(e){}
+ try{var qp=new URLSearchParams(location.search);var qv=(qp.get("q")||"").slice(0,80).trim();if(qv){var hit=null;["San Diego","Riverside"].forEach(function(k){CITIES[k].forEach(function(n){if(n.toLowerCase()===qv.toLowerCase())hit=[k,n]})});var cm=qv.match(/^(san diego|riverside) county$/i);if(hit){$("#cty").value=hit[0];fillCities();$("#cit").value=hit[1]}else if(cm){$("#cty").value=cm[1].toLowerCase()==="riverside"?"Riverside":"San Diego";fillCities()}else{$("#q").value=qv;$("#more").classList.add("on")}}var st=qp.get("st");if(st&&/^(sale|pend|sold|all)$/.test(st))$("#st").value=st;var ty=qp.get("type");if(ty)$$("#types input").forEach(function(i){if(i.value===ty)i.checked=true})}catch(e){}
  if(LL&&LL.map){map=LL.map("map",{zoomControl:true,scrollWheelZoom:true}).setView([33.2,-117.2],9);LL.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap contributors"}).addTo(map);layer=LL.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:46,spiderfyOnMaxZoom:true,iconCreateFunction:function(c){var n=c.getChildCount();return LL.divIcon({className:'',html:"<span class='clu'>"+n+"</span>",iconSize:[0,0]})}}).addTo(map);mapReady=true;map.on("moveend",function(){if(S.byMap&&!moving)render(false)})}
  setBars();readControls();render();
  $("#asof").textContent=ASOF_TXT;
